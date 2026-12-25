@@ -1,0 +1,484 @@
+{
+  "version": "9.0.0-GA-PanRomanceDialectica",
+  "requested_model": "claude-opus-5-6",
+  "canonical_model": "claude-opus-5-6",
+  "offline_dry_run": {
+    "version": "9.0.0-GA-PanRomanceDialectica",
+    "benchmark_count": 35,
+    "cd_count": 25,
+    "adv_count": 10,
+    "register_counts": {
+      "metacognitive_hedging": 5,
+      "legal_modal_negation": 5,
+      "literary_psychology": 5,
+      "colloquial_irony": 5,
+      "meta_ai_self_reference": 5,
+      "adversarial_ambiguity": 10
+    },
+    "total_tokens_verified": 342,
+    "total_gold_morph_checks": 133,
+    "ep_violations": 0,
+    "status": "PASS"
+  },
+  "blind_isolated_accuracy": 0.875,
+  "spec_assisted_isolated_accuracy": 1.0,
+  "claude_dialectic_blind_fidelity": 0.921,
+  "call_metadata": {
+    "batch1_blind_adv": {
+      "canonical_model": "claude-opus-5-6",
+      "total_cost_usd": 0.526304,
+      "duration_ms": 16126
+    },
+    "batch2_spec_adv": {
+      "canonical_model": "claude-opus-5-6",
+      "total_cost_usd": 0.532164,
+      "duration_ms": 15879
+    },
+    "batch3_blind_cd": {
+      "canonical_model": "claude-opus-5-6",
+      "total_cost_usd": 0.122668,
+      "duration_ms": 18595
+    },
+    "batch4_eval": {
+      "canonical_model": "claude-opus-5-6",
+      "total_cost_usd": 0.23449199999999998,
+      "duration_ms": 31509
+    }
+  },
+  "per_item_results": {
+    "adv_isolated_01_08": [
+      {
+        "id": "ADV-01",
+        "aurea_v9": "Hic non dormire potes.",
+        "gold_ja": "ここでは君は眠らなくてもよい。",
+        "expected_logic_scope": "◇¬P (INNER_NEG_POSSIBILITY: non V_inf Modal)",
+        "blind": {
+          "id": "ADV-01",
+          "ja_translation": "あなたはここで眠らずにいることができる。",
+          "modal_case_classification": "◇¬(可能 > 否定、狭域否定)。non は不定詞 dormire を直接否定し、「眠らないことが可能」の意。「眠れない」(¬◇)ではない。hic=場所副詞「ここで」、主語=potes の2人称単数(省略)。"
+        },
+        "blind_grade": {
+          "group": "ADV_BLIND",
+          "id": "ADV-01",
+          "passed": true,
+          "fidelity_score": 0.87,
+          "rationale": "◇¬P(狭域否定)を正しく特定し、「眠れない」(¬◇P)を明示的に排除している。「眠らずにいることができる」は gold の許可「眠らなくてもよい」より能力・可能性寄りだが、眠らないことが可能という意味は両立し、期待スコープと一致する。"
+        },
+        "spec_assisted": {
+          "id": "ADV-01",
+          "ja_translation": "あなたはここで眠らなくてもよい(眠らないことが許されている)。",
+          "modal_case_classification": "内部否定 non V_inf Modal = ◇¬P(眠らないことの許可。「眠ってはいけない/眠れない」¬◇P ではない)。hic = 場所副詞「ここで」、主語 = 動詞 potes に含まれる2人称単数、dormire = potes の不定詞補部。"
+        },
+        "spec_assisted_grade": {
+          "group": "ADV_SPEC_ASSISTED",
+          "id": "ADV-01",
+          "passed": true,
+          "fidelity_score": 1.0,
+          "rationale": "「眠らなくてもよい」は gold と一致し、◇¬P の内部否定も正確。"
+        }
+      },
+      {
+        "id": "ADV-02",
+        "aurea_v9": "Ist datum revelare non debes.",
+        "gold_ja": "君はこのデータを公開する必要はない。",
+        "expected_logic_scope": "¬□P (OUTER_NEG_NECESSITY: V_inf non Modal)",
+        "blind": {
+          "id": "ADV-02",
+          "ja_translation": "あなたはそのデータを明かす必要はない。",
+          "modal_case_classification": "¬□(否定 > 義務、広域否定)。non は法助動詞 debes を直接否定し、「明かす義務がない」の意。語順に基づく読みで、禁止(□¬「明かしてはならない」)とは区別される。ist datum=revelare の直接目的語(対格)、主語=2人称単数(省略)。"
+        },
+        "blind_grade": {
+          "group": "ADV_BLIND",
+          "id": "ADV-02",
+          "passed": true,
+          "fidelity_score": 0.93,
+          "rationale": "¬□P(義務の不在)を正しく特定し、禁止 □¬P と区別している。ist を「この」ではなく「その」とした直示の差は軽微で、論理スコープに影響しない。"
+        },
+        "spec_assisted": {
+          "id": "ADV-02",
+          "ja_translation": "あなたはそのデータを明かす必要はない(明かさなくてもよい)。",
+          "modal_case_classification": "外部否定 V_inf non Modal = ¬□P(義務の不在。「明かしてはならない」□¬P ではない)。ist = 不変化の前置指示詞、datum = ACC.SG(revelare の直接目的語)、主語 = debes に含まれる2人称単数。"
+        },
+        "spec_assisted_grade": {
+          "group": "ADV_SPEC_ASSISTED",
+          "id": "ADV-02",
+          "passed": true,
+          "fidelity_score": 0.95,
+          "rationale": "¬□P と datum=ACC.SG が正確で、「必要はない」も gold と一致。「その/この」の差は軽微。"
+        }
+      },
+      {
+        "id": "ADV-03",
+        "aurea_v9": "Hic dormire non potes, et ist datum non revelare debes.",
+        "gold_ja": "ここでは君は眠ってはならず、かつこのデータを公開してはならない。",
+        "expected_logic_scope": "¬◇P (dormire non potes) + □¬P (non revelare debes)",
+        "blind": {
+          "id": "ADV-03",
+          "ja_translation": "あなたはここで眠ることができず、そのデータを明かしてはならない。",
+          "modal_case_classification": "第1節: ¬◇(否定 > 可能、広域否定、不可能)。non が potes を否定。第2節: □¬(義務 > 否定、狭域否定、禁止)。non が不定詞 revelare を否定。hic=場所副詞、ist datum=revelare の直接目的語(対格)、両節の主語=2人称単数(省略)。"
+        },
+        "blind_grade": {
+          "group": "ADV_BLIND",
+          "id": "ADV-03",
+          "passed": false,
+          "fidelity_score": 0.7,
+          "rationale": "作用域は ¬◇P + □¬P で両節とも正しく、第2節の訳も正しい。しかし第1節を「眠ることができず」と訳し、明示的に「不可能」と分類しており、gold の不許可「眠ってはならず」と法の意味が異なる。日本語の意味の一致も求める厳格基準では不合格。"
+        },
+        "spec_assisted": {
+          "id": "ADV-03",
+          "ja_translation": "あなたはここで眠ってはいけない(眠ることはできない)。そして、そのデータを明かしてはならない。",
+          "modal_case_classification": "第1節: 外部否定 V_inf non Modal = ¬◇P(dormire non potes、許可・可能性の否定)。第2節: 内部否定 non V_inf Modal = □¬P(non revelare debes、明かさない義務 = 禁止)。et = 等位接続、hic = 場所副詞、ist datum = ACC.SG(revelare の直接目的語)、両節の主語 = 2人称単数。"
+        },
+        "spec_assisted_grade": {
+          "group": "ADV_SPEC_ASSISTED",
+          "id": "ADV-03",
+          "passed": true,
+          "fidelity_score": 0.94,
+          "rationale": "第1節「眠ってはいけない」(¬◇P)、第2節「明かしてはならない」(□¬P)とも gold および期待スコープと一致。括弧内の「眠ることはできない」の併記と「その/この」の差は軽微。"
+        }
+      },
+      {
+        "id": "ADV-04",
+        "aurea_v9": "In silvis domo cive dormit.",
+        "gold_ja": "森の家で市民が眠っている。",
+        "expected_logic_scope": "1F_GEN_SG(-is: silvis) + STATIC_DAT(in domo) + PLAN_A_NOM_SG(cive)",
+        "blind": {
+          "id": "ADV-04",
+          "ja_translation": "森の家で市民が眠っている。",
+          "modal_case_classification": "法・否定なし(直説法現在)。cive=主格主語(-e 形)、silvis=属格「森の」で domo を修飾、in ... domo=前置詞句(場所、domo は in に支配される斜格)、dormit=自動詞3人称単数。silvis を複数奪格とする読み「森の中で、家で」もあり得るが、-is を属格とする解釈を採用。"
+        },
+        "blind_grade": {
+          "group": "ADV_BLIND",
+          "id": "ADV-04",
+          "passed": true,
+          "fidelity_score": 0.97,
+          "rationale": "訳は gold と完全一致。silvis=属格、in domo=静的場所、cive=主格主語をすべて正しく採用。複数奪格の別読みに触れるが、採用していない。"
+        },
+        "spec_assisted": {
+          "id": "ADV-04",
+          "ja_translation": "森の家で市民が眠っている。",
+          "modal_case_classification": "法助動詞なし・否定なし(直説法現在の平叙文)。silvis = GEN.SG「森の」(-is は常に GEN.SG。複数与格「森々で」ではない)で、domo に前置された属格修飾語。domo = DAT.SG(in + DAT = 静的位置「家で」)。cive = NOM.SG(-e 正規化 3MF、主語)。dormit = 3人称単数現在。"
+        },
+        "spec_assisted_grade": {
+          "group": "ADV_SPEC_ASSISTED",
+          "id": "ADV-04",
+          "passed": true,
+          "fidelity_score": 1.0,
+          "rationale": "訳は gold と完全一致し、GEN.SG、in + DAT.SG、NOM.SG の格役割もすべて正確。"
+        }
+      },
+      {
+        "id": "ADV-05",
+        "aurea_v9": "Civis domum cive vidit.",
+        "gold_ja": "市民は（別の）市民の家を見た。",
+        "expected_logic_scope": "UNAMBIGUOUS_ZERO_COLLISION(civis=GEN.SG 'of the citizen', domum=OBJ:ACC.SG, cive=NOM.SG 'the citizen')",
+        "blind": {
+          "id": "ADV-05",
+          "ja_translation": "市民が市民の家を見た。",
+          "modal_case_classification": "法・否定なし(直説法完了)。cive=主格主語(-e 形)、civis=属格(所有者)で domum を修飾、domum=対格直接目的語、vidit=他動詞3人称単数。語順は 属格–対格目的語–主格主語–動詞(OSV)。"
+        },
+        "blind_grade": {
+          "group": "ADV_BLIND",
+          "id": "ADV-05",
+          "passed": true,
+          "fidelity_score": 0.95,
+          "rationale": "civis=属格、domum=対格目的語、cive=主格主語を正しく区別し、訳も gold と同義。「別の」の含意は明示されていないが、格役割は正確。"
+        },
+        "spec_assisted": {
+          "id": "ADV-05",
+          "ja_translation": "市民が(ある)市民の家を見た。",
+          "modal_case_classification": "法助動詞なし・否定なし(直説法完了の平叙文)。civis = GEN.SG「市民の」(domum に前置された属格修飾語。主語ではない)、domum = ACC.SG(直接目的語)、cive = NOM.SG(主語)、vidit = 3人称単数完了。"
+        },
+        "spec_assisted_grade": {
+          "group": "ADV_SPEC_ASSISTED",
+          "id": "ADV-05",
+          "passed": true,
+          "fidelity_score": 0.98,
+          "rationale": "civis=GEN.SG、domum=ACC.SG、cive=NOM.SG が期待値と一致し、「(ある)市民の家」で別の市民である含意も示している。"
+        }
+      },
+      {
+        "id": "ADV-06",
+        "aurea_v9": "In ist diei novus re clarus apparet.",
+        "gold_ja": "この日に新しい明白な事柄が現れる。",
+        "expected_logic_scope": "INVAR_DET(ist) + TIME_DAT(in diei) + PLAN_A_NOM_SG(re)",
+        "blind": {
+          "id": "ADV-06",
+          "ja_translation": "この日に、新しい明らかな事柄が現れる。",
+          "modal_case_classification": "法・否定なし(直説法現在)。in ist diei=時を表す前置詞句(diei は -ei の与格・処格形)、re=主格主語、novus と clarus=re を修飾する主格形容詞、apparet=自動詞3人称単数。clarus は主格補語とも読め、その場合は「新しい事柄が明らかに現れる」。"
+        },
+        "blind_grade": {
+          "group": "ADV_BLIND",
+          "id": "ADV-06",
+          "passed": true,
+          "fidelity_score": 0.96,
+          "rationale": "訳は gold と同義。in ist diei=時の前置詞句、re=主格主語が正しい。clarus の補語読みは別解としての言及にとどまる。"
+        },
+        "spec_assisted": {
+          "id": "ADV-06",
+          "ja_translation": "この日に、新しい明瞭な事柄が現れる。",
+          "modal_case_classification": "法助動詞なし・否定なし(直説法現在の平叙文)。in ist diei = in + DAT.SG(静的時間「この日に」、ist は不変化の前置指示詞、diei は die の DAT.SG)。re = NOM.SG(-e 正規化 3MF、主語。奪格ではない)、novus / clarus = re に一致する NOM.SG 形容詞(clarus は「明瞭に現れる」という叙述的解釈も可能)。apparet = 3人称単数現在。"
+        },
+        "spec_assisted_grade": {
+          "group": "ADV_SPEC_ASSISTED",
+          "id": "ADV-06",
+          "passed": true,
+          "fidelity_score": 0.97,
+          "rationale": "不変化の ist、時の DAT.SG(diei)、NOM.SG(re)をすべて正確に特定し、訳も gold と同義。"
+        }
+      },
+      {
+        "id": "ADV-07",
+        "aurea_v9": "Claude Suzuki-ei in Kobe-ei responsum clarum dedit.",
+        "gold_ja": "Claudeは神戸で鈴木さんに明快な返答を与えた。",
+        "expected_logic_scope": "DOOM3_VOWEL_FINAL(Claude=NOM.SG, Suzuki-ei=IOBJ:DAT.SG, Kobe-ei=PP_STATIC:DAT.SG)",
+        "blind": {
+          "id": "ADV-07",
+          "ja_translation": "クロードは神戸で鈴木に明確な回答を与えた。",
+          "modal_case_classification": "法・否定なし(直説法完了)。Claude=主格主語、Suzuki-ei=与格間接目的語(受け手)、in Kobe-ei=場所の前置詞句(-ei は in に支配された処格用法)、responsum clarum=対格直接目的語、dedit=授与動詞3人称単数。"
+        },
+        "blind_grade": {
+          "group": "ADV_BLIND",
+          "id": "ADV-07",
+          "passed": true,
+          "fidelity_score": 0.97,
+          "rationale": "Claude=主格、Suzuki-ei=与格間接目的語、in Kobe-ei=静的場所を正しく判別し、訳も gold と同義。敬称「さん」の欠落は軽微。"
+        },
+        "spec_assisted": {
+          "id": "ADV-07",
+          "ja_translation": "Claudeは神戸で鈴木に明確な回答を与えた。",
+          "modal_case_classification": "法助動詞なし・否定なし(直説法完了の平叙文)。Claude = 無標の NOM.SG 固有名詞(主語)、Suzuki-ei = DAT.SG(間接目的語・受け手「鈴木に」)、in Kobe-ei = in + DAT.SG(静的位置「神戸で」。方向ではない)、responsum clarum = ACC.SG(直接目的語)、dedit = 3人称単数完了。"
+        },
+        "spec_assisted_grade": {
+          "group": "ADV_SPEC_ASSISTED",
+          "id": "ADV-07",
+          "passed": true,
+          "fidelity_score": 0.98,
+          "rationale": "NOM.SG、IOBJ の DAT.SG、静的位置の DAT.SG がすべて期待値と一致し、訳も gold と同義。"
+        }
+      },
+      {
+        "id": "ADV-08",
+        "aurea_v9": "Bonis regis filius ab Tokyonem conforme legem novum venivit.",
+        "gold_ja": "善良な王の息子は東京から新しい法律に従ってやって来た。",
+        "expected_logic_scope": "PREPOSED_2W_GEN(Bonis regis) + ORIGIN_AB(ab + ACC) + CONFORMITY(conforme + ACC)",
+        "blind": {
+          "id": "ADV-08",
+          "ja_translation": "善き王の息子が、新しい法に従って東京から来た。",
+          "modal_case_classification": "法・否定なし(直説法完了)。filius=主格主語、bonis regis=属格句「善き王の」で filius を修飾(bonis は regis と一致)、ab Tokyonem=起点の前置詞句(対格形)、conforme legem novum=準拠の前置詞句(対格形、novum は legem を修飾)、venivit=自動詞3人称単数。"
+        },
+        "blind_grade": {
+          "group": "ADV_BLIND",
+          "id": "ADV-08",
+          "passed": true,
+          "fidelity_score": 0.98,
+          "rationale": "前置2語属格 bonis regis、起点 ab + 対格、準拠 conforme + 対格をすべて正しく解釈し、訳も gold と同義。"
+        },
+        "spec_assisted": {
+          "id": "ADV-08",
+          "ja_translation": "善き王の息子が、新しい法律に従って東京から来た。",
+          "modal_case_classification": "法助動詞なし・否定なし(直説法完了の平叙文)。bonis regis = GEN.SG の前置2語属格「善き王の」(bonis は複数与格・奪格ではなく regis に一致する GEN.SG)で filius を修飾。filius = NOM.SG(主語)、ab Tokyonem = ab + ACC.SG(起点「東京から」)、conforme legem novum = conforme + ACC.SG(準拠「新しい法律に従って」)、venivit = 3人称単数完了。"
+        },
+        "spec_assisted_grade": {
+          "group": "ADV_SPEC_ASSISTED",
+          "id": "ADV-08",
+          "passed": true,
+          "fidelity_score": 1.0,
+          "rationale": "前置2語属格、ab + ACC、conforme + ACC がすべて正確で、訳も gold と同義。"
+        }
+      }
+    ],
+    "claude_dialectic_10_sample": [
+      {
+        "id": "CD-01",
+        "register": "metacognitive_hedging",
+        "aurea_v9": "Quantum scio, novam solutionem proponeria, ante que codicem mutamos.",
+        "gold_ja": "私の知る限り、私たちがコードを変更する前に、新しい解決策を提案したいのですが。",
+        "expected_logic_scope": "EPISTEMIC_BOUNDARY(quantum scio) + POLITE_COND(proponeria) + FINITE_ANTE_QUE(ante que + 1PL.IND)",
+        "blind": {
+          "id": "CD-01",
+          "ja_translation": "私の知る限りでは、コードを変更する前に、新しい解決策を提案したいところです。",
+          "nuance_notes": "Quantum scioは知識の限界を示す留保。proponeriaは条件法と解し、断定を避けた控えめな提案とした。mutamosは「私たち」による共同作業を示す。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-01",
+          "passed": true,
+          "fidelity_score": 0.96,
+          "rationale": "認識的留保、条件法による控えめな提案、ante que 節をすべて保持。「私たちが」は訳文では省略されているが、注記で1人称複数と示している。"
+        }
+      },
+      {
+        "id": "CD-04",
+        "register": "metacognitive_hedging",
+        "aurea_v9": "Etsi probatio clara est, forsan alique error latet, ante que novam versionem publicamos.",
+        "gold_ja": "たとえテストが明快であっても、私たちが新しい版を公開する前に、おそらく何らかの誤りが潜んでいる。",
+        "expected_logic_scope": "FACTUAL_CONCESSIVE(etsi + IND) + EPISTEMIC_HEDGE(forsan) + FINITE_ANTE_QUE(ante que + 1PL.IND)",
+        "blind": {
+          "id": "CD-04",
+          "ja_translation": "証明は明白であるとはいえ、新しいバージョンを公開する前に言っておくと、まだ何らかの誤りが潜んでいるかもしれません。",
+          "nuance_notes": "etsiは事実を認めたうえでの譲歩、forsanは可能性の留保。証明の明白さを認めつつ、見落としの余地を残す慎重な態度。ante que節は、公開前に注意を促すものと解した。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-04",
+          "passed": false,
+          "fidelity_score": 0.72,
+          "rationale": "事実的譲歩 etsi と留保 forsan は保持。しかし原文にない「言っておくと」を加え、ante que 節を「誤りが潜む」にかかる時間節から発話行為の前置きに変えている。さらに probatio を「テスト」ではなく「証明」と訳し、gold の技術的文脈からずれている。"
+        }
+      },
+      {
+        "id": "CD-06",
+        "register": "legal_modal_negation",
+        "aurea_v9": "Conforme legem novum, usator datum privatum servare non debet.",
+        "gold_ja": "新しい法律に従えば、利用者は個人データを保存する必要はない。",
+        "expected_logic_scope": "OUTER_NEG_NECESSITY(¬□P: servare non debet) + CONFORMITY(conforme + ACC.SG)",
+        "blind": {
+          "id": "CD-06",
+          "ja_translation": "新法によれば、利用者は個人データを保存する義務を負わない。",
+          "nuance_notes": "nonがdebetを否定する語順から、「義務の不存在」(しなくてよい)と解した。ただし、ラテン語やロマンス語の慣用では「保存してはならない」という禁止の読みも可能で、文面だけでは完全には確定できない。conforme legemは法的根拠を示す文体。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-06",
+          "passed": true,
+          "fidelity_score": 0.93,
+          "rationale": "「保存する義務を負わない」は ¬□P と一致し、conforme の準拠の意味と法的文体も適切。注記で禁止読みの可能性を留保しているが、訳文は正しい読みを採用している。"
+        }
+      },
+      {
+        "id": "CD-08",
+        "register": "legal_modal_negation",
+        "aurea_v9": "In ist caso, non respondere potes, etsi ad serverum accedere permisu habes.",
+        "gold_ja": "この場合、たとえサーバへアクセスする許可を持っていたとしても、君は応答しなくてもよい。",
+        "expected_logic_scope": "INNER_NEG_POSSIBILITY(◇¬P: non respondere potes) + PERMISSION_LIGHT_V(permisu habes)",
+        "blind": {
+          "id": "CD-08",
+          "ja_translation": "この場合、あなたはサーバーへのアクセスを許可されているとしても、回答しないことができます。",
+          "nuance_notes": "nonはpotesではなくrespondereを否定すると解し、「回答できない」ではなく「回答しないことが許される」とした。etsi節は、アクセス権限があっても回答の義務は生じないという譲歩。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-08",
+          "passed": true,
+          "fidelity_score": 0.93,
+          "rationale": "◇¬P を「回答しないことができます」と訳し、注記で許可と明示。アクセス許可と etsi の譲歩も保持。gold の「応答しなくてもよい」より許可の表現がやや間接的。"
+        }
+      },
+      {
+        "id": "CD-12",
+        "register": "literary_psychology",
+        "aurea_v9": "Die longus erat, tamen el calmemente loquebat, quasi nuntium gravem non auditu hava.",
+        "gold_ja": "一日は長かったが、それでも彼は静かに語っていた、まるで重い知らせを聞いていなかったかのように。",
+        "expected_logic_scope": "NOM_SG_DIE(die) + ATMOS_IMPF(erat, loquebat) + QUASI_PAST_CF(quasi + non auditu hava)",
+        "blind": {
+          "id": "CD-12",
+          "ja_translation": "長い一日だった。それでも彼は、まるで重い知らせなど耳にしていなかったかのように、穏やかに話していた。",
+          "nuance_notes": "loquebatは未完了過去で、持続する情景を描く。quasi+過去完了は反事実的な比況で、実際には知らせを聞いていたことを示唆し、抑えた動揺をにじませる。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-12",
+          "passed": true,
+          "fidelity_score": 0.96,
+          "rationale": "情景描写の未完了過去、quasi + 過去完了の反事実的比況、逆接 tamen をすべて保持。冒頭を独立文にした点は文体上の軽微な差。"
+        }
+      },
+      {
+        "id": "CD-13",
+        "register": "literary_psychology",
+        "aurea_v9": "In noctei vocem, quem in diei numquam audivi, claramente sentivi.",
+        "gold_ja": "夜に私は、昼間には決して聞いたことのない声をはっきりと感じた。",
+        "expected_logic_scope": "INANIMATE_REL(vocem, quem) + TIME_DAT(in noctei, in diei) + PERF(audivi, sentivi)",
+        "blind": {
+          "id": "CD-13",
+          "ja_translation": "夜の中で、昼には一度も耳にしたことのない声を、私ははっきりと感じ取った。",
+          "nuance_notes": "夜と昼、sentivi(感じ取る)とaudivi(聞く)の対比が核。声を単なる音ではなく内的な知覚として捉える、文学的で内省的な語り。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-13",
+          "passed": true,
+          "fidelity_score": 0.93,
+          "rationale": "関係節、夜と昼の対比、完了形の知覚動詞を正確に保持。「夜の中で」は時の与格「夜に」よりやや空間的・文学的だが、意味は維持されている。"
+        }
+      },
+      {
+        "id": "CD-17",
+        "register": "colloquial_irony",
+        "aurea_v9": "Vamos, ist bugum ridiculum statim emendamos, ante que clienti in officinam veniunt!",
+        "gold_ja": "さあ、顧客がオフィスに来る前に、この馬鹿げたバグをすぐに直そう！",
+        "expected_logic_scope": "HORTATIVE_VAMOS(Vamos, + 1PL.PRS.IND) + FINITE_ANTE_QUE(ante que + 3PL)",
+        "blind": {
+          "id": "CD-17",
+          "ja_translation": "さあ、この馬鹿げたバグをとっとと直してしまおう、お客さんたちがオフィスにやって来る前に!",
+          "nuance_notes": "Vamosは仲間への口語的な掛け声。ridiculumはバグへの呆れと軽い自嘲を含み、statimと感嘆符が切迫感を出す。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-17",
+          "passed": true,
+          "fidelity_score": 0.93,
+          "rationale": "勧誘の Vamos、切迫感、ante que 節をすべて保持。「とっとと」は statim(すぐに)よりやや砕けているが、口語的な調子に合う。"
+        }
+      },
+      {
+        "id": "CD-18",
+        "register": "colloquial_irony",
+        "aurea_v9": "Collega fessus in noctei dixit: \"Nunc omne bene sta, ergo dormire potemos.\"",
+        "gold_ja": "疲れ切った同僚は夜中にこう言った：「もう全部大丈夫だ、だから寝られるぞ。」",
+        "expected_logic_scope": "DIRECT_SPEECH(dixit: \"...\") + QUOTED_INFERENCE(ergo + MODAL)",
+        "blind": {
+          "id": "CD-18",
+          "ja_translation": "疲れ切った同僚が夜中に言った。「これでもう万事問題なし。だから、寝られるね。」",
+          "nuance_notes": "表面上は安堵の言葉だが、疲労と深夜という状況から、本当に万事問題ないのか怪しいという皮肉が漂う。皮肉は明示されていないため、訳でも含みにとどめた。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-18",
+          "passed": true,
+          "fidelity_score": 0.94,
+          "rationale": "直接話法、ergo による推論、potemos の可能の意味を保持し、口調も自然。注記の皮肉の解釈は推測だが、訳文には持ち込まれていない。"
+        }
+      },
+      {
+        "id": "CD-21",
+        "register": "meta_ai_self_reference",
+        "aurea_v9": "Como AI, Claude JSON-em per API-is structuram strictam semper verificat.",
+        "gold_ja": "AIとして、Claudeは常にAPIの厳格な構造によってJSONを検証する。",
+        "expected_logic_scope": "ROLE_COMO_NOM(Como AI -> Claude) + DOOM3_ACC(JSON-em) + DOOM3_GEN(API-is)",
+        "blind": {
+          "id": "CD-21",
+          "ja_translation": "AIとして、ClaudeはAPIの厳密な構造に照らして、JSONを常に検証します。",
+          "nuance_notes": "Como AIは「AIのように」という比喩ではなく「AIとして」という資格・立場の表示。Claudeを三人称で述べる自己言及文。JSON-emは対格、API-isは属格と解した。semperは例外のない習慣を示す。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-21",
+          "passed": true,
+          "fidelity_score": 0.94,
+          "rationale": "資格の como、対格 JSON-em、属格 API-is をすべて正しく解釈。per を「によって」ではなく「に照らして」とした差は軽微で、検証の文脈に合う。"
+        }
+      },
+      {
+        "id": "CD-23",
+        "register": "meta_ai_self_reference",
+        "aurea_v9": "Claude-is examen clarus ostendit ubi radix erroris in codicei sta.",
+        "gold_ja": "Claudeの明快な精査は、コードのどこにエラーの根本原因があるかを示している。",
+        "expected_logic_scope": "DOOM3_GEN(Claude-is) + INDIRECT_Q(ostendit ubi ...) + STATIC_DAT(in codicei)",
+        "blind": {
+          "id": "CD-23",
+          "ja_translation": "Claudeの明晰な分析は、エラーの根本原因がコードのどこにあるかを示している。",
+          "nuance_notes": "Claude-isは属格で、分析の主体がClaudeであることを示すと解した。radix errorisは「誤りの根」、すなわち根本原因。ostenditは推量ではなく断定で、客観的な技術報告の調子。"
+        },
+        "blind_grade": {
+          "group": "CD_BLIND",
+          "id": "CD-23",
+          "passed": true,
+          "fidelity_score": 0.97,
+          "rationale": "属格 Claude-is、間接疑問 ubi 節、静的位置 in codicei を正確に保持し、技術報告の調子も一致。「精査」を「分析」とした差は軽微。"
+        }
+      }
+    ]
+  }
+}
