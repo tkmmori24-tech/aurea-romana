@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ラテン語から現代ロマンス5言語への文法大転換：50主題横断リファレンス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Google+Sans+Code:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Design Decisions:
+  Tier 2 · Balanced (Humanities & Comparative Linguistics Reference — companion to romance_phonology_compendium.html)
+  Hero arrangement: Full-width editorial headline + deck + answer-first 4-champion hairline strip (no right-numeral split)
+  Section order: Hero/Verdict -> Typology Chart (SVG 1) -> Nominal & Pronominal Core (Table 1) -> Verb/Tense/Aspect & Mood Matrix (SVG 2) -> Mood/Voice/Negation/Questions -> Syntax/DOM/Hypotheticals/Pragmatics -> 5 Language Profiles -> 5-Sentence Latin Trace (Table 2) -> Full-Bleed Band (12 False Grammatical Friends) -> Minimal Paradigm Cheat Sheet (Table 3) -> 5-Step Conversion & Learning Roadmap
+  Fonts: Shippori Mincho + Fraunces (headlines), Newsreader italic + Shippori Mincho (callouts/quotes), Noto Sans JP + Plus Jakarta Sans (body), Google Sans Code (table headers, SVG ticks, inline linguistic forms)
+  Palette: Crisp White (#FFFFFF) + Cool Sage Mist Band (#EEF3F1) + Deep Forest Emerald (#065F46 / text #064E3B) + Deep Burgundy (#9F1239 / text #881337)
+  Image radius: 0px (SVG-only editorial reference)
+  Emphasis moment: Opening editorial headline
+  Signature element: Full-width 5-language typological profile SVG + 5-sentence Latin-to-Romance transformation trace
+  Chart types: Multi-axis dot-range typological profile SVG + 5x5 grammaticalization spectrum matrix SVG
+*/
+
+:root {
+  --paper: #FFFFFF;
+  --band: #EEF3F1;
+  --ink: #111827;
+  --ink2: #374151;
+  --mute: #4B5563;
+  --hair: #CBD5D0;
+  --accent: #065F46;
+  --accent-text: #064E3B;
+  --accent-2: #9F1239;
+  --accent-2-text: #881337;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 52px var(--pad-x) 84px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans JP", "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  line-break: strict;
+  word-break: normal;
+}
+
+main {
+  width: 100%;
+}
+
+.rp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px var(--pad-x);
+  margin: -52px calc(-1 * var(--pad-x)) 36px;
+  background: var(--band);
+  border-bottom: 1px solid var(--hair);
+  font-size: 13px;
+}
+.rp-nav-brand {
+  font-family: "Google Sans Code", monospace;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-right: 6px;
+}
+.rp-nav a {
+  color: var(--ink2);
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.rp-nav a:hover { background: #DCE7E3; color: var(--ink); }
+.rp-nav a.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* Typography */
+h1, h2, h3 {
+  font-family: "Shippori Mincho", "Fraunces", serif;
+  color: var(--ink);
+  margin: 0;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  max-width: 100%;
+}
+
+h2 {
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.38;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+.deck {
+  font-size: clamp(16px, 1.3vw, 18.5px);
+  line-height: 1.72;
+  color: var(--ink2);
+  max-width: 74ch;
+  margin-top: 18px;
+  margin-bottom: 34px;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+em {
+  font-family: "Newsreader", "Shippori Mincho", serif;
+  font-style: italic;
+  color: var(--ink);
+}
+
+code {
+  font-family: "Google Sans Code", monospace;
+  font-size: 13.5px;
+  color: var(--accent-text);
+  background: transparent;
+  padding: 0;
+}
+
+.warn-term {
+  color: var(--accent-2-text);
+  font-weight: 700;
+}
+
+/* Section Spacing */
+.sec {
+  margin-top: 92px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+.sec-tight {
+  margin-top: 64px;
+}
+
+/* Answer-First Champion Strip (0 cards, hairline open layout) */
+.champ-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 24px 0 28px;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+}
+
+.champ-item {
+  min-width: 0;
+}
+
+.champ-lang {
+  font-family: "Shippori Mincho", "Fraunces", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-text);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.champ-role {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.champ-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--mute);
+  margin: 0;
+}
+
+/* Multi-column Open Layouts */
+.split-4-8 {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 24px 40px;
+  align-items: start;
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px 36px;
+}
+
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 32px;
+}
+
+.col-item {
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  min-width: 0;
+}
+
+.col-item-accent {
+  padding-top: 16px;
+  border-top: 2px solid var(--accent);
+  min-width: 0;
+}
+
+.col-item p:last-child,
+.col-item-accent p:last-child {
+  margin-bottom: 0;
+}
+
+/* Open Lists */
+ul.clean-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+ul.clean-list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 10px;
+  color: var(--ink2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+ul.clean-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+ol.num-list {
+  list-style: none;
+  counter-reset: item;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+ol.num-list li {
+  counter-increment: item;
+  position: relative;
+  padding: 14px 0 14px 44px;
+  border-top: 1px solid var(--hair);
+  color: var(--ink2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+ol.num-list li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  font-family: "Fraunces", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-2-text);
+  line-height: 1.25;
+}
+
+/* Pull Quote */
+blockquote.pull {
+  margin: 44px 0;
+  padding: 20px 0 20px 28px;
+  border-left: 3px solid var(--accent);
+  font-family: "Shippori Mincho", "Newsreader", serif;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+blockquote.pull footer {
+  margin-top: 10px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+/* Figures & Inline SVG */
+figure {
+  margin: 32px 0 40px;
+  padding: 0;
+  width: 100%;
+}
+
+.fig-title {
+  font-family: "Shippori Mincho", "Fraunces", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+svg.viz {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+svg.viz .mark-row {
+  transition: opacity 0.15s ease;
+}
+
+svg.viz:hover .mark-row {
+  opacity: 0.55;
+}
+
+svg.viz .mark-row:hover {
+  opacity: 1;
+}
+
+svg.viz .cell-g {
+  transition: opacity 0.15s ease;
+}
+
+svg.viz:hover .cell-g {
+  opacity: 0.65;
+}
+
+svg.viz .cell-g:hover {
+  opacity: 1;
+}
+
+/* Open Tables (max 3 in document, zero zebra stripes) */
+.table-wrap {
+  width: 100%;
+  overflow: visible;
+  margin: 24px 0 32px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+thead th {
+  font-family: "Google Sans Code", "Noto Sans JP", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  padding: 10px 10px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 11px 10px 11px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody td:first-child {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Single Full-Bleed Band (Sage Mist) */
+.band {
+  margin-top: 92px;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 64px var(--pad-x) 68px;
+  background: var(--band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.band-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 40px;
+  margin-top: 24px;
+}
+
+.trap-item {
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+
+.trap-head {
+  font-weight: 700;
+  color: var(--accent-2-text);
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+/* 5-Language Profiles Strip */
+.lang-profiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 40px;
+  margin-top: 24px;
+}
+
+.lang-block {
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.lang-block.span-full {
+  grid-column: 1 / -1;
+}
+
+.lang-tag {
+  font-family: "Fraunces", serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-left: 8px;
+}
+
+.kandokoro {
+  margin-top: 10px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-2);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* Responsive (strictly @media screen so A4 PDF preserves multi-column layout) */
+@media screen and (max-width: 900px) {
+  .champ-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .split-4-8,
+  .cols-3,
+  .lang-profiles,
+  .band-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  body {
+    padding: 40px var(--pad-x) 64px;
+  }
+  .cols-2,
+  .champ-strip {
+    grid-template-columns: 1fr;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  tbody td:first-child {
+    white-space: normal;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  .rp-nav { display: none !important; }
+  * { overflow: visible !important; white-space: normal !important; }
+  section, .sec { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .champ-strip, .trap-item, .lang-block { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<nav class="rp-nav" aria-label="Romance Phonology Docs Navigation">
+  <span class="rp-nav-brand">ROMANCE-PHONOLOGY</span>
+  <a href="cataclysmic_latin_grammar_lab.html">文法ラボ (Aurea v8.0 GA)</a>
+  <a href="cataclysmic_latin_lab.html">音韻ラボ (Lăąy Rhămęy)</a>
+  <a href="romance_phonology_compendium.html">5言語音韻総覧</a>
+  <a href="romance_grammar_compendium.html" class="active">5言語文法総覧</a>
+  <a href="aurea_romana_v5_1_report.html">v5.1 歴史アーカイブ</a>
+</nav>
+<main>
+
+  <!-- HERO: Answer-First Editorial Opening -->
+  <header>
+    <h1>屈折から分析へ：ラテン語と現代ロマンス5言語の文法大転換</h1>
+    <p class="deck">
+      古典ラテン語の6格・自由語順・総合的受動態は、音韻の摩耗と文法化の連鎖を経て、イタリア語・フランス語・スペイン語・ポルトガル語・ルーマニア語の5体系へ分岐した。50の文法主題を横断調査し、語尾屈折から前置標識・統語構造への再編原理を1冊に統合する。
+    </p>
+
+    <div class="champ-strip">
+      <div class="champ-item">
+        <div class="champ-lang">ルーマニア語</div>
+        <div class="champ-role">名詞格・中性の保守王</div>
+        <p class="champ-desc">主格対格・属格与格・呼格と生産的中性を保持しつつ、後置定冠詞や <code>să</code> 構文でバルカン化。</p>
+      </div>
+      <div class="champ-item">
+        <div class="champ-lang">ポルトガル語・西語</div>
+        <div class="champ-role">動詞法・アスペクトの堡塁</div>
+        <p class="champ-desc">単純過去と接続法半過去が口語現役。葡は接続法未来・人称不定詞・単純大過去まで保存する。</p>
+      </div>
+      <div class="champ-item">
+        <div class="champ-lang">イタリア語</div>
+        <div class="champ-role">形態保守と緻密規則の均衡</div>
+        <p class="champ-desc">母音複数・<code>essere</code> 助動詞・分詞一致を広く保ち、肯定思考の接続法や過去未来の条件法過去を運用。</p>
+      </div>
+      <div class="champ-item">
+        <div class="champ-lang">フランス語</div>
+        <div class="champ-role">音韻駆動型の分析化最先端</div>
+        <p class="champ-desc">語末摩耗が非プロドロップ・義務的部分冠詞・後置否定 <code>pas</code>・厳格SVOと分裂文を連鎖的に生んだ。</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: Typological Synthesis & SVG Chart 1 -->
+  <section class="sec">
+    <h2>同じラテン語から「分析化の度合い」が4つの軸で劇的に割れた</h2>
+    <p class="measure">
+      ロマンス諸語の文法変化を一言で要約すれば、<strong>「語尾に詰め込んだ文法情報を、前置語と語順に解きほぐす分析化（Analyticity）」</strong>である。ただし5言語は一直線に変化したわけではない。音韻摩耗が最も激しいフランス語は統語分析化で突出し、東方へ早期分離したルーマニア語は名詞の格と中性を守ったままバルカン言語連合へ合流し、イベリア半島のスペイン語とポルトガル語は動詞の時制・法体系を極度に精緻化した。
+    </p>
+
+    <figure>
+      <div class="fig-title">仏は統語分析化（90）で突出し、羅は名詞保守（85）・葡は動詞保守（92）で首位に立つ</div>
+      <svg class="viz" viewBox="0 0 700 410" role="img" aria-label="現代ロマンス5言語の4指標類型論スコア比較チャート">
+        <!-- Legend -->
+        <g transform="translate(115, 16)">
+          <circle cx="0" cy="0" r="6" fill="#065F46"/>
+          <text x="12" y="5" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#111827">名詞形態保守度</text>
+          <circle cx="136" cy="0" r="6" fill="#0F766E"/>
+          <text x="148" y="5" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#111827">動詞形態保守度</text>
+          <circle cx="272" cy="0" r="6" fill="#9F1239"/>
+          <text x="284" y="5" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#111827">統語分析化度</text>
+          <rect x="394" y="-5" width="10" height="10" transform="rotate(45 399 0)" fill="#4B5563"/>
+          <text x="412" y="5" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#111827">地域独自性</text>
+        </g>
+
+        <!-- Vertical Gridlines (0 to 100 -> x: 115 to 615, scale 5px per unit) -->
+        <g stroke="#CBD5D0" stroke-width="1">
+          <line x1="115" y1="48" x2="115" y2="346"/>
+          <line x1="240" y1="48" x2="240" y2="346" stroke-dasharray="3 3"/>
+          <line x1="365" y1="48" x2="365" y2="346" stroke-dasharray="3 3"/>
+          <line x1="490" y1="48" x2="490" y2="346" stroke-dasharray="3 3"/>
+          <line x1="615" y1="48" x2="615" y2="346"/>
+        </g>
+
+        <!-- Axis Ticks -->
+        <g font-family="Google Sans Code, monospace" font-size="13" fill="#4B5563" text-anchor="middle">
+          <text x="115" y="370">0</text>
+          <text x="240" y="370">25</text>
+          <text x="365" y="370">50</text>
+          <text x="490" y="370">75</text>
+          <text x="615" y="370">100</text>
+        </g>
+        <text x="365" y="396" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#4B5563" text-anchor="middle">類型論スコア（0＝完全消失・低 ／ 100＝高度保存・極大）</text>
+
+        <!-- Row 1: French (y=80) Noun 20(215), Verb 40(315), Syn 90(565), Reg 75(490) -->
+        <g class="mark-row">
+          <title>フランス語：名詞保守20、動詞保守40、統語分析化90（首位）、地域独自性75</title>
+          <line x1="215" y1="80" x2="565" y2="80" stroke="#9CA3AF" stroke-width="2"/>
+          <text x="102" y="85" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="end">フランス語</text>
+          <circle cx="215" cy="80" r="7" fill="#065F46"/>
+          <text x="215" y="65" font-family="Google Sans Code, monospace" font-size="13" fill="#064E3B" text-anchor="middle">20</text>
+          <circle cx="315" cy="80" r="7" fill="#0F766E"/>
+          <text x="315" y="65" font-family="Google Sans Code, monospace" font-size="13" fill="#0F766E" text-anchor="middle">40</text>
+          <rect x="484" y="74" width="12" height="12" transform="rotate(45 490 80)" fill="#4B5563"/>
+          <text x="490" y="102" font-family="Google Sans Code, monospace" font-size="13" fill="#4B5563" text-anchor="middle">75</text>
+          <circle cx="565" cy="80" r="8" fill="#9F1239"/>
+          <text x="582" y="85" font-family="Google Sans Code, monospace" font-size="14" font-weight="600" fill="#881337">90 分析首位</text>
+        </g>
+
+        <!-- Row 2: Portuguese (y=142) Noun 40(315), Verb 92(575), Syn 65(440), Reg 65(440) -->
+        <g class="mark-row">
+          <title>ポルトガル語：名詞保守40、動詞保守92（首位）、統語分析化65（EP58/BP75）、地域独自性65</title>
+          <line x1="315" y1="142" x2="575" y2="142" stroke="#9CA3AF" stroke-width="2"/>
+          <text x="102" y="147" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="end">ポルトガル語</text>
+          <circle cx="315" cy="142" r="7" fill="#065F46"/>
+          <text x="315" y="127" font-family="Google Sans Code, monospace" font-size="13" fill="#064E3B" text-anchor="middle">40</text>
+          <rect x="434" y="136" width="12" height="12" transform="rotate(45 440 142)" fill="#4B5563"/>
+          <circle cx="440" cy="142" r="7" fill="#9F1239"/>
+          <text x="440" y="165" font-family="Google Sans Code, monospace" font-size="13" fill="#881337" text-anchor="middle">65 (EP58/BP75)</text>
+          <circle cx="575" cy="142" r="8" fill="#0F766E"/>
+          <text x="590" y="147" font-family="Google Sans Code, monospace" font-size="14" font-weight="600" fill="#064E3B">92 動詞首位</text>
+        </g>
+
+        <!-- Row 3: Spanish (y=204) Noun 40(315), Verb 85(540), Syn 65(440), Reg 50(365) -->
+        <g class="mark-row">
+          <title>スペイン語：名詞保守40、動詞保守85、統語分析化65、地域独自性50</title>
+          <line x1="315" y1="204" x2="540" y2="204" stroke="#9CA3AF" stroke-width="2"/>
+          <text x="102" y="209" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="end">スペイン語</text>
+          <circle cx="315" cy="204" r="7" fill="#065F46"/>
+          <text x="315" y="189" font-family="Google Sans Code, monospace" font-size="13" fill="#064E3B" text-anchor="middle">40</text>
+          <rect x="359" y="198" width="12" height="12" transform="rotate(45 365 204)" fill="#4B5563"/>
+          <text x="365" y="226" font-family="Google Sans Code, monospace" font-size="13" fill="#4B5563" text-anchor="middle">50</text>
+          <circle cx="440" cy="204" r="7" fill="#9F1239"/>
+          <text x="440" y="189" font-family="Google Sans Code, monospace" font-size="13" fill="#881337" text-anchor="middle">65</text>
+          <circle cx="540" cy="204" r="8" fill="#0F766E"/>
+          <text x="556" y="209" font-family="Google Sans Code, monospace" font-size="14" font-weight="600" fill="#064E3B">85</text>
+        </g>
+
+        <!-- Row 4: Italian (y=266) Noun 45(340), Verb 75(490), Syn 55(390), Reg 40(315) -->
+        <g class="mark-row">
+          <title>イタリア語：名詞保守45、動詞保守75、統語分析化55、地域独自性40（中央均衡型）</title>
+          <line x1="315" y1="266" x2="490" y2="266" stroke="#9CA3AF" stroke-width="2"/>
+          <text x="102" y="271" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="end">イタリア語</text>
+          <rect x="309" y="260" width="12" height="12" transform="rotate(45 315 266)" fill="#4B5563"/>
+          <text x="303" y="288" font-family="Google Sans Code, monospace" font-size="13" fill="#4B5563" text-anchor="middle">40</text>
+          <circle cx="340" cy="266" r="7" fill="#065F46"/>
+          <text x="345" y="251" font-family="Google Sans Code, monospace" font-size="13" fill="#064E3B" text-anchor="middle">45</text>
+          <circle cx="390" cy="266" r="7" fill="#9F1239"/>
+          <text x="395" y="288" font-family="Google Sans Code, monospace" font-size="13" fill="#881337" text-anchor="middle">55</text>
+          <circle cx="490" cy="266" r="8" fill="#0F766E"/>
+          <text x="506" y="271" font-family="Google Sans Code, monospace" font-size="14" font-weight="600" fill="#064E3B">75 均衡型</text>
+        </g>
+
+        <!-- Row 5: Romanian (y=324) Noun 85(540), Verb 55(390), Syn 50(365), Reg 95(590) -->
+        <g class="mark-row">
+          <title>ルーマニア語：名詞保守85（首位）、動詞保守55、統語分析化50、地域独自性95（バルカン連合）</title>
+          <line x1="365" y1="324" x2="590" y2="324" stroke="#9CA3AF" stroke-width="2"/>
+          <text x="102" y="329" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="end">ルーマニア語</text>
+          <circle cx="365" cy="324" r="7" fill="#9F1239"/>
+          <text x="355" y="309" font-family="Google Sans Code, monospace" font-size="13" fill="#881337" text-anchor="middle">50</text>
+          <circle cx="390" cy="324" r="7" fill="#0F766E"/>
+          <text x="402" y="345" font-family="Google Sans Code, monospace" font-size="13" fill="#0F766E" text-anchor="middle">55</text>
+          <circle cx="540" cy="324" r="8" fill="#065F46"/>
+          <text x="540" y="309" font-family="Google Sans Code, monospace" font-size="13" font-weight="600" fill="#064E3B" text-anchor="middle">85 名詞首位</text>
+          <rect x="584" y="318" width="12" height="12" transform="rotate(45 590 324)" fill="#4B5563"/>
+          <text x="605" y="329" font-family="Google Sans Code, monospace" font-size="14" font-weight="600" fill="#111827">95</text>
+        </g>
+      </svg>
+      <figcaption>総合分析化度順：仏（90）＞ 西・葡（65；葡は欧州58・ブラジル75）＞ 伊（55）＞ 羅（50）。10主要文法軸（格・中性・プロドロップ・単純過去・接続法・不定詞・否定・語順・助動詞・評価形態論）の比較調査に基づく類型論目安値。</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 2: Nominal & Pronominal Architecture (Topics 1-10 + Table 1) -->
+  <section class="sec">
+    <h2>名詞句と代名詞：格の崩壊が冠詞・前置詞・クリティック連鎖を生んだ</h2>
+    <p class="measure">
+      古典ラテン語の6格は、語末 <code>-m</code> の脱落・母音長短の消失・<code>-u(m) &gt; -o</code> の合流によって音韻的に崩壊し、西ロマンス4言語では原則として<strong>対格形</strong>が単一形に一般化された（<code>noctem &gt; notte / nuit / noche / noite</code>）。ただし高頻度語には主格化石が残る（<code>homō &gt;</code> 伊 <em>uomo</em>・仏 <em>on</em>・羅 <em>om</em> vs 対格 仏 <em>homme</em>・西 <em>hombre</em>）。古フランス語は9〜13世紀に主格・斜格の2格制を保ったが14世紀に斜格へ統一され、<code>sire / seigneur</code> のような二重語を残した。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>文法領域（主題1–10）</th>
+            <th>イタリア語</th>
+            <th>フランス語</th>
+            <th>スペイン語</th>
+            <th>ポルトガル語</th>
+            <th>ルーマニア語</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>格体系</td>
+            <td>崩壊（対格一般化）</td>
+            <td>崩壊（古仏2格→斜格）</td>
+            <td>崩壊（対格一般化）</td>
+            <td>崩壊（対格一般化）</td>
+            <td><strong>N-A / G-D＋呼格</strong>を後置冠詞に保持</td>
+          </tr>
+          <tr>
+            <td>中性の行方</td>
+            <td>閉じた類 <em>il braccio / le braccia</em></td>
+            <td>消滅（<code>ce / ça</code> に痕跡）</td>
+            <td>消滅（<strong>中性冠詞 <code>lo</code></strong> 保持）</td>
+            <td>消滅（<code>isto / isso / aquilo</code>）</td>
+            <td><strong>両性名詞（中性）</strong>現役・外来語に生産的</td>
+          </tr>
+          <tr>
+            <td>複数形分岐</td>
+            <td>母音複数 <code>-e / -i</code></td>
+            <td>黙字 <code>-s</code>（限定詞で標示）</td>
+            <td>シグマ複数 <code>-s</code></td>
+            <td>シグマ <code>-s</code>（<code>-ão</code> 3分岐）</td>
+            <td>母音 <code>-i / -e / -uri</code>＋語幹口蓋化</td>
+          </tr>
+          <tr>
+            <td>定冠詞・縮約</td>
+            <td>前置 <code>il/lo/la</code>・5前置詞縮約</td>
+            <td>前置 <code>le/la/les</code>・<code>du/au</code></td>
+            <td>前置 <code>el/la/los</code>・<code>del/al</code> のみ</td>
+            <td>前置 <code>o/a/os</code>・4前置詞縮約</td>
+            <td><strong>後置冠詞</strong> <code>-(u)l/-a</code>・縮約なし</td>
+          </tr>
+          <tr>
+            <td>部分冠詞</td>
+            <td>任意（<code>del pane</code>）</td>
+            <td><strong>義務的</strong>（<code>du pain</code>・否定 <code>de</code>）</td>
+            <td>不在（無冠詞が基本）</td>
+            <td>不在（無冠詞が基本）</td>
+            <td>不在（複・不可算に <code>niște</code>）</td>
+          </tr>
+          <tr>
+            <td>比較・最上級</td>
+            <td><code>più</code>・<code>-issimo</code> 生産的</td>
+            <td><code>plus</code>・後置で冠詞反復</td>
+            <td><code>más</code>・<code>-ísimo</code> 生産的</td>
+            <td><code>mais</code>・<code>-íssimo</code> 生産的</td>
+            <td><code>mai</code>・不規則完全規則化・<code>cel mai</code></td>
+          </tr>
+          <tr>
+            <td>プロドロップ</td>
+            <td>一貫して可（ゼロ虚辞）</td>
+            <td><strong>不可</strong>（主語接語・虚辞 <code>il</code> 必須）</td>
+            <td>一貫して可（ゼロ虚辞）</td>
+            <td>EP可／<strong>BP部分プロドロップ</strong></td>
+            <td>一貫して可（ゼロ虚辞）</td>
+          </tr>
+          <tr>
+            <td>クリティック</td>
+            <td>前置・肯定命令後置・<code>glielo</code></td>
+            <td>前置・不定詞も前置・5スロット</td>
+            <td>前置・偽の <code>se</code>（<code>se lo</code>）</td>
+            <td>EP<strong>後置＋中置</strong> <code>dar-te-ei</code>／BP前置</td>
+            <td>前置・<code>o</code> 複合過去後置・DOM重複</td>
+          </tr>
+          <tr>
+            <td>指示詞体系</td>
+            <td>2項 <code>questo / quello</code></td>
+            <td>距離中立 <code>ce</code>＋<code>-ci/-là</code></td>
+            <td>3項 <code>este / ese / aquel</code></td>
+            <td>3項（BP口語は2項縮約）</td>
+            <td>2項 <code>acest(a) / acel(a)</code>（位置交替）</td>
+          </tr>
+          <tr>
+            <td>所有・関係詞</td>
+            <td>有冠詞（親族単数除）・<code>il cui</code></td>
+            <td>無冠詞・<code>qui/que</code>・<code>dont</code></td>
+            <td>無冠詞・<code>que</code>・<code>cuyo</code></td>
+            <td>有冠詞（BP省略傾向）・<code>cujo</code></td>
+            <td>後置 <code>cartea mea</code>・<code>care / al cărui</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cols-3">
+      <div class="col-item">
+        <h3>中性複数 <code>-a</code> の集合女性化</h3>
+        <p>ラテン語中性複数 <em>folia</em>（葉々）や <em>opera</em> は5言語すべてで女性単数へ再分析された（伊 <em>foglia</em>・仏 <em>feuille</em>・西 <em>hoja</em>・葡 <em>folha</em>・羅 <em>foaie</em>）。伊では <em>le braccia</em>（腕）vs <em>i bracci</em>（機械アーム）の意味分化も生んだ。</p>
+      </div>
+      <div class="col-item">
+        <h3>比較級の地理的二分（バルトリの規範）</h3>
+        <p>総合比較級 <code>-ior</code> の崩壊後、中央革新圏の伊・仏は <code>PLUS</code>（<em>più / plus</em>）を、周縁古態圏の西・葡・羅は <code>MAGIS</code>（<em>más / mais / mai</em>）を選んだ。羅のみ <em>melior</em> 等の不規則形も完全規則化した（<em>mai bun</em>）。</p>
+      </div>
+      <div class="col-item">
+        <h3>トブラー＝ムッサフィアの法則の遺産</h3>
+        <p>中世ロマンスの「文頭クリティック禁止」は、現代でも肯定命令の後置に生き残る。欧州葡（EP）はこの古層を最も強く保ち、平叙文でもデフォルト後置（<em>Dou-te</em>）と未来・条件法の中置（<em>Dar-te-ei</em>）を維持する。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Verbs, Tense, Aspect & Copula (Topics 11-20 + SVG Chart 2) -->
+  <section class="sec">
+    <h2>動詞と時制・アスペクト：アオリスト漂流と <code>STĀRE</code> の文法化</h2>
+    <p class="measure">
+      ラテン語の4活用（<code>-āre, -ēre, -ĕre, -īre</code>）は、西・葡で第2・第3活用が <code>-er</code> へ完全合流し3活用となった一方、伊・仏・羅は4類またはサブクラスを保持する。語幹強勢による母音交替を回避するため、起動相接尾辞 <code>-sc-</code> が伊 <code>-isc-</code>（<em>finisco</em>）・仏 <code>-iss-</code>（<em>finissons</em>）・羅 <code>-esc-/-ez-</code>（<em>vorbesc / lucrez</em>）として屈折に組み込まれた（西・葡は派生 <code>-ecer</code> に留まる）。また「行く」は仏 <em>aller</em>（<em>vais / allons / irai</em>）を筆頭に3語根補充法の極致を示すが、羅のみ <em>a merge</em>（&lt; <code>MERGERE</code>）で補充法を回避した。
+    </p>
+
+    <figure>
+      <div class="fig-title">口語過去の複合化は仏・北伊・羅で完了し、進行相とコピュラ分裂は西・葡が牽引する</div>
+      <svg class="viz" viewBox="0 0 700 390" role="img" aria-label="ロマンス5言語の5大動詞文法軸の文法化・到達度マトリクス">
+        <!-- Column Headers -->
+        <g font-family="Noto Sans JP, sans-serif" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">
+          <text x="200" y="28">口語過去の複合化</text>
+          <text x="315" y="28">完了助動詞の選択</text>
+          <text x="430" y="28">進行相の文法化</text>
+          <text x="545" y="28">コピュラ分裂</text>
+          <text x="648" y="28">未来形の主流</text>
+        </g>
+        <line x1="120" y1="42" x2="695" y2="42" stroke="#111827" stroke-width="1.5"/>
+
+        <!-- Row Labels -->
+        <g font-family="Noto Sans JP, sans-serif" font-size="14.5" font-weight="700" fill="#111827" text-anchor="end">
+          <text x="108" y="88">イタリア語</text>
+          <text x="108" y="152">フランス語</text>
+          <text x="108" y="216">スペイン語</text>
+          <text x="108" y="280">ポルトガル語</text>
+          <text x="108" y="344">ルーマニア語</text>
+        </g>
+
+        <!-- Horizontal hairlines -->
+        <g stroke="#CBD5D0" stroke-width="1">
+          <line x1="120" y1="114" x2="695" y2="114"/>
+          <line x1="120" y1="178" x2="695" y2="178"/>
+          <line x1="120" y1="242" x2="695" y2="242"/>
+          <line x1="120" y1="306" x2="695" y2="306"/>
+          <line x1="120" y1="370" x2="695" y2="370"/>
+        </g>
+
+        <!-- Italian Row (y=83) -->
+        <g class="cell-g"><title>伊：北伊は複合過去優勢（段階IV）、南伊は単純過去現役（段階III）</title><rect x="148" y="60" width="104" height="42" rx="4" fill="#065F46" opacity="0.22"/><text x="200" y="79" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#064E3B" text-anchor="middle">北複合／南単純</text><text x="200" y="96" font-family="Google Sans Code, monospace" font-size="12" fill="#374151" text-anchor="middle">Stage III–IV</text></g>
+        <g class="cell-g"><title>伊：非対格・全再帰・一部天候まで広範に essere を保持</title><rect x="263" y="60" width="104" height="42" rx="4" fill="#065F46" opacity="0.88"/><text x="315" y="79" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2助動詞（広）</text><text x="315" y="96" font-family="Google Sans Code, monospace" font-size="12" fill="#EEF3F1" text-anchor="middle">avere / essere</text></g>
+        <g class="cell-g"><title>伊：stare + gerundio は現在・半過去に限定</title><rect x="378" y="60" width="104" height="42" rx="4" fill="#065F46" opacity="0.22"/><text x="430" y="79" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#064E3B" text-anchor="middle">中（現・半過）</text><text x="430" y="96" font-family="Google Sans Code, monospace" font-size="12" fill="#374151" text-anchor="middle">stare + ger.</text></g>
+        <g class="cell-g"><title>伊：部分的2コピュラ（所在は原則 essere、健康・進行は stare）</title><rect x="493" y="60" width="104" height="42" rx="4" fill="#065F46" opacity="0.22"/><text x="545" y="79" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#064E3B" text-anchor="middle">部分2コピュラ</text><text x="545" y="96" font-family="Google Sans Code, monospace" font-size="12" fill="#374151" text-anchor="middle">essere / stare</text></g>
+        <g class="cell-g"><title>伊：現在形代用が優勢、総合未来は推量モダリティへ特化</title><text x="648" y="79" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">現在形代用</text><text x="648" y="96" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">canterò(推量)</text></g>
+
+        <!-- French Row (y=147) -->
+        <g class="cell-g"><title>仏：単純過去は口語消滅、複合過去へ完全一元化（段階IV）</title><rect x="148" y="124" width="104" height="42" rx="4" fill="#9F1239" opacity="0.88"/><text x="200" y="143" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">複合過去一元</text><text x="200" y="160" font-family="Google Sans Code, monospace" font-size="12" fill="#FCE7F3" text-anchor="middle">Stage IV</text></g>
+        <g class="cell-g"><title>仏：移動・状態変化約16語＋全再帰のみ être</title><rect x="263" y="124" width="104" height="42" rx="4" fill="#065F46" opacity="0.45"/><text x="315" y="143" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">2助動詞（限）</text><text x="315" y="160" font-family="Google Sans Code, monospace" font-size="12" fill="#111827" text-anchor="middle">avoir / être</text></g>
+        <g class="cell-g"><title>仏：語彙的 être en train de（義務性低、通常は現在形）</title><rect x="378" y="124" width="104" height="42" rx="4" fill="#E5E7EB"/><text x="430" y="143" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#374151" text-anchor="middle">低（語彙迂言）</text><text x="430" y="160" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">en train de</text></g>
+        <g class="cell-g"><title>仏：単一コピュラ être（STĀRE は étais / été へ語幹融合）</title><rect x="493" y="124" width="104" height="42" rx="4" fill="#E5E7EB"/><text x="545" y="143" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#374151" text-anchor="middle">単一コピュラ</text><text x="545" y="160" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">être のみ</text></g>
+        <g class="cell-g"><title>仏：口語は aller + 不定詞が優勢、総合未来と併用</title><text x="648" y="143" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">迂言＋総合</text><text x="648" y="160" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">vais chanter</text></g>
+
+        <!-- Spanish Row (y=211) -->
+        <g class="cell-g"><title>西：本土は今日対立（段階III）、中南米は点過去優勢</title><rect x="148" y="188" width="104" height="42" rx="4" fill="#065F46" opacity="0.22"/><text x="200" y="207" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#064E3B" text-anchor="middle">点過去現役</text><text x="200" y="224" font-family="Google Sans Code, monospace" font-size="12" fill="#374151" text-anchor="middle">Stage III</text></g>
+        <g class="cell-g"><title>西：haber に完全一元化（過去分詞は不変化）</title><rect x="263" y="188" width="104" height="42" rx="4" fill="#E5E7EB"/><text x="315" y="207" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#374151" text-anchor="middle">単一助動詞</text><text x="315" y="224" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">haber 一元</text></g>
+        <g class="cell-g"><title>西：estar + gerundio が最高文法化度（完了・命令にも結合）</title><rect x="378" y="188" width="104" height="42" rx="4" fill="#065F46" opacity="0.88"/><text x="430" y="207" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">最高（全時制）</text><text x="430" y="224" font-family="Google Sans Code, monospace" font-size="12" fill="#EEF3F1" text-anchor="middle">estar + ger.</text></g>
+        <g class="cell-g"><title>西：完全2コピュラ ser / estar（恒常地理も estar）</title><rect x="493" y="188" width="104" height="42" rx="4" fill="#065F46" opacity="0.88"/><text x="545" y="207" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">完全2コピュラ</text><text x="545" y="224" font-family="Google Sans Code, monospace" font-size="12" fill="#EEF3F1" text-anchor="middle">ser / estar</text></g>
+        <g class="cell-g"><title>西：口語は ir a + 不定詞が優勢</title><text x="648" y="207" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">迂言＋総合</text><text x="648" y="224" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">voy a cantar</text></g>
+
+        <!-- Portuguese Row (y=275) -->
+        <g class="cell-g"><title>葡：単純過去が完全現役、ter + pp は反復・継続相に特化（段階II）</title><rect x="148" y="252" width="104" height="42" rx="4" fill="#065F46" opacity="0.88"/><text x="200" y="271" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">単純過去完全現役</text><text x="200" y="288" font-family="Google Sans Code, monospace" font-size="12" fill="#EEF3F1" text-anchor="middle">Stage II (反復)</text></g>
+        <g class="cell-g"><title>葡：所有動詞 ter が完了助動詞を完全乗っ取り</title><rect x="263" y="252" width="104" height="42" rx="4" fill="#E5E7EB"/><text x="315" y="271" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#374151" text-anchor="middle">単一助動詞</text><text x="315" y="288" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">ter 一元</text></g>
+        <g class="cell-g"><title>葡：BPは estar + ger. で最高、EPは estar a + inf.</title><rect x="378" y="252" width="104" height="42" rx="4" fill="#065F46" opacity="0.88"/><text x="430" y="271" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">高（EP/BP分岐）</text><text x="430" y="288" font-family="Google Sans Code, monospace" font-size="12" fill="#EEF3F1" text-anchor="middle">a+inf / ger.</text></g>
+        <g class="cell-g"><title>葡：完全2コピュラ ser / estar（恒常地理は ficar / ser）</title><rect x="493" y="252" width="104" height="42" rx="4" fill="#065F46" opacity="0.88"/><text x="545" y="271" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">完全2コピュラ</text><text x="545" y="288" font-family="Google Sans Code, monospace" font-size="12" fill="#EEF3F1" text-anchor="middle">ser/estar/ficar</text></g>
+        <g class="cell-g"><title>葡：BPでは ir + inf が総合未来をほぼ駆逐</title><text x="648" y="271" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">迂言優勢(BP)</text><text x="648" y="288" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">vou cantar</text></g>
+
+        <!-- Romanian Row (y=339) -->
+        <g class="cell-g"><title>羅：口語は複合過去一元化（段階IV）、単純過去はオルテニア方言と文語のみ</title><rect x="148" y="316" width="104" height="42" rx="4" fill="#9F1239" opacity="0.88"/><text x="200" y="335" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">複合過去一元</text><text x="200" y="352" font-family="Google Sans Code, monospace" font-size="12" fill="#FCE7F3" text-anchor="middle">Stage IV</text></g>
+        <g class="cell-g"><title>羅：再帰動詞（s-a dus）を含め a avea に完全一元化</title><rect x="263" y="316" width="104" height="42" rx="4" fill="#E5E7EB"/><text x="315" y="335" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#374151" text-anchor="middle">単一助動詞</text><text x="315" y="352" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">a avea 一元</text></g>
+        <g class="cell-g"><title>羅：文法化された進行相なし、現在形で兼用（副詞 acum / tocmai）</title><rect x="378" y="316" width="104" height="42" rx="4" fill="#E5E7EB"/><text x="430" y="335" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#374151" text-anchor="middle">なし（現在兼用）</text><text x="430" y="352" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">acum / tocmai</text></g>
+        <g class="cell-g"><title>羅：単一コピュラ a fi（a sta は「座る・留まる」の語彙動詞）</title><rect x="493" y="316" width="104" height="42" rx="4" fill="#E5E7EB"/><text x="545" y="335" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#374151" text-anchor="middle">単一コピュラ</text><text x="545" y="352" font-family="Google Sans Code, monospace" font-size="12" fill="#4B5563" text-anchor="middle">a fi のみ</text></g>
+        <g class="cell-g"><title>羅：バルカン型 VOLEO + 不定詞（voi cânta）、口語 o să cânt</title><text x="648" y="335" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#881337" text-anchor="middle">バルカン分析型</text><text x="648" y="352" font-family="Google Sans Code, monospace" font-size="12" fill="#881337" text-anchor="middle">voi / o să</text></g>
+      </svg>
+      <figcaption>アオリスト漂流の4段階（Harris 1982 / Squartini &amp; Bertinetto 2000）、Sorace の助動詞選択階層、Bertinetto (2000) の進行相文法化序列を5言語で横断対照。</figcaption>
+    </figure>
+
+    <div class="cols-2">
+      <div class="col-item-accent">
+        <h3>半過去 <code>-bā-</code> の保存勾配と条件法の3類型</h3>
+        <p>ラテン語未完了過去 <code>-bā-</code> は、伊が全活用で <code>-v-</code>（<em>cantavo / vendevo</em>）を保存し、西・葡は第1活用のみ（<em>cantaba / cantava</em> vs <em>comía</em>）、仏・羅は完全脱落した（<em>chantais / cântam</em>）。古典語に不在だった<strong>条件法</strong>は、西ロマンス型 <code>不定詞 + HABĒBAM</code>（仏 <em>chanterais</em>・西 <em>cantaría</em>・葡 <em>cantaria</em>）、トスカーナ型 <code>不定詞 + HABUĪ</code>（伊 <em>canterei</em>）、羅の分析型 <code>aș + 不定詞</code>（<em>aș cânta</em>）の3類型に分岐した。間接話法の過去未来で<strong>伊のみ条件法過去が必須</strong>（<em>Ha detto che sarebbe venuto</em>）となる点は決定的差異である。</p>
+      </div>
+      <div class="col-item-accent">
+        <h3>大過去の法交差：<code>CANTĀVERAM</code> と <code>CANTĀVISSEM</code></h3>
+        <p>直説法総合大過去 <code>CANTĀVERAM</code> は、<strong>葡</strong>で直説法単純大過去（<em>cantara</em>）として文語現役のまま残った一方、<strong>西</strong>では<strong>接続法半過去</strong>（<em>cantara</em>）へ転用された。逆に<strong>羅</strong>は、西・伊・仏・葡で接続法半過去になった <code>CANTĀVISSEM</code> を<strong>直説法単純大過去</strong>（<em>cântasem</em>）へ転用しており、西と羅で「直説法⇔接続法」が真逆に交差している。仏・伊は分析的複合大過去（<em>avais chanté / avevo cantato</em>）へ完全移行した。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Mood, Voice, Negation & Questions (Topics 21-30) -->
+  <section class="sec">
+    <h2>法・態・否定・疑問：接続法の生存格差とイェスペルセン循環</h2>
+    <div class="split-4-8">
+      <div>
+        <h3>不定詞の両極と接続法の明暗</h3>
+        <p>ロマンス諸語の動詞法は「東のバルカン化」「西端の古態保存」「中央の口語簡略化」という三つ巴の構図を描く。特に不定詞と接続法過去において5言語の距離が最も開く。</p>
+        <blockquote class="pull">
+          同じラテン語 <code>CANTĀRE</code> が、東端のルーマニア語では <code>să</code> 節に追われ、西端のポルトガル語では人称語尾を得て独立節へ進化した。
+        </blockquote>
+      </div>
+      <div>
+        <div class="cols-2">
+          <div class="col-item">
+            <h3>接続法現在・過去・未来（主題21–23）</h3>
+            <ul class="clean-list">
+              <li><strong>思考動詞の肯定文</strong>：<strong>伊のみ接続法必須</strong>（<em>Penso che venga</em>）。仏・西・葡・羅は肯定＝直説法、否定＝接続法。</li>
+              <li><strong>接続法半過去の生存</strong>：伊・西・葡は口語現役で時制の一致が厳格。仏は口語消滅し現在で代用（<em>Je voulais qu'il vienne</em>）。羅は不在（不変化 <em>să fi venit</em> のみ）。</li>
+              <li><strong>接続法未来</strong>：西は法典・ことわざの化石（<em>Donde fueres...</em>）、<strong>葡は口語完全現役</strong>（<em>Quando tiveres tempo</em>）。</li>
+            </ul>
+          </div>
+          <div class="col-item">
+            <h3>不定詞と命令・禁止の非対称（主題24–25）</h3>
+            <ul class="clean-list">
+              <li><strong>羅のバルカン不定詞喪失</strong>：同一主語でも <code>să + 接続法</code>（<em>Vreau să cânt</em>）。</li>
+              <li><strong>葡の人称不定詞</strong>：<code>-∅/-es/-∅/-mos/-des/-em</code> を付加（<em>É melhor partirmos cedo</em>）。</li>
+              <li><strong>禁止の3類型</strong>：仏＝対称命令形（<em>Ne chante pas</em>）、伊・羅＝2単のみ <code>non/nu + 不定詞</code>（<em>Non cantare / Nu cânta</em>）、西・葡＝全人称接続法現在（<em>¡No cantes!</em>）。</li>
+            </ul>
+          </div>
+          <div class="col-item">
+            <h3>受動態・再帰 <code>SE</code>・分詞（主題26–28）</h3>
+            <ul class="clean-list">
+              <li>古典 <code>-r</code> 受動崩壊 → <code>ESSE + pp</code> 時制シフト。動作受動は伊 <em>venire</em>、西・葡 <em>ser</em> vs 状態 <em>estar</em>。口語主流は<strong>再帰受動</strong>（<em>Si vendono / Se venden / Se vând case</em>）。</li>
+              <li>自動詞の非人称 <code>se/si</code> を欠く<strong>仏のみ <code>on</code></strong>（&lt; <code>HOMŌ</code>）が担い、口語では <em>nous</em> も駆逐（<em>Nous, on y va</em>）。</li>
+              <li>仏は現在分詞と動名詞が <code>-ant</code> へ合流。葡は完了＝規則・受動＝不規則の二重過去分詞（<em>acendido / aceso</em>）を体系化。</li>
+            </ul>
+          </div>
+          <div class="col-item">
+            <h3>否定循環と疑問文の統語（主題29–30）</h3>
+            <ul class="clean-list">
+              <li><strong>イェスペルセン循環</strong>：段階1（伊 <em>non</em>・西 <em>no</em>・羅 <em>nu</em>・EP <em>não</em>）→ 段階2（標準仏 <em>ne...pas</em>・BP <em>não...não</em>・口語伊 <em>non...mica</em>）→ 段階3（口語仏 <em>Je sais pas</em>、<code>ne</code> 脱落90%超）。</li>
+              <li><strong>否定呼応</strong>：<strong>羅は厳格NC</strong>（動詞前N語でも <em>Nimeni nu a văzut nimic</em>）。伊・西・葡は動詞前で否定辞脱落。</li>
+              <li><strong>疑問文</strong>：仏のみ3レジスター（抑揚／<code>est-ce que</code>／倒置＋<code>-t-</code>）。西・伊・羅は疑問詞疑問でVS倒置が標準（<em>¿Qué compró Juan?</em>）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Syntax, DOM, Hypotheticals & Pragmatics (Topics 31-40) -->
+  <section class="sec">
+    <h2>統語と語用論：SVO固定化・DOM・仮定文3類型・敬称の分化</h2>
+    <p class="measure">
+      古典ラテン語の無標 SOV 自由語順は、中世ロマンスの V2（動詞第2位）段階を経て現代の <strong>SVO</strong> へ定着した。語順の柔軟性はプロドロップ性と直結し、硬直な<strong>仏</strong>（焦点化は分裂文 <em>C'est Jean qui est arrivé</em>）から、VS倒置・VSO・クリティック左方転位が自由な<strong>伊・西・葡・羅</strong>（伊 <em>È arrivato Gianni</em>、西 <em>Llegó Juan</em>）まで明確な勾配をなす。
+    </p>
+
+    <div class="cols-3">
+      <div class="col-item">
+        <h3>前置詞・DOM・所有と存在（主題32–34）</h3>
+        <p>同伴の <code>CUM</code> は4言語で存続する一方、仏のみ <code>avec</code>（&lt; <code>*AB HOC</code>）へ置換。西・葡は <code>por</code>（原因・経路）vs <code>para</code>（目的・到達点）を確立し、羅は対格・属格・与格の3層前置詞格支配を保つ。</p>
+        <p><strong>DOM（差動目的語標示）</strong>は西の人的 <code>a</code>（<em>Vi a María</em> vs <em>Vi la casa</em>）と羅の <code>pe</code>＋クリティック重複（<em>Am văzut-o pe Maria</em>）で義務的。存在構文は <code>HABĒRE</code> 型（仏 <em>il y a</em>・西 <em>hay</em>・EP <em>há</em>）、<code>TENĒRE</code> 型（BP口語 <em>tem</em>）、<code>ESSE</code> 数一致型（伊 <em>c'è / ci sono</em>・羅 <em>este / sunt</em>）に3分される。</p>
+      </div>
+      <div class="col-item">
+        <h3>仮定文・補文標識・使役（主題35–37）</h3>
+        <p>反実仮定の条件節は3類型へ決定的に分裂した：<strong>伊・西・葡</strong>＝接続法半過去（<em>Se avessi / Si tuviera / Se tivesse</em>）、<strong>仏</strong>＝直説法半過去（<em>Si j'avais</em>）、<strong>羅</strong>＝条件節にも条件法並置（<em>Dacă aș avea, aș veni</em>）。</p>
+        <p>古典 AcI 崩壊後の補文標識は4言語が単一 <code>que / che</code> なのに対し、<strong>羅のみ事実 <code>că</code> vs 非事実 <code>să</code> の二項対立</strong>を持つ。使役 <code>FACERE + inf</code> は仏・伊で高度単一節化し、他動詞被使役者を与格へ降格する（<em>Je fais manger la pomme à Jean</em>）。</p>
+      </div>
+      <div class="col-item">
+        <h3>副詞・敬称・数詞・評価（主題38–40）</h3>
+        <p><code>-MENTE</code> 副詞は西・葡で等位省略可（<em>clara y simplemente</em>）、伊・仏で完全接辞化、<strong>羅では完全不在</strong>（形容詞男性単数 <em>Vorbește clar</em> を転用）。</p>
+        <p>敬称は仏 <em>vous</em>（<code>VŌS</code> 型）、伊 <em>Lei</em>・西 <em>usted</em>・葡 <em>o senhor</em>（3人称抽象名詞型；BPは <em>você</em> が親称降格）、羅の3段階（<em>tu → dumneata → dumneavoastră</em>＋2複動詞）。数詞は仏70–90の二十進法と羅のスラヴ式（<em>unsprezece / douăzeci de cărți</em>）が異彩を放ち、縮小辞は仏のみ低生産性（<em>petit</em> で分析代替）である。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 5 Language Grammatical Profiles (Topics 41-45) -->
+  <section class="sec">
+    <h2>現代ロマンス5言語：文法プロファイル決定版</h2>
+    <div class="lang-profiles">
+      <div class="lang-block">
+        <h3>イタリア語 <span class="lang-tag">形態保守 × 緻密規則</span></h3>
+        <p>語末母音と明瞭な人称語尾によるプロドロップ、母音複数 <code>-e/-i</code> と閉じた中性残存（<em>il braccio / le braccia</em>）、5前置詞の義務縮約（<em>del/al/dal/nel/sul</em>）、非対格・全再帰での広範な <code>essere</code> 助動詞と過去分詞一致、そして縦横無尽な小辞 <code>ci / ne</code> を核とする。</p>
+        <p class="kandokoro"><strong>学習の勘所：</strong>発音の透明さとは裏腹に、肯定思考動詞の接続法義務と過去未来の条件法過去（<em>sarebbe venuto</em>）という緻密な形態統語規則の精密運用が鍵となる。</p>
+      </div>
+
+      <div class="lang-block">
+        <h3>フランス語 <span class="lang-tag">音韻駆動型の分析化最先端</span></h3>
+        <p>強烈な強勢アクセントによる語末摩耗が動詞語尾の同音化（<code>/paʁl/</code>）を招き、非プロドロップ化・主語クリティック義務化・限定詞による数標示・義務的部分冠詞・後置否定 <code>pas</code>・厳格SVOと分裂文・3段階疑問文・口語 <code>on</code> への連鎖改革を引き起こした。</p>
+        <p class="kandokoro"><strong>学習の勘所：</strong>保守的な綴りの語末ではなく、<strong>語頭（主語接語・限定詞・助動詞）に文法情報が集約されている</strong>と発想を切り替えると全体像が一気に明快になる。</p>
+      </div>
+
+      <div class="lang-block">
+        <h3>スペイン語 <span class="lang-tag">均整の簡略化 × アスペクト精緻化</span></h3>
+        <p>3活用 <code>-ar/-er/-ir</code>・シグマ複数 <code>-s</code>・中性冠詞 <code>lo</code> という見通しのよい枠組みの上に、完全2コピュラ <code>ser / estar</code>、最高文法化度の進行相、人的DOM <code>a</code>、所有 <code>tener</code>／助動詞 <code>haber</code> 分業、口語現役の接続法半過去と厳格な時制の一致を構築した。</p>
+        <p class="kandokoro"><strong>学習の勘所：</strong>基本屈折は5言語中最も規則的だが、実力の分水嶺は <code>ser/estar</code>・点過去/線過去・接続法半過去のアスペクトとモダリティ運用にある。</p>
+      </div>
+
+      <div class="lang-block">
+        <h3>ポルトガル語 <span class="lang-tag">古態動詞保存 × EP/BP大分裂</span></h3>
+        <p>ロマンス唯一の<strong>人称不定詞</strong>、口語現役の<strong>接続法未来</strong>、文語現役の<strong>単純大過去</strong>（<em>cantara</em>）という最保守の動詞法体系を保持しつつ、<code>ter</code> が所有と完了助動詞を独占（現在完了は反復・継続相に特化）。一方、ブラジル口語（BP）は <em>você / a gente</em> による脱プロドロップ化・クリティック前置・存在 <em>tem</em> へ劇的に革新した。</p>
+        <p class="kandokoro"><strong>学習の勘所：</strong>西語との高い類似性に油断せず、<code>ter + pp</code> の反復相・接続法未来、および欧州葡（EP）とブラジル葡（BP）の統語差を明確に切り分ける必要がある。</p>
+      </div>
+
+      <div class="lang-block span-full">
+        <h3>ルーマニア語 <span class="lang-tag">ラテン古層（格・中性） × バルカン言語連合</span></h3>
+        <p>東方への早期孤立により西ロマンスの格崩壊・中性消失・<code>HABĒRE</code> 未来・<code>-mente</code> 副詞の波及を免れた結果、生産的な <strong>N-A / G-D 格屈折＋呼格</strong> と外来語にも開かれた<strong>両性名詞（中性）</strong>を保存した。同時にギリシア語・スラヴ語・アルバニア語との接触から、<strong>後置定冠詞</strong>・<strong>不定詞縮小（<code>să</code>＋接続法）</strong>・<code>că / să</code> 二項補文標識・<code>VOLEO</code> 未来・DOM <code>pe</code>＋クリティック重複・厳格否定呼応を統合した。</p>
+        <p class="kandokoro"><strong>学習の勘所：</strong>西ロマンス的な前置冠詞と不定詞連鎖の直観を一度リセットし、名詞語尾に融合した定冠詞・格変化と <code>să</code> 補文構造を最優先で体得するのが近道である。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: 5-Sentence Latin-to-Romance Trace (Topic 47 + Table 2) -->
+  <section class="sec">
+    <h2>同一ラテン語5文型で見る：現代5言語への完全変換トレース</h2>
+    <p class="measure">
+      抽象的な文法パラメータも、同じ古典ラテン語文を5言語へ並べて変換すると、語順・冠詞・格・DOM・助動詞・法の分岐が一目で可視化される。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>文型・古典ラテン語原形</th>
+            <th>現代5言語の対訳（伊・仏・西・葡・羅）</th>
+            <th>変換ハイライト</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. 他動詞＋人的目的語<br><em>LUPUS AMĪCUM MEUM VĪDIT.</em></td>
+            <td><strong>伊</strong> <em>Il lupo ha visto il mio amico.</em><br><strong>仏</strong> <em>Le loup a vu mon ami.</em><br><strong>西</strong> <em>El lobo vio a mi amigo.</em><br><strong>葡</strong> <em>O lobo viu o meu amigo.</em><br><strong>羅</strong> <em>Lupul l-a văzut pe prietenul meu.</em></td>
+            <td>SOV→SVO、後置冠詞（羅 <code>-l</code>）、冠詞＋所有詞（伊・葡○／仏・西×）、人的DOM（西 <code>a</code>・羅 <code>pe</code>＋倍加 <code>l-</code>）、複合過去 vs 単純過去。</td>
+          </tr>
+          <tr>
+            <td>2. 非対格完了＋一致<br><em>ILLA HERĪ MĀTŪRĒ ADVĒNIT.</em></td>
+            <td><strong>伊</strong> <em>È arrivata presto ieri.</em><br><strong>仏</strong> <em>Elle est arrivée tôt hier.</em><br><strong>西</strong> <em>Llegó temprano ayer.</em><br><strong>葡</strong> <em>Chegou cedo ontem.</em><br><strong>羅</strong> <em>A ajuns devreme ieri.</em></td>
+            <td><code>ESSE</code> 助動詞＋分詞女性一致（伊 <code>-a</code>・仏 <code>-e</code>）vs 単一助動詞・単純過去（西・葡・羅）、主語義務（仏）vs プロドロップ。</td>
+          </tr>
+          <tr>
+            <td>3. 思考動詞＋補文<br><em>CRĒDŌ EUM CRĀS VENTŪRUM ESSE.</em></td>
+            <td><strong>伊</strong> <em>Penso che venga domani.</em><br><strong>仏</strong> <em>Je pense qu'il viendra demain.</em><br><strong>西</strong> <em>Creo que vendrá mañana.</em><br><strong>葡</strong> <em>Acho que ele virá amanhã.</em><br><strong>羅</strong> <em>Cred că va veni mâine.</em></td>
+            <td>AcI崩壊→<code>che / que / că</code> 節化、肯定思考の<strong>接続法</strong>（伊）vs 直説法（他4語）、総合未来 vs 羅バルカン未来。</td>
+          </tr>
+          <tr>
+            <td>4. 反実仮想の仮定文<br><em>SĪ TEMPUS HABĒREM, TĒCUM ĪREM.</em></td>
+            <td><strong>伊</strong> <em>Se avessi tempo, andrei con te.</em><br><strong>仏</strong> <em>Si j'avais le temps, j'irais avec toi.</em><br><strong>西</strong> <em>Si tuviera tiempo, iría contigo.</em><br><strong>葡</strong> <em>Se tivesse tempo, iria contigo.</em><br><strong>羅</strong> <em>Dacă aș avea timp, aș merge cu tine.</em></td>
+            <td>条件節の法3分岐（接続法半過去：伊西葡／直説法半過去：仏／<strong>条件法</strong>：羅）、<code>HABĒRE</code> vs <code>TENĒRE</code>、<code>CUM</code> 融合 vs 仏 <code>avec</code>。</td>
+          </tr>
+          <tr>
+            <td>5. 非人称・再帰受動<br><em>HĪC PĀNIS BONUS VĒNDITUR.</em></td>
+            <td><strong>伊</strong> <em>Qui si vende del buon pane.</em><br><strong>仏</strong> <em>Ici, on vend du bon pain.</em><br><strong>西</strong> <em>Aquí se vende buen pan.</em><br><strong>葡</strong> <em>Vende-se bom pão aqui.</em><br><strong>羅</strong> <em>Aici se vinde pâine bună.</em></td>
+            <td>総合受動崩壊→再帰受動 <code>se/si</code>＋VS語順（伊西葡羅）vs 不定人称 <code>on</code>＋SVO（仏）、部分冠詞（仏伊）vs 無冠詞（西葡羅）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 8: FULL-BLEED BAND — Top 12 False Grammatical Friends (Topic 48) -->
+  <section class="band">
+    <h2>多言語学習者が必ず踏む「偽の文法構造（False Grammatical Friends）」12選</h2>
+    <p class="measure">
+      同じラテン語起源で見た目が瓜二つでも、機能や法が別物へ分岐した構造は、ロマンス多言語学習における最大の誤用源になる。以下の12項目を差分スイッチとして押さえたい。
+    </p>
+
+    <div class="band-grid">
+      <div class="trap-item">
+        <div class="trap-head">01. 葡 <code>ter + 過去分詞</code> は単発完了ではない</div>
+        西仏伊の複合過去と混同しがちだが、葡の現在完了（<em>Tenho cantado</em>）は<strong>反復・継続</strong>「ずっと歌ってきた」。単発完了は単純過去 <em>cantei</em>。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">02. 伊 <code>Penso che</code> は肯定でも接続法</div>
+        他4言語は肯定の思考動詞で直説法をとるが、伊のみ肯定でも接続法が標準（伊 <em>Penso che sia vero</em> vs 西 <em>Creo que es verdad</em>）。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">03. 反実条件節の法が3通りに分かれる</div>
+        仏 <em>si</em> 節に接続法は非文で<strong>直説法半過去</strong>（<em>Si j'avais</em>）、伊西葡は接続法半過去、羅は条件節にも<strong>条件法</strong>（<em>Dacă aș avea</em>）。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">04. <code>-ra / -se</code> 形の法が西・葡・羅で交差</div>
+        西 <em>cantara</em> は<strong>接続法半過去</strong>、同形の葡 <em>cantara</em> は<strong>直説法大過去</strong>、西接続法 <em>cantase</em> と同源の羅 <em>cântase</em> も<strong>直説法大過去</strong>。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">05. 伊の間接話法過去未来は条件法過去必須</div>
+        仏西葡羅は条件法現在（西 <em>Dijo que vendría</em>）だが、伊のみ<strong>条件法過去</strong>が必須（<em>Ha detto che sarebbe venuto</em>）。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">06. 羅は同一主語でも不定詞を使わない</div>
+        西 <em>Quiero ir</em>・伊 <em>Voglio andare</em> を転用できず、羅は同一主語でも <strong><code>să</code>＋接続法</strong>（<em>Vreau să merg</em>）を要求する。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">07. 恒常的位置：西 <code>estar</code> vs 葡 <code>ficar / ser</code></div>
+        西の <em>Madrid está en España</em> を葡に転用すると不自然。葡の恒常的な地理的位置は <strong><code>ficar / ser</code></strong>（<em>Lisboa fica em Portugal</em>）。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">08. 動詞前否定語での否定辞残存（厳格 vs 非厳格NC）</div>
+        伊西葡は動詞前N語で否定辞が脱落（<em>Nadie vino</em>）するが、羅は <strong><code>nu</code> 必須</strong>（<em>Nimeni nu a venit</em>）、仏は <code>ne</code> 保持・<code>pas</code> 脱落。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">09. 葡EPのクリティック後置・中置 vs 他言語前置</div>
+        BP・西・仏の前置（<em>Te doy</em>）に対し、欧州葡はデフォルト後置（<em>Dou-te</em>）かつ未来・条件法で中置（<em>Dar-te-ei</em>）。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">10. 羅 <code>-mente</code> 不在と西・葡の等位省略</div>
+        羅は <code>-mente</code> を持たず形容詞男性単数を副詞化（<em>Vorbește clar</em>）。等位接続での前半省略（<em>clara y simplemente</em>）は西・葡のみ可。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">11. 所有詞と定冠詞の共起・語順</div>
+        仏西は無冠詞（<em>mon ami / mi amigo</em>）、伊は有冠詞（<em>il mio amico</em>、単数親族は <em>mio padre</em>）、羅は後置定冠詞名詞に後置（<em>prietenul meu</em>）。
+      </div>
+      <div class="trap-item">
+        <div class="trap-head">12. 仏 <code>on</code> vs 他4言語の非人称 <code>se / si</code></div>
+        伊西葡羅の非人称再帰（<em>Si parla / Se habla / Se vorbește</em>）に対し、仏は <strong><code>on</code></strong>（<em>On parle français</em>）を用い口語 <em>nous</em> も代替。
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: Minimal Paradigm Cheat Sheet (Topic 49 + Table 3) -->
+  <section class="sec">
+    <h2>最小パラダイム横断チートシート（冠詞・基本動詞・<code>CANTĀRE</code>）</h2>
+    <p class="measure">
+      5言語の骨格を一望する巻末参照表。定冠詞・不定冠詞・主格代名詞・<code>ESSE / HABĒRE</code>・第1活用規則動詞 <code>CANTĀRE</code> の1人称単数主要時制を凝縮した。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>ラテン語</th>
+            <th>イタリア語</th>
+            <th>フランス語</th>
+            <th>スペイン語</th>
+            <th>ポルトガル語</th>
+            <th>ルーマニア語</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>定冠詞<br>(男単/女単/複)</td>
+            <td>—</td>
+            <td><em>il(lo)/la<br>i(gli)/le</em></td>
+            <td><em>le/la<br>les</em></td>
+            <td><em>el/la<br>los/las</em></td>
+            <td><em>o/a<br>os/as</em></td>
+            <td>後置 <em>-(u)l/-a<br>-i/-le</em></td>
+          </tr>
+          <tr>
+            <td>不定冠詞<br>(男単/女単)</td>
+            <td>—</td>
+            <td><em>un(o) / una</em></td>
+            <td><em>un / une</em></td>
+            <td><em>un / una</em></td>
+            <td><em>um / uma</em></td>
+            <td>前置 <em>un / o</em></td>
+          </tr>
+          <tr>
+            <td>主格代名詞<br>(1単/2単/3単/1複)</td>
+            <td><em>ego / tū<br>(ille) / nōs</em></td>
+            <td><em>io / tu<br>lui・lei / noi</em></td>
+            <td><em>je / tu<br>il・elle / nous</em></td>
+            <td><em>yo / tú(vos)<br>él・ella / nosotros</em></td>
+            <td><em>eu / tu(você)<br>ele・ela / nós</em></td>
+            <td><em>eu / tu<br>el・ea / noi</em></td>
+          </tr>
+          <tr>
+            <td><code>ESSE</code> 現在<br>(1単/2単/3単/3複)</td>
+            <td><em>sum / es<br>est / sunt</em></td>
+            <td><em>sono / sei<br>è / sono</em></td>
+            <td><em>suis / es<br>est / sont</em></td>
+            <td><em>soy / eres<br>es / son</em></td>
+            <td><em>sou / és<br>é / são</em></td>
+            <td><em>sunt / ești<br>este(e) / sunt</em></td>
+          </tr>
+          <tr>
+            <td><code>HABĒRE/TENĒRE</code><br>(1単/3単/1複/3複)</td>
+            <td><em>habeō / habet<br>habēmus / habent</em></td>
+            <td><em>ho / ha<br>abbiamo / hanno</em></td>
+            <td><em>ai / a<br>avons / ont</em></td>
+            <td>助 <em>he/ha/hemos/han</em><br>所 <em>tengo/tiene</em></td>
+            <td><em>ter: tenho/tem<br>temos/têm</em></td>
+            <td>助 <em>am/a/am/au</em><br>所 <em>am/are/avem</em></td>
+          </tr>
+          <tr>
+            <td>現在・半過去<br>(<code>CANTĀRE</code> 1単)</td>
+            <td><em>cantō<br>cantābam</em></td>
+            <td><em>canto<br>cantavo</em></td>
+            <td><em>chante<br>chantais</em></td>
+            <td><em>canto<br>cantaba</em></td>
+            <td><em>canto<br>cantava</em></td>
+            <td><em>cânt<br>cântam</em></td>
+          </tr>
+          <tr>
+            <td>単純・複合過去<br>(1単)</td>
+            <td><em>cantāvī</em><br>—</td>
+            <td><em>cantai<br>ho cantato</em></td>
+            <td><em>chantai<br>ai chanté</em></td>
+            <td><em>canté<br>he cantado</em></td>
+            <td><em>cantei<br>tenho cantado</em>(反復)</td>
+            <td><em>cântai<br>am cântat</em></td>
+          </tr>
+          <tr>
+            <td>未来・条件法<br>(1単)</td>
+            <td><em>cantābō</em><br>—</td>
+            <td><em>canterò<br>canterei</em></td>
+            <td><em>chanterai<br>chanterais</em></td>
+            <td><em>cantaré<br>cantaría</em></td>
+            <td><em>cantarei<br>cantaria</em></td>
+            <td><em>voi cânta</em>(口<em>o să</em>)<br><em>aș cânta</em></td>
+          </tr>
+          <tr>
+            <td>接続法 現・半過<br>(1単)</td>
+            <td><em>cantem<br>cantārem</em></td>
+            <td><em>canti<br>cantassi</em></td>
+            <td><em>chante<br>(chantasse)</em></td>
+            <td><em>cante<br>cantara / cantase</em></td>
+            <td><em>cante<br>cantasse</em></td>
+            <td><em>să cânt</em><br>過 <em>să fi cântat</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 10: 5-Step Conversion Method & Learning Roadmap (Topic 50) -->
+  <section class="sec">
+    <h2>文法変換5ステップ思考法と同時多言語学習ロードマップ</h2>
+    <div class="split-4-8">
+      <div>
+        <h3>3フェーズ同時学習の戦略</h3>
+        <p>音韻リファレンスと連動させ、規則性の高い<strong>イタリア語またはスペイン語</strong>を基準軸に置くと、残り4言語を「差分パラメータ」として高速に吸収できる。</p>
+        <ul class="clean-list">
+          <li><strong>Phase 1（イベリア組：西⇔葡）</strong>：共通の2コピュラ・接続法半過去を土台に、葡の人称不定詞・接続法未来・EP/BP分岐を差分習得。</li>
+          <li><strong>Phase 2（中央革新組：伊⇔仏）</strong>：伊の2助動詞・<code>ci/ne</code> を橋渡しに、仏の非プロドロップ・部分冠詞・3段階疑問文へ移行。</li>
+          <li><strong>Phase 3（東ロマンス組：羅）</strong>：共通基盤に格屈折・後置冠詞・<code>să</code> 補文・スラヴ系要素を上乗せ。</li>
+        </ul>
+        <p style="margin-top:14px; font-size:14px;"><strong>干渉（インターフェアランス）防止：</strong>単言語の丸暗記を避け「差分パラメータ表」で対比し、出力練習は言語別に時間帯・媒体を分ける。既習ロマンス語経由で次言語を学ぶラダリングも極めて有効である。</p>
+      </div>
+      <div>
+        <h3>任意の文を5言語へ変換する5ステップ思考法</h3>
+        <ol class="num-list">
+          <li><strong>名詞句のパラメータ決定：</strong>羅の3性（両性中性）・G-D格・後置冠詞と、他4言語の2性・前置冠詞・数標示（<code>-s</code> vs 母音複数、仏は限定詞＋義務的部分冠詞）を確定する。</li>
+          <li><strong>主語と語順・DOMの設定：</strong>仏の非プロドロップ（厳格SVO・虚辞 <code>il</code>・分裂文）と他4言語のプロドロップ（柔軟VS倒置）を切り替え、特定人的目的語には西 <code>a</code>・羅 <code>pe</code>（＋クリティック重複）を付与する。</li>
+          <li><strong>時制・アスペクト・コピュラの選択：</strong>口語過去（複合過去：仏・北伊・羅 vs 単純過去：西・葡）、完了助動詞（2種：伊・仏 vs 単一：西・葡・羅）、進行相（西・BP高 vs 仏低・羅なし）、<code>ser/estar</code> 分裂を適用する。</li>
+          <li><strong>法と従属節の切替：</strong>思考動詞肯定の接続法（伊）、接続法半過去の現役度（伊西葡 vs 仏消滅）、仮定文3類型、そして<strong>葡の人称不定詞</strong>と<strong>羅の <code>să</code>＋接続法</strong>（不定詞回避）を切り替える。</li>
+          <li><strong>クリティック・否定・敬称の仕上げ：</strong>クリティック語順（EP後置/中置・肯定命令反転）、否定循環（仏 <code>ne...pas &gt; pas</code>・羅厳格NC）、敬称体系（<code>vous / Lei / usted / você / dumneavoastră</code>）を整えて文を完結させる。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

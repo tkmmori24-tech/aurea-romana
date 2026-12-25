@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lăąy Rhămęy — 破滅ロマンス語・ラテン語魔改造ラボ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F7F8FA;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #64748B;
+      --hair: #E2E8F0;
+      --accent: #B91C1C;
+      --accent-soft: #FEF2F2;
+      --accent-2: #0F766E;
+      --accent-2-soft: #F0FDFA;
+      --accent-3: #4338CA;
+      --accent-3-soft: #EEF2FF;
+      --band-bg: #0B1020;
+      --band-panel: #131B2E;
+      --band-ink: #F8FAFC;
+      --band-mute: #94A3B8;
+      --band-hair: #26324C;
+      --band-red: #F87171;
+      --band-teal: #2DD4BF;
+      --band-amber: #FBBF24;
+      --pad-x: clamp(20px, 6.5vw, 88px);
+      --font-serif: "Shippori Mincho", "Instrument Serif", Georgia, serif;
+      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Shared Docs Navigation */
+    .rp-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      padding: 10px var(--pad-x);
+      background: #070B16;
+      border-bottom: 1px solid var(--band-hair);
+      font-size: 0.78rem;
+    }
+    .rp-nav-brand {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--band-teal);
+      margin-right: 6px;
+    }
+    .rp-nav a {
+      color: var(--band-mute);
+      text-decoration: none;
+      padding: 3px 9px;
+      border-radius: 6px;
+      transition: background 0.14s, color 0.14s;
+    }
+    .rp-nav a:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .rp-nav a.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+    /* Hero Band */
+    .hero {
+      background: radial-gradient(1200px 520px at 85% -10%, rgba(185, 28, 28, 0.28), transparent 65%),
+                  radial-gradient(900px 420px at 10% 110%, rgba(15, 118, 110, 0.22), transparent 60%),
+                  var(--band-bg);
+      color: var(--band-ink);
+      padding: 56px var(--pad-x) 48px;
+      border-bottom: 1px solid var(--band-hair);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--band-red);
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--band-red);
+      box-shadow: 0 0 12px var(--band-red);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      line-height: 1.18;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      max-width: 760px;
+      color: var(--band-mute);
+      margin: 0;
+      font-size: 0.98rem;
+    }
+
+    .hero-eq {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--band-hair);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--band-teal);
+      white-space: nowrap;
+    }
+
+    .kpi-strip {
+      max-width: 1220px;
+      margin: 28px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi {
+      background: var(--band-panel);
+      border: 1px solid var(--band-hair);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      color: var(--band-mute);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 600;
+      margin-top: 2px;
+      color: var(--band-ink);
+    }
+
+    .kpi-val.red { color: var(--band-red); }
+    .kpi-val.teal { color: var(--band-teal); }
+    .kpi-val.amber { color: var(--band-amber); }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px var(--pad-x) 84px;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .sec-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .sec-desc {
+      color: var(--mute);
+      margin: 0 0 18px;
+      font-size: 0.93rem;
+    }
+
+    /* Lab Console */
+    .console-card {
+      background: var(--card);
+      border: 1px solid var(--hair);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .level-tabs {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .level-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--ink2);
+      transition: all 0.15s ease;
+    }
+
+    .level-btn:hover { background: rgba(15, 23, 42, 0.06); }
+
+    .level-btn.active {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .level-btn[data-level="3"].active { background: var(--accent); }
+    .level-btn[data-level="4"].active { background: #581C87; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .preset-chip {
+      border: 1px solid var(--hair);
+      background: #F8FAFC;
+      color: var(--ink2);
+      font-size: 0.79rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: all 0.14s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .input-box {
+      width: 100%;
+      min-height: 76px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--hair);
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      color: var(--ink);
+      background: #FCFDFE;
+      resize: vertical;
+      transition: border-color 0.15s;
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    /* Divergence Meter */
+    .meter-wrap {
+      margin: 16px 0 20px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid var(--hair);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      align-items: center;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      margin-bottom: 6px;
+      color: var(--ink2);
+    }
+
+    .bar-bg {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.ipa { background: linear-gradient(90deg, #0F766E, #B91C1C); }
+    .bar-fill.ortho { background: linear-gradient(90deg, #4338CA, #9333EA); }
+
+    .french-mark {
+      position: absolute;
+      left: 44%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #0F172A;
+    }
+
+    /* Output Cards */
+    .out-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .out-card {
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+      padding: 16px;
+      background: #FCFDFE;
+      position: relative;
+    }
+
+    .out-card.primary {
+      border-color: #FECACA;
+      background: #FFFBFB;
+    }
+
+    .out-card.abyssal {
+      border-color: #C7D2FE;
+      background: #FAF9FF;
+    }
+
+    .out-card.cyrillic {
+      border-color: #99F6E4;
+      background: #F7FFFE;
+    }
+
+    .out-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mute);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .out-text {
+      font-family: var(--font-mono);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+      line-height: 1.45;
+    }
+
+    .out-card.primary .out-text { color: var(--accent); }
+    .out-card.abyssal .out-text { color: var(--accent-3); }
+    .out-card.cyrillic .out-text { color: var(--accent-2); }
+
+    .out-sub {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--mute);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--hair);
+      background: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: var(--ink2);
+    }
+
+    .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* Word Selector & Trace Microscope */
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 14px;
+    }
+
+    .word-chip {
+      border: 1px solid var(--hair);
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s;
+    }
+
+    .word-chip .arr { color: var(--mute); }
+    .word-chip .res { color: var(--accent); font-weight: 600; }
+
+    .word-chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .word-chip.active .res { color: var(--band-amber); }
+
+    .trace-box {
+      background: var(--band-bg);
+      color: var(--band-ink);
+      border-radius: 12px;
+      padding: 20px 22px;
+      border: 1px solid var(--band-hair);
+    }
+
+    .trace-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--band-hair);
+    }
+
+    .trace-title {
+      font-family: var(--font-mono);
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .trace-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--band-teal);
+    }
+
+    .badge.warn { color: var(--band-amber); }
+    .badge.red { color: var(--band-red); }
+
+    .trace-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .trace-row {
+      display: grid;
+      grid-template-columns: 112px 1fr 1.25fr;
+      gap: 12px;
+      align-items: baseline;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--band-teal);
+      font-size: 0.85rem;
+    }
+
+    .trace-row[data-phase="V_Cat"] { border-left-color: var(--band-amber); }
+    .trace-row[data-phase="C_Cat"] { border-left-color: var(--band-red); }
+    .trace-row[data-phase="E_Cat"], .trace-row[data-phase="E_Cat(L4)"] { border-left-color: #C084FC; }
+    .trace-row[data-phase="O_Cat"] { border-left-color: #60A5FA; }
+
+    .tr-id {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--band-mute);
+    }
+
+    .tr-trans {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: #fff;
+    }
+
+    .tr-trans .bef { color: #94A3B8; }
+    .tr-trans .aft { color: var(--band-amber); font-weight: 600; }
+
+    .tr-note {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+    }
+
+    /* Chain Shift Diagram */
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .diag-card {
+      background: var(--card);
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .diag-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      margin: 0 0 8px;
+    }
+
+    .diag-card p {
+      font-size: 0.86rem;
+      color: var(--mute);
+      margin: 0 0 14px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--hair);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #F1F5F9;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink2);
+    }
+
+    tbody tr.clickable { cursor: pointer; transition: background 0.12s; }
+    tbody tr.clickable:hover { background: var(--accent-soft); }
+
+    .mono { font-family: var(--font-mono); }
+    .c-khim { color: var(--accent); font-weight: 600; }
+    .c-abys { color: var(--accent-3); }
+    .c-cyrl { color: var(--accent-2); }
+
+    /* Morphology Cards */
+    .morph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .morph-card {
+      background: var(--card);
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .morph-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .morph-title strong { font-family: var(--font-serif); font-size: 1.02rem; }
+
+    .pill-ok {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      border: 1px solid #99F6E4;
+      font-weight: 600;
+    }
+
+    .morph-list {
+      display: grid;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+    }
+
+    .morph-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: #F8FAFC;
+    }
+
+    @media (max-width: 760px) {
+      .trace-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="rp-nav" aria-label="Romance Phonology Docs Navigation">
+  <span class="rp-nav-brand">ROMANCE-PHONOLOGY</span>
+  <a href="cataclysmic_latin_grammar_lab.html">文法ラボ (Aurea v8.0 GA)</a>
+  <a href="cataclysmic_latin_lab.html" class="active">音韻ラボ (Lăąy Rhămęy)</a>
+  <a href="romance_phonology_compendium.html">5言語音韻総覧</a>
+  <a href="romance_grammar_compendium.html">5言語文法総覧</a>
+  <a href="aurea_romana_v5_1_report.html">v5.1 歴史アーカイブ</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> CATACLYSMIC ROMANCE PHONOLOGY LAB</div>
+      <h1>Lăąy Rhămęy — 破滅ロマンス語 魔改造ラボ</h1>
+      <p class="hero-sub">
+        ラテン語の<strong>本質（語源・強勢アンカー・文法対立・無例外音韻対応）</strong>は1ミリも変えずに、
+        <strong>ガワ（発音IPAと綴り正書法）</strong>だけを5段階14法則の連鎖推移で破滅的に魔改造する決定論的音韻実験室。
+      </p>
+    </div>
+    <div class="hero-eq">
+      W<sub>Cat</sub> = O<sub>Cat</sub> ∘ E<sub>Cat</sub> ∘ C<sub>Cat</sub> ∘ V<sub>Cat</sub> ∘ N<sub>Cat</sub>(W<sub>Lat</sub>)
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">言語名 (LATĪNAM RŌMĀNAM)</div>
+      <div class="kpi-val amber">Lăąy Rhămęy</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">30語 平均IPA乖離度 (L3)</div>
+      <div class="kpi-val red">94.3% <span style="font-size:0.72rem;color:#94A3B8;">(Euphony ON / Raw 95.5%)</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">30語 衝突数 (弁別本質保存)</div>
+      <div class="kpi-val teal">0 / 30 <span style="font-size:0.75rem;color:#94A3B8;">(100%ユニーク)</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">形態対立保存 (NOVUS / AMĀRE)</div>
+      <div class="kpi-val teal">5/5 · 6/6</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- SECTION 1: LIVE CONSOLE -->
+  <section id="console">
+    <h2><span class="sec-tag">01</span> リアルタイム魔改造コンソール</h2>
+    <p class="sec-desc">
+      任意のラテン語単語または文章（マクロン有無どちらも可）を入力してください。破壊度 L1〜L4 を切り替えると、14の順序付き音韻法則と3系統の異化正書法がリアルタイムに発火します。
+    </p>
+
+    <div class="console-card">
+      <div class="controls-row">
+        <div class="level-tabs" id="levelTabs">
+          <button class="level-btn" data-level="1">L1 初期西ロマンス (~25%)</button>
+          <button class="level-btn" data-level="2">L2 5言語最凶合体 (~55%)</button>
+          <button class="level-btn active" data-level="3">L3 破滅ロマンス標準 (~85%)</button>
+          <button class="level-btn" data-level="4">L4 終末声調崩壊 (~95%)</button>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;font-family:var(--font-mono);color:var(--ink2);cursor:pointer;background:#F0FDFA;border:1px solid #99F6E4;padding:6px 12px;border-radius:8px;">
+          <input type="checkbox" id="euphonyToggle" checked>
+          <span>口語流麗化 (Euphony: 発音修復)</span>
+        </label>
+      </div>
+
+      <div class="preset-bar" id="presetBar">
+        <button class="preset-chip" data-text="Veni, vidi, vici.">Veni, vidi, vici.</button>
+        <button class="preset-chip" data-text="Alea iacta est.">Alea iacta est.</button>
+        <button class="preset-chip" data-text="Cogito, ergo sum.">Cogito, ergo sum.</button>
+        <button class="preset-chip" data-text="Carpe diem, quam minimum credula postero.">Carpe diem...</button>
+        <button class="preset-chip" data-text="Gallia est omnis dīvīsa in partēs trēs, quārum ūnam incolunt Belgae, aliam Aquītānī, tertiam quī ipsōrum linguā Celtae, nostrā Gallī appellantur.">ガリア戦記 全文</button>
+        <button class="preset-chip" data-text="Quod sī nōn hīs tantus fructus ostenderētur, et sī ex hīs studiīs dēlectātiō sōla peterētur, tamen (ut opīnor) hanc animī adversiōnem hūmānissimam ac līberālissimam iūdicārētis.">キケロ『アルキアス弁護論』</button>
+        <button class="preset-chip" data-text="Egō iam venīre, egō iam vidēre, egō iam vincere.">無屈折『来た見た勝った』</button>
+        <button class="preset-chip" data-text="Pater noster, qui es in caelis, nomen tuum.">Pater noster...</button>
+        <button class="preset-chip" data-text="Amor omnia vincit, tempus fugit.">Amor omnia vincit...</button>
+        <button class="preset-chip" data-text="NOCTEM FOCUM AQUAM OCULUM FĪLIUM CLĀVEM SEPTIMĀNAM">魔改造7大代表語</button>
+      </div>
+
+      <textarea id="latinInput" class="input-box" spellcheck="false" placeholder="ラテン語を入力（例: Veni, vidi, vici. / NOCTEM / AQUAM）">Veni, vidi, vici.</textarea>
+
+      <div class="meter-wrap">
+        <div>
+          <div class="meter-head">
+            <span>IPA 音韻乖離度（縦線＝仏語44%）</span>
+            <strong id="ipaDivVal">0%</strong>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill ipa" id="ipaDivBar" style="width:0%"></div>
+            <div class="french-mark" title="フランス語 44%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="meter-head">
+            <span>Khimera 正書法乖離度</span>
+            <strong id="orthoDivVal">0%</strong>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill ortho" id="orthoDivBar" style="width:0%"></div>
+            <div class="french-mark" title="フランス語 44%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="out-grid">
+        <div class="out-card primary">
+          <div class="out-label">
+            <span>Compact · 1音素1文字圧縮</span>
+            <button class="copy-btn" data-copy="outCompact">Copy</button>
+          </div>
+          <div class="out-text" id="outCompact"></div>
+          <div class="out-sub">多重字ゼロ・極限短縮正書法（ラテン語より短い）</div>
+        </div>
+
+        <div class="out-card">
+          <div class="out-label">
+            <span>Khimera · 表音異化（多重字）</span>
+            <button class="copy-btn" data-copy="outKhimera">Copy</button>
+          </div>
+          <div class="out-text" id="outKhimera"></div>
+          <div class="out-sub">ウラル＝スラヴ表音体（sz, kh, rh 等の多重字表記）</div>
+        </div>
+
+        <div class="out-card abyssal">
+          <div class="out-label">
+            <span>Abyssal · 黙字化石</span>
+            <button class="copy-btn" data-copy="outAbyssal">Copy</button>
+          </div>
+          <div class="out-text" id="outAbyssal"></div>
+          <div class="out-sub">深淵ガロ＝ケルト歴史正書法（脱落子音が黙字で残留）</div>
+        </div>
+
+        <div class="out-card cyrillic">
+          <div class="out-label">
+            <span>Cyrillic · 異文字転記</span>
+            <button class="copy-btn" data-copy="outCyrillic">Copy</button>
+          </div>
+          <div class="out-text" id="outCyrillic"></div>
+          <div class="out-sub">旧ルーマニア＝スラヴ転記（完全異文字ガワ）</div>
+        </div>
+
+        <div class="out-card">
+          <div class="out-label">
+            <span>IPA · 破滅音声表記</span>
+            <button class="copy-btn" data-copy="outIpa">Copy</button>
+          </div>
+          <div class="out-text" id="outIpa"></div>
+          <div class="out-sub">実際の発音（L4は4声調 ˥ / ˥˩ / ˧˥ / ˨ を出力）</div>
+        </div>
+      </div>
+
+      <!-- Word selector & trace -->
+      <div class="word-chips" id="wordChips"></div>
+
+      <div class="trace-box" id="traceBox">
+        <div class="trace-header">
+          <div class="trace-title" id="traceTitle">Derivation Microscope</div>
+          <div class="trace-meta" id="traceMeta"></div>
+        </div>
+        <div class="trace-list" id="traceList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1.5: CICERO AUDIO SHOWCASE -->
+  <section id="audioShowcase">
+    <h2><span class="sec-tag">AUDIO</span> キケロ『アルキアス弁護論』音声聴き比べ（Before / After）</h2>
+    <p class="sec-desc">
+      同じキケロ第16節を、①古典ラテン語原文 → ②L3 破滅ロマンス語 → ③L4 4声調版 の3音声で聴き比べできます（Gemini TTS 合成）。
+    </p>
+    <div class="out-grid">
+      <div class="out-card">
+        <div class="out-label"><span>01 · 古典ラテン語原文（Before）</span></div>
+        <audio controls preload="metadata" style="width:100%;margin:6px 0 8px;">
+          <source src="../cataclysm/audio/cicero_01_latin_original.mp3" type="audio/mpeg">
+          <source src="../cataclysm/audio/cicero_01_latin_original.wav" type="audio/wav">
+        </audio>
+        <div class="out-sub mono">Quod sī nōn hīs tantus fructus ostenderētur...</div>
+      </div>
+      <div class="out-card primary">
+        <div class="out-label"><span>02 · L3 破滅ロマンス語（Compact/Euphony）</span></div>
+        <audio controls preload="metadata" style="width:100%;margin:6px 0 8px;">
+          <source src="../cataclysm/audio/cicero_02_l3_cataclysmic.mp3" type="audio/mpeg">
+          <source src="../cataclysm/audio/cicero_02_l3_cataclysmic.wav" type="audio/wav">
+        </audio>
+        <div class="out-sub mono">Fwöd hay nų ayš sǫš xâš îštădrwar...</div>
+      </div>
+      <div class="out-card abyssal">
+        <div class="out-label"><span>03 · L4 終末声調崩壊版（4声調 Tonogenesis）</span></div>
+        <audio controls preload="metadata" style="width:100%;margin:6px 0 8px;">
+          <source src="../cataclysm/audio/cicero_03_l4_tonal.mp3" type="audio/mpeg">
+          <source src="../cataclysm/audio/cicero_03_l4_tonal.wav" type="audio/wav">
+        </audio>
+        <div class="out-sub mono">Fwöˋ hayˊ nų ayˇ sǫˇ xîˇ îštădrwar...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CHAIN SHIFT DIAGRAMS -->
+  <section id="diagrams">
+    <h2><span class="sec-tag">02</span> なぜ「本質」が壊れないのか？ — 衝突回避の2大連鎖図</h2>
+    <p class="sec-desc">
+      ランダムな破壊は同音異義語だらけになり言語を殺します。本体系では<strong>先行退避（Wave 1）→ 引き込み連鎖（Wave 2）</strong>と<strong>母音循環回転</strong>により、全音素の1対1の弁別構造（本質）を温存したままガワだけを丸ごと入れ替えています。
+    </p>
+
+    <div class="diagram-grid">
+      <div class="diag-card">
+        <h3>語頭子音・引き込み連鎖（Hyper-Grimm Drag Chain）</h3>
+        <p>西語 <code>f-→∅</code>・古希式 <code>s-→h</code>・仏西口蓋化で空いた枠へ、無声・有声閉鎖音と <code>v-</code> が玉突きで雪崩れ込むため衝突ゼロ。</p>
+        <svg viewBox="0 0 460 225" width="100%" aria-label="子音引き込み連鎖図">
+          <defs>
+            <marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#B91C1C"/>
+            </marker>
+            <marker id="arrT" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#0F766E"/>
+            </marker>
+          </defs>
+          <!-- Row 1: Labial -->
+          <text x="8" y="34" font-family="JetBrains Mono" font-size="11" fill="#64748B">両唇</text>
+          <rect x="46" y="14" width="46" height="30" rx="6" fill="#EEF2FF" stroke="#4338CA"/><text x="69" y="34" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">v-</text>
+          <line x1="94" y1="29" x2="122" y2="29" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+          <rect x="126" y="14" width="46" height="30" rx="6" fill="#F0FDFA" stroke="#0F766E"/><text x="149" y="34" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">b-</text>
+          <line x1="174" y1="29" x2="202" y2="29" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+          <rect x="206" y="14" width="46" height="30" rx="6" fill="#FEF2F2" stroke="#B91C1C"/><text x="229" y="34" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">p-</text>
+          <line x1="254" y1="29" x2="282" y2="29" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrR)"/>
+          <rect x="286" y="14" width="46" height="30" rx="6" fill="#FEF2F2" stroke="#B91C1C"/><text x="309" y="34" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">f-</text>
+          <line x1="334" y1="29" x2="366" y2="29" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrR)"/>
+          <rect x="370" y="14" width="80" height="30" rx="6" fill="#0F172A"/><text x="410" y="34" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#FBBF24">∅ / x-</text>
+
+          <!-- Row 2: Coronal -->
+          <text x="8" y="96" font-family="JetBrains Mono" font-size="11" fill="#64748B">歯茎</text>
+          <rect x="126" y="76" width="46" height="30" rx="6" fill="#F0FDFA" stroke="#0F766E"/><text x="149" y="96" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">d-</text>
+          <line x1="174" y1="91" x2="202" y2="91" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+          <rect x="206" y="76" width="46" height="30" rx="6" fill="#FEF2F2" stroke="#B91C1C"/><text x="229" y="96" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">t-</text>
+          <line x1="254" y1="91" x2="282" y2="91" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrR)"/>
+          <rect x="286" y="76" width="46" height="30" rx="6" fill="#FEF2F2" stroke="#B91C1C"/><text x="309" y="96" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">s-</text>
+          <line x1="334" y1="91" x2="366" y2="91" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrR)"/>
+          <rect x="370" y="76" width="80" height="30" rx="6" fill="#0F172A"/><text x="410" y="96" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#FBBF24">h- (退避)</text>
+
+          <!-- Row 3: Velar -->
+          <text x="8" y="158" font-family="JetBrains Mono" font-size="11" fill="#64748B">軟口蓋</text>
+          <rect x="126" y="138" width="46" height="30" rx="6" fill="#F0FDFA" stroke="#0F766E"/><text x="149" y="158" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">g-</text>
+          <line x1="174" y1="153" x2="202" y2="153" stroke="#0F766E" stroke-width="2" marker-end="url(#arrT)"/>
+          <rect x="206" y="138" width="46" height="30" rx="6" fill="#FEF2F2" stroke="#B91C1C"/><text x="229" y="158" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">k-</text>
+          <line x1="254" y1="153" x2="282" y2="153" stroke="#B91C1C" stroke-width="2" marker-end="url(#arrR)"/>
+          <rect x="286" y="138" width="60" height="30" rx="6" fill="#0F172A"/><text x="316" y="158" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#2DD4BF">x- (o/u)</text>
+          <rect x="356" y="138" width="94" height="30" rx="6" fill="#0F172A"/><text x="403" y="158" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="11" fill="#F87171">ca→ʃ / ce→θ</text>
+
+          <!-- Row 4: Clusters -->
+          <text x="8" y="210" font-family="JetBrains Mono" font-size="11" fill="#64748B">特殊群</text>
+          <rect x="64" y="190" width="118" height="28" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/><text x="123" y="209" text-anchor="middle" font-family="JetBrains Mono" font-size="11">pl/cl/fl → ç-</text>
+          <rect x="192" y="190" width="118" height="28" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/><text x="251" y="209" text-anchor="middle" font-family="JetBrains Mono" font-size="11">qu/gu → p/b→w</text>
+          <rect x="320" y="190" width="130" height="28" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/><text x="385" y="209" text-anchor="middle" font-family="JetBrains Mono" font-size="11">-ct-→ʃ / -x-→fʃ</text>
+        </svg>
+      </div>
+
+      <div class="diag-card">
+        <h3>強勢母音の大循環回転（Great Cataclysmic Vowel Shift）</h3>
+        <p>英語大母音推移（<code>ī→aj</code>）・仏語（<code>ū→y→ɥi, ē→wa, ō→øw</code>）・羅語（<code>ŭ保存→ɨ/əw</code>・メタフォニー）を循環接続し全8母音を非衝突シフト。</p>
+        <svg viewBox="0 0 460 225" width="100%" aria-label="母音循環回転図">
+          <rect x="14" y="14" width="104" height="44" rx="8" fill="#FEF2F2" stroke="#B91C1C"/>
+          <text x="66" y="33" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">ī → aj</text>
+          <text x="66" y="49" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#64748B">英語式先行退避</text>
+
+          <rect x="132" y="14" width="104" height="44" rx="8" fill="#EEF2FF" stroke="#4338CA"/>
+          <text x="184" y="33" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">ū → y → ɥi</text>
+          <text x="184" y="49" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#64748B">仏前舌化＋上昇</text>
+
+          <rect x="250" y="14" width="96" height="44" rx="8" fill="#F0FDFA" stroke="#0F766E"/>
+          <text x="298" y="33" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">ĕ → ji/ja</text>
+          <text x="298" y="49" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#64748B">開ji / 閉ja</text>
+
+          <rect x="358" y="14" width="92" height="44" rx="8" fill="#F0FDFA" stroke="#0F766E"/>
+          <text x="404" y="33" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">ŏ → ø/wœ</text>
+          <text x="404" y="49" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#64748B">開ø / 閉wœ</text>
+
+          <rect x="14" y="84" width="104" height="44" rx="8" fill="#FFFBEB" stroke="#D97706"/>
+          <text x="66" y="103" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">a → ej/ɔ</text>
+          <text x="66" y="119" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#64748B">開ej / 閉ɔ</text>
+
+          <rect x="132" y="84" width="104" height="44" rx="8" fill="#FFFBEB" stroke="#D97706"/>
+          <text x="184" y="103" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">ē/ĭ → wa/ɨ</text>
+          <text x="184" y="119" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#64748B">仏oi[wa]×羅ɨ</text>
+
+          <rect x="250" y="84" width="96" height="44" rx="8" fill="#FFFBEB" stroke="#D97706"/>
+          <text x="298" y="103" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">ō → øw/u</text>
+          <text x="298" y="119" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#64748B">仏eu×閉u</text>
+
+          <rect x="358" y="84" width="92" height="44" rx="8" fill="#F5F3FF" stroke="#7C3AED"/>
+          <text x="404" y="103" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="13">ŭ → əw/ɨ</text>
+          <text x="404" y="119" text-anchor="middle" font-family="Noto Sans JP" font-size="10" fill="#64748B">羅短u独立保持</text>
+
+          <rect x="14" y="152" width="436" height="60" rx="8" fill="#0F172A"/>
+          <text x="28" y="176" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#2DD4BF">メタフォニー憑依（語尾消滅後の文法保存エンジン）</text>
+          <text x="28" y="198" font-family="JetBrains Mono" font-size="11" fill="#CBD5E1">語末-i → 前舌/y + Cʲ  |  語末-a → ɔ/o/u→wa  |  語末-ō → a→øw  |  語末-nt → -ŋ</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MORPHOLOGY PRESERVATION -->
+  <section id="morphology">
+    <h2><span class="sec-tag">03</span> 本質保存の証明 — 語尾崩壊後も100%生き残るラテン語文法</h2>
+    <p class="sec-desc">
+      語末母音がすべて消え去っているにもかかわらず、メタフォニー憑依・強勢移動（ブーツ動詞）・口蓋化幽霊・鼻音語尾保存により、ラテン語の性・数・人称の区別が完全に維持されます（現在の選択レベルに連動）。
+    </p>
+    <div class="morph-grid" id="morphGrid"></div>
+  </section>
+
+  <!-- SECTION 4: 30 COGNATES MASTER TABLE -->
+  <section id="cognates30">
+    <h2><span class="sec-tag">04</span> 厳選コグネイト30語 破滅変換マスター表</h2>
+    <p class="sec-desc">
+      <code>cognate_30_master_table.md</code> の全30語を現在の破壊度レベルで一括変換。任意の行をクリックすると、上のコンソール＆解剖顕微鏡で全14ステップを詳細追跡できます。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>ラテン語</th>
+            <th>意味</th>
+            <th>IPA</th>
+            <th>Compact (圧縮体)</th>
+            <th>Khimera (表音異化)</th>
+            <th>Abyssal (黙字化石)</th>
+            <th>Cyrillic (異文字)</th>
+            <th>乖離度 (IPA/綴)</th>
+          </tr>
+        </thead>
+        <tbody id="cognatesBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// =========================================================================
+// Cataclysmic Romance Engine (JS Exact Port of cataclysm/engine.py)
+// =========================================================================
+const MACRON_LEXICON = {
+  petram:"petram", terram:"terram", novum:"novum", novam:"novam", novos:"novōs", novas:"novās", novi:"novī",
+  portam:"portam", mare:"mare", sitem:"sitem", florem:"flōrem", flores:"flōrēs", gulam:"gulam",
+  lunam:"lūnam", aurum:"aurum", rotam:"rotam", focum:"focum", capram:"capram", caelum:"caelum",
+  caelis:"caelīs", gentem:"gentem", filium:"fīlium", ferrum:"ferrum", vineam:"vīneam", puteum:"puteum",
+  clavem:"clāvem", oculum:"oculum", noctem:"noctem", lactem:"lactem", coxam:"coxam", pugnum:"pugnum",
+  septem:"septem", somnum:"somnum", pensare:"pēnsāre", hominem:"hominem", manum:"manum",
+  aquam:"aquam", linguam:"linguam", patrem:"patrem", pater:"pater", matrem:"mātrem", fratrem:"frātrem",
+  vitam:"vītam", amicum:"amīcum", amici:"amīcī", lupum:"lupum", lupi:"lupī", lupam:"lupam",
+  septimanam:"septimānam", latinam:"latīnam", romanam:"rōmānam", vulgarem:"vulgārem",
+  bellum:"bellum", bonum:"bonum", bonam:"bonam", boni:"bonī", canem:"canem", solem:"sōlem",
+  scholam:"scholam", stellam:"stēllam", telam:"tēlam", caballum:"caballum", caballos:"caballōs",
+  annum:"annum", arborem:"arborem", causam:"causam", directum:"dīrēctum", strictum:"strictum",
+  hospitalem:"hospitālem", integrum:"integrum", legalem:"lēgālem", operam:"operam", radium:"radium",
+  mutare:"mūtāre", cantare:"cantāre", dormire:"dormīre", amare:"amāre",
+  amo:"amō", amas:"amās", amat:"amat", amamus:"amāmus", amatis:"amātis", amant:"amant",
+  venio:"veniō", venis:"venīs", venit:"venit", venimus:"venīmus", venitis:"venītis", veniunt:"veniunt",
+  possum:"possum", potes:"potes", potest:"potest", possumus:"possumus", potestis:"potestis", possunt:"possunt",
+  veni:"vēnī", vidi:"vīdī", vici:"vīcī", alea:"ālea", iacta:"iacta", jacta:"iacta", est:"est",
+  cogito:"cōgitō", ergo:"ergō", sum:"sum", carpe:"carpe", diem:"diem", quam:"quam", minimum:"minimum",
+  credula:"crēdula", postero:"posterō", gallia:"gallia", omnis:"omnis", divisa:"dīvīsa", in:"in",
+  partes:"partēs", tres:"trēs", noster:"noster", qui:"quī", es:"es", sanctificetur:"sānctificētur",
+  nomen:"nōmen", tuum:"tuum", adveniat:"adveniat", regnum:"rēgnum", fiat:"fīat", voluntas:"voluntās",
+  tua:"tua", sicut:"sīcut", caelo:"caelō", et:"et", terra:"terra", panem:"pānem", nostrum:"nostrum",
+  cotidianum:"cotīdiānum", da:"dā", nobis:"nōbīs", hodie:"hodiē",
+  amor:"amor", omnia:"omnia", vincit:"vincit", tempus:"tempus", fugit:"fugit",
+  memento:"mementō", mori:"morī", veritas:"vēritās", lux:"lūx", mundi:"mundī", deus:"deus",
+  rex:"rēx", regem:"rēgem", corpus:"corpus", cor:"cor", ignis:"ignis", ventus:"ventus",
+  sanguinem:"sanguinem", gladium:"gladium"
+};
+
+const VOWELS_RAW = new Set(Array.from("aeiouāēīōūăĕĭŏŭ"));
+const LONG_VOWELS = new Set(Array.from("āēīōū"));
+const OBSTRUENTS = new Set(["p","b","t","d","k","g","f"]);
+const LIQUIDS = new Set(["r","l"]);
+
+function stripDiacritics(s) {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function levenshtein(a, b) {
+  if (a.length < b.length) [a, b] = [b, a];
+  if (!b.length) return a.length;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const curr = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr.push(Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost));
+    }
+    prev = curr;
+  }
+  return prev[b.length];
+}
+
+function computeDivergence(src, dst) {
+  const s1 = stripDiacritics(src.toLowerCase()).replace(/[^a-z\u00C0-\u024F\u0250-\u02AF\u0370-\u04FF]/gi, "");
+  const s2 = stripDiacritics(dst.toLowerCase()).replace(/[^a-z\u00C0-\u024F\u0250-\u02AF\u0370-\u04FF]/gi, "");
+  if (!s1 && !s2) return 0;
+  const dist = levenshtein(s1, s2);
+  return Math.round(Math.min(100, (dist / Math.max(s1.length, s2.length, 1)) * 100) * 10) / 10;
+}
+
+function autoMacron(word) {
+  const w = word.toLowerCase().trim();
+  if (/[āēīōūăĕĭŏŭ]/.test(w)) return w;
+  if (MACRON_LEXICON[w]) return MACRON_LEXICON[w];
+  const rules = [
+    [/ationem$/, "ātiōnem"], [/tionem$/, "tiōnem"], [/tatem$/, "tātem"],
+    [/arium$/, "ārium"], [/osum$/, "ōsum"], [/osam$/, "ōsam"],
+    [/orem$/, "ōrem"], [/ores$/, "ōrēs"], [/orum$/, "ōrum"], [/arum$/, "ārum"],
+    [/are$/, "āre"], [/ire$/, "īre"], [/imus$/, "īmus"], [/amus$/, "āmus"],
+    [/atis$/, "ātis"], [/itis$/, "ītis"], [/anam$/, "ānam"], [/anum$/, "ānum"],
+    [/inam$/, "īnam"], [/inum$/, "īnum"], [/alem$/, "ālem"]
+  ];
+  for (const [pat, repl] of rules) {
+    if (pat.test(w)) return w.replace(pat, repl);
+  }
+  return w;
+}
+
+function tokenizeLatin(word) {
+  let w = word.toLowerCase()
+    .replace(/ph/g, "f").replace(/th/g, "t").replace(/ch/g, "k").replace(/y/g, "i").replace(/h/g, "");
+  const tokens = [];
+  let i = 0;
+  while (i < w.length) {
+    const ch = w[i];
+    const two = w.slice(i, i + 2);
+    if (two === "ae" || two === "oe" || two === "au") {
+      tokens.push(["V", two]); i += 2; continue;
+    }
+    if (two === "qu" && i + 2 < w.length && VOWELS_RAW.has(w[i + 2])) {
+      tokens.push(["C", "kʷ"]); i += 2; continue;
+    }
+    if (two === "gu" && i + 2 < w.length && VOWELS_RAW.has(w[i + 2])) {
+      tokens.push(["C", "ɡʷ"]); i += 2; continue;
+    }
+    if (ch === "x") { tokens.push(["C", "k"], ["C", "s"]); i++; continue; }
+    if (ch === "j") { tokens.push(["C", "j"]); i++; continue; }
+    if (ch === "i" && i + 1 < w.length && VOWELS_RAW.has(w[i + 1])) {
+      const prevV = tokens.length > 0 && tokens[tokens.length - 1][0] === "V";
+      if (i === 0 || prevV) { tokens.push(["C", "j"]); i++; continue; }
+    }
+    if (VOWELS_RAW.has(ch)) { tokens.push(["V", ch]); i++; continue; }
+    if (ch === "c" || ch === "q") tokens.push(["C", "k"]);
+    else if (ch === "g") tokens.push(["C", "ɡ"]);
+    else if (ch === "v") tokens.push(["C", "v"]);
+    else if (/[a-z]/.test(ch)) tokens.push(["C", ch]);
+    i++;
+  }
+  return tokens;
+}
+
+function syllabifyAndStress(tokens) {
+  const vIdx = [];
+  tokens.forEach((t, idx) => { if (t[0] === "V") vIdx.push(idx); });
+  if (!vIdx.length) {
+    return [{ onset: tokens.map(t => t[1]).join(""), nucleus: "", coda: "", stressed: true, isOpen: true, origNucleus: "", yodBlocked: false, nasal: false, metaphony: "", tone: "" }];
+  }
+  const onsets = [tokens.slice(0, vIdx[0]).map(t => t[1]).join("")];
+  const codas = [];
+  for (let vi = 0; vi < vIdx.length - 1; vi++) {
+    const cluster = tokens.slice(vIdx[vi] + 1, vIdx[vi + 1]).map(t => t[1]);
+    if (cluster.length === 0) { codas.push(""); onsets.push(""); }
+    else if (cluster.length === 1) { codas.push(""); onsets.push(cluster[0]); }
+    else if (cluster.length === 2) {
+      if (OBSTRUENTS.has(cluster[0]) && LIQUIDS.has(cluster[1])) {
+        codas.push(""); onsets.push(cluster[0] + cluster[1]);
+      } else {
+        codas.push(cluster[0]); onsets.push(cluster[1]);
+      }
+    } else {
+      if (OBSTRUENTS.has(cluster[cluster.length - 2]) && LIQUIDS.has(cluster[cluster.length - 1])) {
+        codas.push(cluster.slice(0, -2).join(""));
+        onsets.push(cluster[cluster.length - 2] + cluster[cluster.length - 1]);
+      } else {
+        codas.push(cluster.slice(0, -1).join(""));
+        onsets.push(cluster[cluster.length - 1]);
+      }
+    }
+  }
+  codas.push(tokens.slice(vIdx[vIdx.length - 1] + 1).map(t => t[1]).join(""));
+
+  const sylls = vIdx.map((vp, idx) => ({
+    onset: onsets[idx],
+    nucleus: tokens[vp][1],
+    coda: codas[idx],
+    stressed: false,
+    isOpen: codas[idx] === "",
+    origNucleus: tokens[vp][1],
+    yodBlocked: false,
+    nasal: false,
+    metaphony: "",
+    tone: ""
+  }));
+
+  if (sylls.length <= 2) sylls[0].stressed = true;
+  else {
+    const pen = sylls[sylls.length - 2];
+    const heavy = (!pen.isOpen) || LONG_VOWELS.has(pen.nucleus) || pen.nucleus.length === 2;
+    sylls[heavy ? sylls.length - 2 : sylls.length - 3].stressed = true;
+  }
+  return sylls;
+}
+
+function renderSylls(sylls) {
+  return sylls.filter(s => s.onset || s.nucleus || s.coda)
+    .map(s => (s.stressed ? "ˈ" : "") + s.onset + s.nucleus + s.coda).join(".");
+}
+
+function singlePassMap(text, pairs) {
+  const ordered = [...pairs].sort((a, b) => b[0].length - a[0].length);
+  let out = "", i = 0;
+  while (i < text.length) {
+    let matched = false;
+    for (const [src, dst] of ordered) {
+      if (text.startsWith(src, i)) { out += dst; i += src.length; matched = true; break; }
+    }
+    if (!matched) { out += text[i]; i++; }
+  }
+  return out;
+}
+
+function toCompact(ipa) {
+  let s = ipa.replace(/ˈ/g, "");
+  let tone = "";
+  for (const [sym, k] of [["˥˩","F"],["˧˥","R"],["˩˥","R"],["˥","H"],["˨","L"],["˩","L"]]) {
+    if (s.includes(sym)) { tone = k; s = s.replace(sym, ""); break; }
+  }
+  const map = [
+    ["dʒ","ǧ"],["tʃ","č"],["ts","c"],["dz","ʒ"],["kʷ","q"],["ɡʷ","ğ"],
+    ["ɥĩ","wį"],["ɥi","wy"],["wœ","wö"],["wø̃","wő"],["ø̃w","őw"],["øw","øw"],
+    ["ɨ̃w","îw"],["əw","ăw"],["ẽj","ęy"],["ãj","ąy"],["ej","ey"],["aj","ay"],
+    ["wã","wą"],["jã","yą"],["jĩ","yį"],["wa","wa"],["ja","ya"],["ji","yi"],
+    ["ã","ą"],["ɔ̃","ǫ"],["ẽ","ę"],["ɛ̃","ę"],["ĩ","į"],["ɨ̃","ŷ"],["ũ","ų"],["ø̃","ő"],
+    ["ʃ","š"],["ʒ","ž"],["θ","þ"],["ð","ð"],["x","x"],["ʁ","ř"],["ɾ","r"],
+    ["ç","ć"],["ʎ","ĺ"],["ɲ","ń"],["ŋ","ŋ"],["ɡ","g"],["ø","ø"],["œ","ö"],
+    ["y","ü"],["ɨ","â"],["ə","ă"],["ɛ","ä"],["ɔ","å"],["ɥ","w"],["j","y"],["ʲ","’"],["ː",""]
+  ];
+  s = singlePassMap(s, map);
+  if (s.startsWith("â")) s = "î" + s.slice(1);
+  if (s.endsWith("â")) s = s.slice(0, -1) + "î";
+  if (tone) s += ({H:"ˊ", R:"ˇ", F:"ˋ", L:""})[tone];
+  return s;
+}
+
+function toKhimera(ipa) {
+  let s = ipa.replace(/ˈ/g, "");
+  let tone = "";
+  for (const [sym, k] of [["˥˩","F"],["˧˥","R"],["˩˥","R"],["˥","H"],["˨","L"],["˩","L"]]) {
+    if (s.includes(sym)) { tone = k; s = s.replace(sym, ""); break; }
+  }
+  const map = [
+    ["dʒ","dzs"],["tʃ","cz"],["ts","c"],["dz","dz"],["kʷ","qw"],["ɡʷ","gw"],
+    ["ɥĩ","űį"],["ɥi","űy"],["wœ","wö"],["wø̃","wőñ"],["ø̃w","őñw"],["øw","őw"],
+    ["ɨ̃w","îñw"],["əw","ăw"],["ẽj","ęy"],["ãj","ąy"],["ej","ey"],["aj","ay"],
+    ["wã","wą"],["jã","yą"],["jĩ","yį"],["wa","wa"],["ja","ya"],["ji","yi"],
+    ["ã","ą"],["ɔ̃","ǫ"],["ẽ","ę"],["ɛ̃","ę"],["ĩ","į"],["ɨ̃","îñ"],["ũ","ų"],["ø̃","őñ"],
+    ["ʃ","sz"],["ʒ","zs"],["θ","th"],["ð","dh"],["x","kh"],["ʁ","rh"],["ɾ","r"],
+    ["ç","hj"],["ʎ","lh"],["ɲ","ń"],["ŋ","ng"],["ɡ","g"],["ø","ő"],["œ","ö"],
+    ["y","ű"],["ɨ","â"],["ə","ă"],["ɛ","ä"],["ɔ","å"],["ɥ","w"],["j","y"],["ʲ","’"],["ː",""]
+  ];
+  s = singlePassMap(s, map);
+  if (s.startsWith("â")) s = "î" + s.slice(1);
+  if (s.endsWith("â")) s = s.slice(0, -1) + "î";
+  if (tone) s += ({H:"ʼ", F:"ˉ", R:"ˇ", L:"ˍ"})[tone];
+  return s;
+}
+
+function toAbyssal(ipa, fossils, origFinal, metaphony) {
+  let s = ipa.replace(/ˈ/g, "");
+  let tone = "";
+  for (const [sym, k] of [["˥˩","F"],["˧˥","R"],["˩˥","R"],["˥","H"],["˨","L"],["˩","L"]]) {
+    if (s.includes(sym)) { tone = k; s = s.replace(sym, ""); break; }
+  }
+  const map = [
+    ["dʒ","dgh"],["tʃ","tch"],["ts","tz"],["ɥĩ","uighn"],["ɥi","uigh"],["wœ","oueu"],
+    ["wø̃","oueun"],["ø̃w","oeunw"],["øw","oeugh"],["ɨ̃w","ymhw"],["əw","eogh"],
+    ["ẽj","einh"],["ãj","aenh"],["ej","aei"],["aj","aigh"],["wã","oian"],["jã","iean"],
+    ["jĩ","ieighn"],["wa","oia"],["ja","iea"],["ji","iei"],["ã","aen"],["ɔ̃","aon"],
+    ["ẽ","ein"],["ɛ̃","einh"],["ĩ","ighn"],["ɨ̃","ymh"],["ũ","oum"],["ø̃","oeun"],
+    ["ʃ","ch"],["ʒ","jh"],["θ","th"],["ð","dh"],["x","qh"],["ʁ","rh"],["ɾ","r"],
+    ["ç","clh"],["ʎ","llh"],["ɲ","nh"],["ɡ","g"],["f","ph"],["ø","oeu"],["œ","eu"],
+    ["y","uy"],["ɨ","y"],["ə","e"],["ɛ","ae"],["ɔ","ao"],["ɥ","u"],["j","y"],["ʲ","i"],["ː","h"]
+  ];
+  s = singlePassMap(s, map);
+  if (fossils.includes("T_DROP") && !s.includes("dh")) s += "dh";
+  else if (fossils.includes("K_DROP") && !s.includes("gh")) s += "gh";
+  else if (fossils.includes("N_DROP") && !/(n|m|nh|mh)$/.test(s)) s += "mh";
+  if (origFinal === "a" && !s.endsWith("e")) s += "e";
+  else if (metaphony === "i" && !s.endsWith("i")) s += "y";
+  else if (origFinal === "s" && !/[sx]$/.test(s)) s += "x";
+  if (tone === "H") s += "’";
+  else if (tone === "F") s += "h";
+  return s;
+}
+
+function toCyrillic(ipa) {
+  let s = ipa.replace(/ˈ/g, "");
+  let tone = "";
+  for (const [sym, k] of [["˥˩","F"],["˧˥","R"],["˩˥","R"],["˥","H"],["˨","L"],["˩","L"]]) {
+    if (s.includes(sym)) { tone = k; s = s.replace(sym, ""); break; }
+  }
+  const map = [
+    ["dʒ","џ"],["tʃ","ч"],["ts","ц"],["dz","ѕ"],["ɥĩ","юи̃"],["ɥi","юи"],
+    ["wœ","ўө"],["wø̃","ўө̃"],["ø̃w","ө̃ў"],["øw","өў"],["ɨ̃w","ы̃ў"],["əw","ъў"],
+    ["ẽj","ѧй"],["ãj","ѫй"],["ej","ей"],["aj","ай"],["wã","ўѫ"],["jã","я̃"],
+    ["jĩ","ї̃"],["wa","ўа"],["ja","я"],["ji","ї"],["ã","ѫ"],["ɔ̃","ѫ"],["ẽ","ѧ"],
+    ["ɛ̃","ѧ"],["ĩ","и̃"],["ɨ̃","ы̃"],["ũ","у̃"],["ø̃","ө̃"],["ʃ","ш"],["ʒ","ж"],
+    ["θ","ѳ"],["ð","ҙ"],["x","х"],["ʁ","ғ"],["ɾ","р"],["r","р"],["ç","щ"],
+    ["ʎ","љ"],["ɲ","њ"],["ŋ","ң"],["ɡ","г"],["g","г"],["k","к"],["p","п"],
+    ["b","б"],["t","т"],["d","д"],["f","ф"],["v","в"],["s","с"],["z","з"],
+    ["h","һ"],["m","м"],["n","н"],["l","л"],["w","ў"],["ɥ","ў"],["j","й"],
+    ["ø","ө"],["œ","ө"],["y","ү"],["ɨ","ы"],["ə","ъ"],["ɛ","є"],["ɔ","о"],
+    ["a","а"],["e","е"],["i","и"],["o","о"],["u","у"],["ʲ","ь"],["ː",""]
+  ];
+  s = singlePassMap(s, map);
+  if (tone) s += ({H:"́", F:"̀", R:"̌", L:"̄"})[tone];
+  return s;
+}
+
+function applyTonogenesisL4(ipa, origFinal) {
+  const core = ipa.includes("ˈ") ? ipa.split("ˈ").pop() : ipa;
+  const isVoiceless = /^(p|t|k|f|s|ʃ|θ|x|ç|h)/.test(core);
+  if (ipa.length >= 2 && /[ʃsθf]$/.test(ipa)) return [ipa.slice(0, -1) + "˧˥", "上昇調˧˥（語末摩擦音脱落：35）"];
+  if (ipa.length >= 2 && /[ptkxdɡ]$/.test(ipa)) return [ipa.slice(0, -1) + "˥˩", "下降調˥˩（語末阻害音脱落：51）"];
+  if (isVoiceless && origFinal !== "a") return [ipa + "˥", "高平調˥（無声語頭レジスター：55）"];
+  return [ipa + "˨", "低平調˨（有声語頭/女性残響レジスター：22）"];
+}
+
+function applyEuphonyRepair(ipa) {
+  let tone = "", s = ipa;
+  for (const sym of ["˥˩","˧˥","˩˥","˥","˨","˩"]) {
+    if (s.endsWith(sym)) { tone = sym; s = s.slice(0, -sym.length); break; }
+  }
+  s = s.replace(/([pkbtdfvɡx])[ʁɾrl]$/, "$1");
+  s = s.replace(/([d])[l]$/, "$1");
+  s = s.replace(/^([ˈ]?)x[ʁɾr]/, "$1x");
+  s = s.replace(/^([ˈ]?)s[ʁɾr]/, "$1s");
+  const fixes = [
+    ["ðʃ","ʃ"],["fʃ","ʃ"],["dʒʃ","ʃ"],["ʃθ","ʃ"],["sθ","ʃ"],
+    ["ɡd","d"],["ɡt","t"],["ft","f"],["nm","m"],["ɲŋ","ŋ"],["mŋ","ŋ"],
+    ["ʁt","t"],["ʁb","b"],["ʁɡ","ɡ"],["ʁp","p"],["ʁd","d"],["ʁk","k"],
+    ["ʁm","m"],["ʁn","n"],["ʁv","v"],["ʁf","f"],["ʁs","s"],["ʁʃ","ʃ"],
+    ["wʁ","w"],["wɾ","w"],["dʒj","dʒ"],["ʃtʁ","ʃt"],
+    ["ʁ","ɾ"],["ʎɥ","ʎ"],["ʎw","ʎ"],
+    ["ø̃w","ø̃"],["ɨ̃w","ɨ̃"],["əw","o"],["øw","ø"]
+  ];
+  for (const [src, dst] of fixes) s = s.split(src).join(dst);
+  s = s.replace(/([pkbtdfvɡx])[ʁɾrl]$/, "$1");
+  s = s.replace(/([ʃʒθðxçfw])\1+/g, "$1");
+  return s + tone;
+}
+
+function transformWord(word, level = 3, euphony = true) {
+  const traces = [];
+  const fossils = [];
+  const clean = word.trim();
+  const latMacron = autoMacron(clean);
+  let rawW = latMacron.toLowerCase();
+
+  let origFinal = "";
+  if (rawW.endsWith("s")) origFinal = "s";
+  else if (rawW.endsWith("a") || rawW.endsWith("am")) origFinal = "a";
+  else if (rawW.endsWith("i") || rawW.endsWith("ī")) origFinal = "i";
+  else if (/(um|o|ō|us)$/.test(rawW)) origFinal = "u";
+
+  const beforeR01 = rawW;
+  const vCount = (rawW.match(/[aeiouāēīōūăĕĭŏŭ]+/g) || []).length;
+  if (rawW.endsWith("m")) rawW = vCount <= 1 ? rawW.slice(0, -1) + "n" : rawW.slice(0, -1);
+  let hadFinalT = false;
+  if (rawW.endsWith("nt")) rawW = rawW.slice(0, -1);
+  else if (rawW.endsWith("t") && vCount >= 2) { hadFinalT = true; rawW = rawW.slice(0, -1); }
+
+  const tokens = tokenizeLatin(rawW);
+  const sylls = syllabifyAndStress(tokens);
+  traces.push({ id:"R01", phase:"N_Cat", name:"俗ラテン語正規化・音節分割・強勢確定", before:beforeR01, after:renderSylls(sylls), note:"対格-m脱落、h消失、次末音節の法則で強勢アンカー固定" });
+
+  // R02
+  const beforeR02 = renderSylls(sylls);
+  const origWasA = sylls.map(s => ["a","ā","ă"].includes(s.nucleus));
+  const origWasFront = sylls.map(s => ["e","ē","ĕ","i","ī","ĭ","ae","oe"].includes(s.nucleus));
+  for (const s of sylls) {
+    const n = s.nucleus;
+    if (n === "ī") s.nucleus = "i";
+    else if (["i","ĭ","ē","oe"].includes(n)) s.nucleus = "e";
+    else if (["e","ĕ","ae"].includes(n)) s.nucleus = "ɛ";
+    else if (["a","ā","ă"].includes(n)) s.nucleus = "a";
+    else if (["o","ŏ"].includes(n)) s.nucleus = "ɔ";
+    else if (n === "au") s.nucleus = level >= 2 ? "ɔ" : "o";
+    else if (n === "ō") s.nucleus = "o";
+    else if (["u","ŭ"].includes(n)) s.nucleus = level >= 2 ? "u" : "o";
+    else if (n === "ū") s.nucleus = level >= 2 ? "y" : "u";
+  }
+  if (sylls.length && sylls[0].onset.length >= 2 && sylls[0].onset.startsWith("s") && "ptkf".includes(sylls[0].onset[1])) {
+    sylls[0].onset = sylls[0].onset.slice(1);
+    sylls.unshift({ onset:"", nucleus:"e", coda:"s", stressed:false, isOpen:false, origNucleus:"e", yodBlocked:false, nasal:false, metaphony:"", tone:"" });
+    origWasA.unshift(false);
+    origWasFront.unshift(true);
+  }
+  const afterR02 = renderSylls(sylls);
+  if (afterR02 !== beforeR02) {
+    traces.push({ id:"R02", phase:"N_Cat", name:"母音再編（羅式ŭ保存×仏式ū→y）＆sC添加", before:beforeR02, after:afterR02, note:"古典音長崩壊＋L2以上で羅仏ハイブリッド8母音へ" });
+  }
+
+  // R03: Hyper-Syncope & Yod
+  const beforeR03 = renderSylls(sylls);
+  for (let i = 0; i < sylls.length - 1; ) {
+    const cur = sylls[i], nxt = sylls[i + 1];
+    if (!cur.stressed && cur.coda === "" && ["e","i","ɛ"].includes(cur.nucleus) && nxt.onset === "") {
+      nxt.onset = cur.onset + "j";
+      sylls.splice(i, 1); origWasA.splice(i, 1); origWasFront.splice(i, 1);
+      continue;
+    }
+    i++;
+  }
+  if (sylls.length >= 3) {
+    let stIdx = Math.max(0, sylls.findIndex(s => s.stressed));
+    for (let i = 1; i < sylls.length - 1; ) {
+      const cur = sylls[i], prev = sylls[i - 1];
+      const dropPost = (i === stIdx + 1) && cur.coda === "" && ["u","e","i","ɛ","o"].includes(cur.nucleus);
+      const dropPre = (level >= 2) && (i === stIdx - 1) && cur.coda === "" && ["i","e","ɛ","u"].includes(cur.nucleus);
+      if (dropPost || dropPre) {
+        if (prev.coda === "") { prev.coda = cur.onset; prev.isOpen = (prev.coda === ""); }
+        else { prev.coda = cur.onset ? (prev.coda.slice(-1) + cur.onset).slice(-1) : prev.coda; }
+        sylls.splice(i, 1); origWasA.splice(i, 1); origWasFront.splice(i, 1);
+        if (i < stIdx) stIdx--;
+        continue;
+      }
+      i++;
+    }
+  }
+  const afterR03 = renderSylls(sylls);
+  if (afterR03 !== beforeR03) {
+    traces.push({ id:"R03", phase:"N_Cat", name:"極限語中音脱落（Hyper-Syncope）＆ヨッド生成", before:beforeR03, after:afterR03, note:"二次子音群 (-kl-, -mn-, -lj-, -nj-, -tj-) を供給（Feeding）" });
+  }
+
+  // R04: Metaphony
+  let metaphonyTag = "none";
+  const stIdx = Math.max(0, sylls.findIndex(s => s.stressed));
+  const beforeR04 = renderSylls(sylls);
+  if (level >= 2 && sylls.length >= 2 && stIdx < sylls.length - 1) {
+    const fin = sylls[sylls.length - 1], st = sylls[stIdx];
+    if (fin.nucleus === "i" && fin.coda === "") { st.metaphony = "i"; metaphonyTag = "-i前舌口蓋化憑依"; }
+    else if (fin.nucleus === "a" && ["","s"].includes(fin.coda)) { st.metaphony = "a"; metaphonyTag = "-a羅式開音憑依"; }
+    else if (["u","o"].includes(fin.nucleus) && ["","s"].includes(fin.coda)) { st.metaphony = "u"; metaphonyTag = "-u葡式円唇憑依"; }
+  }
+  if (metaphonyTag !== "none") {
+    traces.push({ id:"R04", phase:"V_Cat", name:"メタフォニー憑依（語尾情報の語幹転写）", before:beforeR04, after:`${beforeR04} [${metaphonyTag}]`, note:"語末脱落後も性・数・人称の区別を語幹母音交替として保存" });
+  }
+
+  // R05: Early clusters & Labialization
+  const beforeR05 = renderSylls(sylls);
+  for (let i = 0; i < sylls.length; i++) {
+    const cur = sylls[i], nxt = sylls[i + 1] || null;
+    if (level >= 2) {
+      cur.onset = cur.onset.replace(/kʷ/g, "p").replace(/ɡʷ/g, "b");
+    }
+    if (nxt) {
+      if (cur.coda === "k" && nxt.onset.startsWith("t")) {
+        cur.coda = "j"; cur.yodBlocked = true;
+        if (cur.nucleus === "a") cur.nucleus = "e";
+        else if (cur.nucleus === "ɔ" || cur.nucleus === "o") cur.nucleus = level >= 2 ? "ø" : "o";
+      } else if (cur.coda === "k" && nxt.onset.startsWith("s") && level >= 2) {
+        cur.coda = "p"; cur.yodBlocked = true;
+      } else if (cur.coda === "ɡ" && nxt.onset.startsWith("n") && level >= 2) {
+        cur.coda = "m";
+      } else if ((["k","t"].includes(cur.coda) && nxt.onset === "l") || nxt.onset.includes("j")) {
+        cur.yodBlocked = true;
+      }
+    } else if (cur.coda === "ks" && level >= 2) {
+      cur.coda = "ps";
+    }
+  }
+  const afterR05 = renderSylls(sylls);
+  if (afterR05 !== beforeR05) {
+    traces.push({ id:"R05", phase:"V_Cat", name:"子音群ハイブリッド分化（-ct-ヨッド阻止×羅式両唇音化）", before:beforeR05, after:afterR05, note:"qu/gu→p/b、-x-→-ps-、-gn-→-mn- ＆ -ct-→-jt-（Bleeding）" });
+  }
+
+  // R06: Great Cataclysmic Vowel Shift
+  const beforeR06 = renderSylls(sylls);
+  sylls.forEach((s, idx) => {
+    if (!s.nucleus) return;
+    if (s.stressed) {
+      const n = s.nucleus, op = s.isOpen, yb = s.yodBlocked, mp = s.metaphony;
+      if (level === 1) {
+        if (n === "ɛ" && !yb) s.nucleus = "je";
+        else if (n === "ɔ" && !yb) s.nucleus = "we";
+      } else if (level === 2) {
+        if (n === "ɛ" && !yb) s.nucleus = "je";
+        else if (n === "ɔ" && !yb) s.nucleus = op ? "ø" : "we";
+        else if (n === "a" && op) s.nucleus = "ɛ";
+        else if (n === "e" && op) s.nucleus = "wa";
+        else if (n === "o" && op) s.nucleus = "ø";
+        else if (n === "e" && mp === "a") s.nucleus = "ja";
+        else if (n === "o" && mp === "a") s.nucleus = "wa";
+      } else {
+        if (n === "i") s.nucleus = mp === "i" ? "ej" : "aj";
+        else if (n === "y") s.nucleus = "ɥi";
+        else if (n === "ɛ") s.nucleus = (yb || mp === "i") ? "i" : (op ? "ji" : "ja");
+        else if (n === "ɔ") {
+          if (yb) s.nucleus = "ø";
+          else if (mp === "i") s.nucleus = "y";
+          else if (mp === "a") s.nucleus = "wa";
+          else s.nucleus = op ? "ø" : "wœ";
+        } else if (n === "a") {
+          if (mp === "i") s.nucleus = "ɛ";
+          else if (mp === "u" && op && origFinal === "u") s.nucleus = "øw";
+          else s.nucleus = op ? "ej" : "ɔ";
+        } else if (n === "e") {
+          if (mp === "i") s.nucleus = "ji";
+          else if (mp === "a" && !op) s.nucleus = "ja";
+          else s.nucleus = op ? "wa" : "ɨ";
+        } else if (n === "o") {
+          if (mp === "i") s.nucleus = "y";
+          else if (mp === "a") s.nucleus = "wa";
+          else s.nucleus = op ? "øw" : "u";
+        } else if (n === "u") {
+          if (mp === "i") s.nucleus = "y";
+          else if (mp === "a" && op) s.nucleus = "wa";
+          else s.nucleus = op ? "əw" : "ɨ";
+        }
+      }
+    } else if (idx < sylls.length - 1 && level >= 2) {
+      if (["a","e","ɛ","o","ɔ"].includes(s.nucleus)) s.nucleus = level >= 3 ? "ə" : "e";
+      else if (["i","u","y"].includes(s.nucleus)) s.nucleus = level >= 3 ? "ɨ" : "i";
+    }
+  });
+  const afterR06 = renderSylls(sylls);
+  if (afterR06 !== beforeR06) {
+    traces.push({ id:"R06", phase:"V_Cat", name:"強勢母音の大循環推移（Great Cataclysmic Vowel Shift）", before:beforeR06, after:afterR06, note:"ī→aj退避、ū→ɥi、ĕ→ji/ja、ŏ→ø/wœ、a→ej/ɔ、ē/ĭ→wa/ɨ、ō→øw/u、ŭ→əw/ɨ" });
+  }
+
+  // R07: Nasalization
+  const beforeR07 = renderSylls(sylls);
+  const nasalMap = { a:"ã", ɔ:"ɔ̃", e:"ẽ", ɛ:"ɛ̃", i:"ĩ", ɨ:"ɨ̃", o:"ɔ̃", u:"ũ", ø:"ø̃", ej:"ẽj", aj:"ãj", wa:"wã", ja:"jã", ji:"jĩ", ɥi:"ɥĩ", øw:"ø̃w", əw:"ɨ̃w", wœ:"wø̃" };
+  if (level >= 2) {
+    for (let i = 0; i < sylls.length; i++) {
+      const s = sylls[i], nxt = sylls[i + 1] || null;
+      if ((s.coda === "n" || s.coda === "m") && !(nxt && (nxt.onset === "n" || nxt.onset === "m"))) {
+        if (!(s.coda === "m" && nxt && nxt.onset === "n") && nasalMap[s.nucleus]) {
+          s.nucleus = nasalMap[s.nucleus]; s.nasal = true; s.coda = "";
+        }
+      }
+      if (s.coda === "" && nxt && nxt.onset === "n" && s.stressed && nasalMap[s.nucleus]) {
+        s.nucleus = nasalMap[s.nucleus]; s.nasal = true; nxt.onset = ""; fossils.push("N_DROP");
+      }
+      if (!nxt && s.coda === "n" && nasalMap[s.nucleus]) {
+        s.nucleus = nasalMap[s.nucleus]; s.nasal = true; s.coda = "";
+      }
+    }
+  }
+  const afterR07 = renderSylls(sylls);
+  if (afterR07 !== beforeR07) {
+    traces.push({ id:"R07", phase:"V_Cat", name:"鼻音連鎖（閉音節鼻母音化＋葡式母音間-n-脱落）", before:beforeR07, after:afterR07, note:"音節末N吸収＆母音間-n-脱落による鼻母音/鼻二重母音化" });
+  }
+
+  // R08: Wave 1 Evacuation
+  const beforeR08 = renderSylls(sylls);
+  let wave1Shifted = false;
+  for (let i = 0; i < sylls.length; i++) {
+    const s = sylls[i], on = s.onset, isInit = (i === 0);
+    const wasA = origWasA[i] || false, wasFront = origWasFront[i] || false;
+    if (isInit && ["pl","kl","fl"].includes(on)) {
+      s.onset = level >= 3 ? "ç" : (level === 2 ? "ʃ" : "ʎ");
+      wave1Shifted = true; continue;
+    }
+    if (on === "k" && wasFront) {
+      s.onset = level >= 3 ? "θ" : "s";
+      if (isInit) wave1Shifted = true; continue;
+    }
+    if (on === "ɡ" && wasFront) {
+      s.onset = level >= 3 ? "ð" : "ʒ";
+      if (isInit) wave1Shifted = true; continue;
+    }
+    if (level >= 2 && on === "k" && wasA) {
+      s.onset = "ʃ"; if (isInit) wave1Shifted = true; continue;
+    }
+    if (level >= 2 && on === "ɡ" && wasA) {
+      s.onset = "ʒ"; if (isInit) wave1Shifted = true; continue;
+    }
+    if (isInit && on.startsWith("f")) {
+      if (on.length > 1 && on[1] === "r") s.onset = level >= 3 ? "x" + on.slice(1) : on;
+      else if (/^[wøœ]/.test(s.nucleus)) s.onset = level >= 3 ? "x" : "f";
+      else s.onset = level >= 2 ? "" : "h";
+      wave1Shifted = true; continue;
+    }
+    if (isInit && on === "s" && level >= 3) {
+      s.onset = "h"; wave1Shifted = true; continue;
+    }
+    if (isInit && s.coda === "s" && level >= 3 && i + 1 < sylls.length && ["p","t","k"].includes(sylls[i + 1].onset)) {
+      s.coda = "ʃ"; s.nucleus = "ɨ";
+    }
+  }
+  const afterR08 = renderSylls(sylls);
+  if (afterR08 !== beforeR08) {
+    traces.push({ id:"R08", phase:"C_Cat", name:"子音先行退避（Wave 1: 口蓋化・pl/cl/fl・ca/ga・f-→∅/x・s-→h）", before:beforeR08, after:afterR08, note:"語頭スロットを空け、次の引き込み連鎖の受け皿を作る" });
+  }
+
+  // R09: Wave 2 Hyper-Grimm Drag Chain
+  const beforeR09 = renderSylls(sylls);
+  if (level >= 3 && sylls.length && !wave1Shifted) {
+    const s0 = sylls[0], on = s0.onset;
+    if (on) {
+      const head = on[0], rest = on.slice(1);
+      const drag = { p:"f", t:"s", k:"x", b:"p", d:"t", "ɡ":"k", v:"b", r:"ʁ" };
+      if (drag[head]) {
+        const nh = drag[head];
+        if (nh === "s" && rest === "" && s0.nucleus.startsWith("j")) {
+          s0.onset = "ʃ"; s0.nucleus = s0.nucleus.slice(1) || "i";
+        } else {
+          s0.onset = nh + rest;
+        }
+      } else if (head === "l" && /^[jɥiĩ]/.test(s0.nucleus)) s0.onset = "ʎ" + rest;
+      else if (head === "n" && /^[jɥøø̃iĩ]/.test(s0.nucleus)) s0.onset = "ɲ" + rest;
+    }
+  }
+  const afterR09 = renderSylls(sylls);
+  if (afterR09 !== beforeR09) {
+    traces.push({ id:"R09", phase:"C_Cat", name:"語頭閉鎖音の引き込み連鎖（Wave 2: Hyper-Grimm Drag Chain）", before:beforeR09, after:afterR09, note:"p→f, t→s, k→x / b→p, d→t, ɡ→k / v→b / r→ʁ の1対1循環シフト" });
+  }
+
+  // R10: Medial clusters & Yod
+  const beforeR10 = renderSylls(sylls);
+  for (let i = 0; i < sylls.length - 1; i++) {
+    const cur = sylls[i], nxt = sylls[i + 1];
+    if (cur.coda === "j" && nxt.onset === "t") { cur.coda = ""; nxt.onset = level >= 3 ? "ʃ" : "tʃ"; }
+    else if (cur.coda === "p" && nxt.onset === "s" && level >= 3) { cur.coda = "f"; nxt.onset = "ʃ"; }
+    else if (cur.coda === "p" && nxt.onset === "t") { if (level >= 3) cur.coda = "f"; else if (level === 1) cur.coda = ""; }
+    else if (cur.coda === "m" && nxt.onset === "n") { cur.coda = ""; nxt.onset = "ɲ"; }
+    else if (["k","t"].includes(cur.coda) && nxt.onset === "l") { cur.coda = ""; nxt.onset = level >= 3 ? "x" : "ʎ"; }
+    else if (cur.coda === "" && nxt.onset === "lj") { nxt.onset = level >= 3 ? "x" : "ʎ"; }
+    else if (cur.coda === "" && nxt.onset === "nj") { nxt.onset = "ɲ"; }
+    else if (cur.coda === "" && ["tj","kj"].includes(nxt.onset)) { nxt.onset = level >= 3 ? "θ" : "ts"; }
+    else if (cur.coda === "" && ["dj","ɡj"].includes(nxt.onset)) { nxt.onset = level >= 3 ? "ʒ" : "dʒ"; }
+    else if (cur.coda === "" && nxt.onset === "pj" && level >= 2) { nxt.onset = "ʃ"; }
+    else if (cur.coda === "" && ["bj","vj"].includes(nxt.onset) && level >= 2) { nxt.onset = "ʒ"; }
+    else if (cur.coda === "n" && nxt.onset === "s") { cur.coda = ""; nxt.onset = "z"; }
+    else if (cur.coda === "t" && nxt.onset === "m" && level >= 3) { cur.coda = ""; fossils.push("T_DROP"); }
+  }
+  if (sylls.length && sylls[sylls.length - 1].coda === "ps" && level >= 3) sylls[sylls.length - 1].coda = "fʃ";
+  const afterR10 = renderSylls(sylls);
+  if (afterR10 !== beforeR10) {
+    traces.push({ id:"R10", phase:"C_Cat", name:"語中子音群・ヨッドの極限変換", before:beforeR10, after:afterR10, note:"-ct-→ʃ, -x-→fʃ, -pt-→ft, -mn-/-gn-/-nj-→ɲ, -c'l-/-lj-→x, -tj-→θ" });
+  }
+
+  // R11: Geminates (Bleeding) -> Lenition & Liquids
+  const beforeR11 = renderSylls(sylls);
+  for (let i = 1; i < sylls.length; i++) {
+    const cur = sylls[i], prev = sylls[i - 1];
+    if (prev.coda && cur.onset && prev.coda === cur.onset[0]) {
+      const gem = prev.coda; prev.coda = "";
+      if (gem === "l") cur.onset = (level >= 3 ? "dʒ" : "ʎ") + cur.onset.slice(1);
+      else if (gem === "n") cur.onset = "ɲ" + cur.onset.slice(1);
+      else if (gem === "r") cur.onset = (level >= 2 ? "ʁ" : "r") + cur.onset.slice(1);
+      cur.yodBlocked = true;
+    }
+  }
+  for (let i = 0; i < sylls.length; i++) {
+    const cur = sylls[i], prev = i > 0 ? sylls[i - 1] : null;
+    if (cur.coda === "l" && level >= 2) cur.coda = "w";
+    if (cur.coda === "r" && level >= 3) cur.coda = "ʁ";
+    if (cur.coda === "s" && level >= 3) cur.coda = "ʃ";
+    if (!prev) continue;
+    if (cur.yodBlocked && ["p","t","k","dʒ","ʎ","ɲ","ʁ","r"].includes(cur.onset)) continue;
+    if (prev.coda === "") {
+      const on = cur.onset;
+      if (on === "p") cur.onset = level >= 3 ? "w" : (level === 2 ? "v" : "b");
+      else if (on === "pr") cur.onset = level >= 3 ? "wʁ" : (level === 2 ? "vʁ" : "bɾ");
+      else if (on === "t") { if (level >= 2) { cur.onset = ""; fossils.push("T_DROP"); } else cur.onset = "d"; }
+      else if (on === "tr") { cur.onset = level >= 2 ? "ʁ" : "dɾ"; if (level >= 2) fossils.push("T_DROP"); }
+      else if (on === "k") { if (level >= 2) { cur.onset = ""; fossils.push("K_DROP"); } else cur.onset = "ɡ"; }
+      else if (on === "kr") cur.onset = level >= 2 ? "ʁ" : "ɡɾ";
+      else if (on === "b" || on === "v") cur.onset = level >= 3 ? "w" : "v";
+      else if ((on === "d" || on === "ɡ") && level >= 3) cur.onset = "";
+      else if (on === "l") cur.onset = level >= 2 ? "ɾ" : "l";
+      else if (on === "r") cur.onset = level >= 3 ? "ʁ" : "ɾ";
+      else if (on === "s") cur.onset = "z";
+    } else if (cur.onset === "r" && level >= 3) {
+      cur.onset = "ʁ";
+    }
+  }
+  const afterR11 = renderSylls(sylls);
+  if (afterR11 !== beforeR11) {
+    traces.push({ id:"R11", phase:"C_Cat", name:"母音間極限軟化（仏）×流音ロータシズム（羅）×L母音化（仏）", before:beforeR11, after:afterR11, note:"-p-→w, -t-/-k-→∅, -ll-→dʒ, -l-→ɾ, 末L→w, r→ʁ" });
+  }
+
+  // R12: Apocope
+  const beforeR12 = renderSylls(sylls);
+  if (sylls.length >= 2) {
+    const last = sylls[sylls.length - 1], prev = sylls[sylls.length - 2];
+    if (!last.stressed) {
+      if (last.nucleus === "i" && last.coda === "" && level >= 2) {
+        prev.coda += (last.onset || "") + "ʲ"; sylls.pop();
+      } else if (["a","ã"].includes(last.nucleus) && ["","ʃ","s"].includes(last.coda)) {
+        if (level === 2) last.nucleus = last.nucleus === "a" ? "ə" : "ə̃";
+        else if (level >= 3) {
+          prev.coda += last.nucleus === "ã" ? (last.onset + "ŋ") : (last.onset + last.coda);
+          sylls.pop();
+        }
+      } else if (level >= 2) {
+        if (level >= 3 && ["ũ","ẽ","ɛ̃","ɨ̃","ɔ̃"].includes(last.nucleus)) prev.coda += last.onset + "ŋ";
+        else prev.coda += last.onset + last.coda;
+        sylls.pop();
+      }
+    }
+  }
+  for (const s of sylls) {
+    if (s.coda.endsWith("ʲʲ")) s.coda = s.coda.slice(0, -1);
+    if (s.nucleus.endsWith("w") && s.coda.startsWith("w")) s.coda = s.coda.slice(1);
+    if (s.nucleus.endsWith("j") && s.coda.startsWith("j")) s.coda = s.coda.slice(1);
+  }
+  const afterR12 = renderSylls(sylls);
+  if (afterR12 !== beforeR12) {
+    traces.push({ id:"R12", phase:"E_Cat", name:"語末削減＆口蓋化幽霊定着（仏×羅式Apocope）", before:beforeR12, after:afterR12, note:"非強勢語末母音を消去（-iは口蓋化[ʲ]、性数人称はメタフォニーと-ŋで保存）" });
+  }
+
+  // R13a/R13b: Euphony -> Tonogenesis (L4)
+  let toneTag = "none";
+
+  // Format IPA
+  const multiSyl = sylls.filter(x => x.nucleus).length > 1;
+  let ipa = "";
+  for (const s of sylls) {
+    if (!(s.onset || s.nucleus || s.coda)) continue;
+    const mark = (s.stressed && multiSyl) ? "ˈ" : "";
+    ipa += mark + s.onset + s.nucleus + s.coda;
+  }
+  ipa = ipa.replace(/([ʃʒθðxʁçfw])\1+/g, "$1").replace(/jj/g, "j").replace(/ww/g, "w");
+  if (euphony && level >= 2) {
+    const repaired = applyEuphonyRepair(ipa);
+    if (repaired !== ipa) {
+      traces.push({ id:"R13a", phase:"E_Cat", name:"口語流麗化・音節修復（Euphony Repair）", before:`[${ipa}]`, after:`[${repaired}]`, note:"仏口語・ハイチ語式の語末阻害+流音脱落＆異質子音群同化で発音可能化" });
+      ipa = repaired;
+    }
+  }
+  if (level >= 4 && ipa) {
+    const beforeTone = ipa;
+    [ipa, toneTag] = applyTonogenesisL4(ipa, origFinal);
+    traces.push({ id:"R13b", phase:"E_Cat(L4)", name:"声調発生（Tonogenesis: 語頭レジスター×語末阻害音脱落）", before:`[${beforeTone}]`, after:`[${ipa}]`, note:`${toneTag} — 消えた語末子音と語頭有声性の情報を4声調へ転換` });
+  }
+
+  const fossilStr = fossils.length ? [...new Set(fossils)].sort().join(",") : "NONE";
+  const compact = toCompact(ipa);
+  const khimera = toKhimera(ipa);
+  const abyssal = toAbyssal(ipa, fossilStr, origFinal, sylls[0] ? sylls[0].metaphony : "");
+  const cyrillic = toCyrillic(ipa);
+
+  traces.push({ id:"R14", phase:"O_Cat", name:"4系統の破滅的正書法写像", before:`[${ipa}]`, after:`Compact: ${compact} / Khimera: ${khimera} / Abyssal: ${abyssal} / Cyrillic: ${cyrillic}`, note:"1音素1文字圧縮・表音異化・歴史黙字化石・異文字転記の同時写像" });
+
+  return {
+    input: clean, latin: latMacron, level, ipa, compact, khimera, abyssal, cyrillic,
+    divIpa: computeDivergence(latMacron, ipa),
+    divOrtho: computeDivergence(latMacron, khimera),
+    fossils: fossilStr, metaphonyTag, toneTag, traces
+  };
+}
+
+function capFirst(str) {
+  return str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
+}
+
+function transformSentence(text, level = 3, euphony = true) {
+  const tokens = text.match(/[A-Za-zÀ-ÖØ-öø-ÿĀ-ž]+|[^A-Za-zÀ-ÖØ-öø-ÿĀ-ž]+/g) || [];
+  const words = [];
+  let ipa = "", cmp = "", khi = "", aby = "", cyr = "";
+  for (const tok of tokens) {
+    if (/^[A-Za-zÀ-ÖØ-öø-ÿĀ-ž]+$/.test(tok)) {
+      const isCap = tok[0] === tok[0].toUpperCase() && tok[0] !== tok[0].toLowerCase();
+      const r = transformWord(tok, level, euphony);
+      words.push(r);
+      ipa += r.ipa;
+      cmp += isCap ? capFirst(r.compact) : r.compact;
+      khi += isCap ? capFirst(r.khimera) : r.khimera;
+      aby += isCap ? capFirst(r.abyssal) : r.abyssal;
+      cyr += isCap ? capFirst(r.cyrillic) : r.cyrillic;
+    } else {
+      ipa += tok; cmp += tok; khi += tok; aby += tok; cyr += tok;
+    }
+  }
+  const avgIpa = words.length ? Math.round((words.reduce((a, b) => a + b.divIpa, 0) / words.length) * 10) / 10 : 0;
+  const avgOrtho = words.length ? Math.round((words.reduce((a, b) => a + b.divOrtho, 0) / words.length) * 10) / 10 : 0;
+  return { ipa, compact: cmp, khimera: khi, abyssal: aby, cyrillic: cyr, avgIpa, avgOrtho, words };
+}
+
+// =========================================================================
+// Data & UI Wiring
+// =========================================================================
+const COGNATES_30 = [
+  ["PETRAM","石"],["TERRAM","大地"],["NOVUM","新しい"],["PORTAM","門"],["MARE","海"],
+  ["SITEM","渇き"],["FLŌREM","花"],["GULAM","喉"],["LŪNAM","月"],["AURUM","金"],
+  ["ROTAM","車輪"],["FOCUM","火"],["CAPRAM","ヤギ"],["CAELUM","空"],["GENTEM","人々"],
+  ["FĪLIUM","息子"],["FERRUM","鉄"],["VĪNEAM","葡萄畑"],["PUTEUM","井戸"],["CLĀVEM","鍵"],
+  ["OCULUM","目"],["NOCTEM","夜"],["LACTEM","乳"],["COXAM","腿"],["PUGNUM","拳"],
+  ["SEPTEM","7"],["SOMNUM","眠り"],["PĒNSĀRE","量る"],["HOMINEM","人間"],["MANUM","手"]
+];
+
+const PARADIGMS = [
+  { title: "形容詞・性数5形態 (NOVUS)", forms: ["NOVUM","NOVAM","NOVŌS","NOVĀS","NOVĪ"] },
+  { title: "名詞・性数＆口蓋化 (LUPUS / AMĪCUS)", forms: ["LUPUM","LUPAM","LUPĪ","AMĪCUM","AMĪCĪ"] },
+  { title: "第1活用動詞・全6人称 (AMĀRE)", forms: ["AMŌ","AMĀS","AMAT","AMĀMUS","AMĀTIS","AMANT"] },
+  { title: "ブーツ動詞・全6人称 (VENĪRE)", forms: ["VENIŌ","VENĪS","VENIT","VENĪMUS","VENĪTIS","VENIUNT"] }
+];
+
+let currentLevel = 3;
+let euphonyEnabled = true;
+let selectedWordIndex = 0;
+let lastResult = null;
+
+function renderTrace(w) {
+  if (!w) return;
+  document.getElementById("traceTitle").textContent = `${w.input} (${w.latin})  →  ${w.khimera}  [${w.ipa}]`;
+  const meta = document.getElementById("traceMeta");
+  meta.innerHTML = `
+    <span class="badge red">IPA乖離 ${w.divIpa}%</span>
+    <span class="badge">メタフォニー: ${w.metaphonyTag}</span>
+    <span class="badge warn">化石骨格: ${w.fossils}</span>
+    ${w.toneTag !== "none" ? `<span class="badge red">声調: ${w.toneTag}</span>` : ""}
+  `;
+  const list = document.getElementById("traceList");
+  list.innerHTML = w.traces.map(t => `
+    <div class="trace-row" data-phase="${t.phase}">
+      <div class="tr-id"><strong>${t.id}</strong> · ${t.phase}</div>
+      <div class="tr-trans"><span class="bef">${t.before}</span> → <span class="aft">${t.after}</span></div>
+      <div class="tr-note"><strong>${t.name}</strong><br>${t.note}</div>
+    </div>
+  `).join("");
+}
+
+function updateConsole() {
+  const text = document.getElementById("latinInput").value || "";
+  const res = transformSentence(text, currentLevel, euphonyEnabled);
+  lastResult = res;
+
+  document.getElementById("outCompact").textContent = res.compact || "—";
+  document.getElementById("outKhimera").textContent = res.khimera || "—";
+  document.getElementById("outAbyssal").textContent = res.abyssal || "—";
+  document.getElementById("outCyrillic").textContent = res.cyrillic || "—";
+  document.getElementById("outIpa").textContent = res.ipa ? `[${res.ipa}]` : "—";
+
+  document.getElementById("ipaDivVal").textContent = `${res.avgIpa}%`;
+  document.getElementById("ipaDivBar").style.width = `${res.avgIpa}%`;
+  document.getElementById("orthoDivVal").textContent = `${res.avgOrtho}%`;
+  document.getElementById("orthoDivBar").style.width = `${res.avgOrtho}%`;
+
+  const chips = document.getElementById("wordChips");
+  if (selectedWordIndex >= res.words.length) selectedWordIndex = 0;
+  chips.innerHTML = res.words.map((w, idx) => `
+    <button class="word-chip ${idx === selectedWordIndex ? "active" : ""}" data-idx="${idx}">
+      <span>${w.input}</span><span class="arr">→</span><span class="res">${w.khimera}</span>
+    </button>
+  `).join("");
+
+  if (res.words.length) renderTrace(res.words[selectedWordIndex]);
+}
+
+function updateStaticPanels() {
+  renderCognatesTable();
+  renderMorphology();
+}
+
+function updateAll() {
+  updateConsole();
+  updateStaticPanels();
+}
+
+function renderCognatesTable() {
+  const tbody = document.getElementById("cognatesBody");
+  tbody.innerHTML = COGNATES_30.map(([lat, jp], i) => {
+    const r = transformWord(lat, currentLevel, euphonyEnabled);
+    return `
+      <tr class="clickable" data-word="${lat}">
+        <td class="mono">${String(i + 1).padStart(2, "0")}</td>
+        <td class="mono"><strong>${lat}</strong></td>
+        <td>${jp}</td>
+        <td class="mono">[${r.ipa}]</td>
+        <td class="mono c-khim">${r.compact}</td>
+        <td class="mono">${r.khimera}</td>
+        <td class="mono c-abys">${r.abyssal}</td>
+        <td class="mono c-cyrl">${r.cyrillic}</td>
+        <td class="mono">${r.divIpa}% / ${r.divOrtho}%</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderMorphology() {
+  const grid = document.getElementById("morphGrid");
+  grid.innerHTML = PARADIGMS.map(p => {
+    const outs = p.forms.map(f => transformWord(f, currentLevel, euphonyEnabled));
+    const uniq = new Set(outs.map(o => o.ipa)).size;
+    return `
+      <div class="morph-card">
+        <div class="morph-title">
+          <strong>${p.title}</strong>
+          <span class="pill-ok">ユニーク ${uniq}/${outs.length}</span>
+        </div>
+        <div class="morph-list">
+          ${outs.map(o => `
+            <div class="morph-item">
+              <span>${o.input}</span>
+              <span><strong class="c-khim">${o.khimera}</strong> <span style="color:#64748B">[${o.ipa}]</span></span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// Event Delegation & Debounced Listeners
+document.getElementById("wordChips").addEventListener("click", (e) => {
+  const btn = e.target.closest(".word-chip");
+  if (!btn || !lastResult) return;
+  selectedWordIndex = Number(btn.dataset.idx);
+  document.querySelectorAll("#wordChips .word-chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTrace(lastResult.words[selectedWordIndex]);
+});
+
+document.getElementById("cognatesBody").addEventListener("click", (e) => {
+  const tr = e.target.closest("tr.clickable");
+  if (!tr) return;
+  document.getElementById("latinInput").value = tr.dataset.word;
+  selectedWordIndex = 0;
+  updateConsole();
+  document.getElementById("console").scrollIntoView({ behavior: "smooth" });
+});
+
+let inputDebounceTimer = null;
+document.getElementById("latinInput").addEventListener("input", () => {
+  selectedWordIndex = 0;
+  clearTimeout(inputDebounceTimer);
+  inputDebounceTimer = setTimeout(updateConsole, 90);
+});
+
+document.querySelectorAll(".level-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentLevel = Number(btn.dataset.level);
+    document.querySelectorAll(".level-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    updateAll();
+  });
+});
+
+document.getElementById("euphonyToggle").addEventListener("change", (e) => {
+  euphonyEnabled = e.target.checked;
+  updateAll();
+});
+
+document.querySelectorAll(".preset-chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.getElementById("latinInput").value = chip.dataset.text;
+    selectedWordIndex = 0;
+    updateConsole();
+  });
+});
+
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const val = document.getElementById(btn.dataset.copy).textContent;
+    navigator.clipboard?.writeText(val);
+    const orig = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = orig; }, 1100);
+  });
+});
+
+updateAll();
+</script>
+</body>
+</html>

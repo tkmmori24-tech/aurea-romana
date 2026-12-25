@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ラテン語から現代ロマンス5言語への音韻・正書法変化 完全総覧</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F8F9FB;
+      --ink: #111827;
+      --ink2: #374151;
+      --mute: #4B5563;
+      --hair: #D1D5DB;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-2: #0F766E;
+      --accent-2-text: #115E59;
+      --band-bg: #0F172A;
+      --band-ink: #F8FAFC;
+      --band-mute: #CBD5E1;
+      --band-hair: #334155;
+      --band-accent: #93C5FD;
+      --band-accent-2: #5EEAD4;
+      --pad-x: clamp(24px, 8.5vw, 108px);
+      --font-serif: "Shippori Mincho", "Instrument Serif", Georgia, serif;
+      --font-display-en: "Instrument Serif", "Shippori Mincho", Georgia, serif;
+      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 64px var(--pad-x) 92px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.78;
+      color: var(--ink);
+      background: var(--paper);
+      line-break: strict;
+    }
+
+    main {
+      display: block;
+      width: 100%;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      margin: 0;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 3.8vw, 3.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      text-wrap: pretty;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      text-wrap: pretty;
+      padding-top: 20px;
+      border-top: 2px solid var(--ink);
+      margin-bottom: 24px;
+    }
+
+    h3 {
+      font-size: 1.22rem;
+      line-height: 1.38;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+    }
+
+    .measure {
+      max-width: 68ch;
+    }
+
+    .deck {
+      font-size: 1.12rem;
+      line-height: 1.72;
+      color: var(--ink2);
+      max-width: 62ch;
+      margin-top: 20px;
+      margin-bottom: 0;
+    }
+
+    .lead-verdict {
+      font-size: 1.04rem;
+      line-height: 1.76;
+      color: var(--ink);
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin: 28px 0 0;
+      max-width: 66ch;
+    }
+
+    code, .ipa, .lat {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+    }
+    .rp-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      padding: 10px var(--pad-x);
+      margin: -64px calc(-1 * var(--pad-x)) 36px;
+      background: #EEF2F7;
+      border-bottom: 1px solid var(--hair);
+      font-size: 0.8rem;
+    }
+    .rp-nav-brand {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-right: 6px;
+    }
+    .rp-nav a {
+      color: var(--ink2);
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .rp-nav a:hover { background: #DCE4F0; color: var(--ink); }
+    .rp-nav a.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+    .lat {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .ipa {
+      color: var(--accent-2-text);
+      font-size: 0.84em;
+    }
+
+    .west-tag {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .east-tag {
+      color: var(--accent-2-text);
+      font-weight: 700;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: end;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .hero-main {
+      grid-column: 1 / 9;
+    }
+
+    .hero-stat {
+      grid-column: 9 / 13;
+      border-left: 1px solid var(--hair);
+      padding-left: 24px;
+    }
+
+    .hero-num {
+      font-family: var(--font-display-en);
+      font-weight: 400;
+      font-size: clamp(4.2rem, 7vw, 6.2rem);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: var(--accent-text);
+      display: block;
+    }
+
+    .hero-num-cap {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--mute);
+    }
+
+    .sec {
+      margin-top: 84px;
+    }
+
+    .strip-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .strip-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .col-item {
+      border-top: 1px solid var(--hair);
+      padding-top: 14px;
+    }
+
+    .col-item h4 {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .col-item p {
+      font-size: 0.94rem;
+      line-height: 1.68;
+      margin: 0 0 8px;
+    }
+
+    .col-item p:last-child {
+      margin-bottom: 0;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .split-left {
+      grid-column: 1 / 5;
+    }
+
+    .split-left h3 {
+      margin-top: 0;
+    }
+
+    .split-right {
+      grid-column: 5 / 13;
+    }
+
+    dl.rule-list {
+      margin: 16px 0 0;
+      padding: 0;
+    }
+
+    dl.rule-list dt {
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 14px;
+      font-size: 0.98rem;
+    }
+
+    dl.rule-list dt:first-child {
+      margin-top: 0;
+    }
+
+    dl.rule-list dd {
+      margin: 4px 0 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hair);
+      color: var(--ink2);
+      font-size: 0.94rem;
+      line-height: 1.68;
+    }
+
+    dl.rule-list dd:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .roadmap-item {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      padding: 28px 0;
+      border-top: 1px solid var(--hair);
+    }
+
+    .roadmap-head {
+      grid-column: 1 / 4;
+    }
+
+    .roadmap-head h3 {
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+    }
+
+    .roadmap-metric {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent-text);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .roadmap-metric.east {
+      color: var(--accent-2-text);
+    }
+
+    .roadmap-body {
+      grid-column: 4 / 13;
+    }
+
+    figure {
+      margin: 36px 0 40px;
+      padding: 0;
+      width: 100%;
+    }
+
+    .fig-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 14px;
+      max-width: 56ch;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--mute);
+      line-height: 1.55;
+    }
+
+    svg.chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .svg-row, .svg-node {
+      transition: opacity 0.15s ease;
+    }
+
+    svg.chart:hover .svg-row {
+      opacity: 0.55;
+    }
+
+    svg.chart .svg-row:hover {
+      opacity: 1;
+    }
+
+    svg.chart:hover .svg-node {
+      opacity: 0.5;
+    }
+
+    svg.chart .svg-node:hover {
+      opacity: 1;
+    }
+
+    .table-wrap {
+      overflow: visible;
+      margin: 28px 0 32px;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      line-height: 1.52;
+      color: var(--ink2);
+    }
+
+    thead th {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--ink);
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 10px 8px;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+    }
+
+    tbody tr.group-row td {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--accent-text);
+      padding-top: 18px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    td.num, th.num {
+      white-space: nowrap;
+      font-family: var(--font-mono);
+    }
+
+    .full-band {
+      margin-top: 84px;
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 64px var(--pad-x);
+      background: var(--band-bg);
+      color: var(--band-ink);
+    }
+
+    .full-band h2 {
+      color: var(--band-ink);
+      border-top-color: var(--band-accent);
+    }
+
+    .full-band h3 {
+      color: var(--band-ink);
+    }
+
+    .full-band p, .full-band li {
+      color: var(--band-mute);
+    }
+
+    .full-band .lat {
+      color: var(--band-ink);
+    }
+
+    .full-band .ipa {
+      color: var(--band-accent-2);
+    }
+
+    .band-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .band-step {
+      border-top: 1px solid var(--band-hair);
+      padding-top: 14px;
+    }
+
+    .band-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--band-accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .band-step h4 {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--band-ink);
+      margin: 0 0 8px;
+    }
+
+    .band-step p {
+      font-size: 0.86rem;
+      line-height: 1.62;
+      margin: 0;
+    }
+
+    .reverse-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 28px;
+      margin-top: 24px;
+    }
+
+    .rev-item {
+      border-top: 1px solid var(--band-hair);
+      padding-top: 12px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .rev-cue {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--band-accent);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .rev-arrow {
+      color: var(--band-accent-2);
+      font-weight: 700;
+    }
+
+    @media screen and (max-width: 960px) {
+      .hero-main, .hero-stat,
+      .split-left, .split-right,
+      .roadmap-head, .roadmap-body {
+        grid-column: 1 / -1;
+      }
+      .hero-stat {
+        border-left: none;
+        border-top: 1px solid var(--hair);
+        padding-left: 0;
+        padding-top: 20px;
+      }
+      .band-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .strip-3, .reverse-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media screen and (max-width: 720px) {
+      body {
+        padding-top: 40px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      .strip-2, .strip-3, .band-steps, .reverse-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      .rp-nav { display: none !important; }
+      * { overflow: visible !important; white-space: normal !important; }
+      section, .sec { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, .col-item, .roadmap-item, .band-step, .rev-item { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="rp-nav" aria-label="Romance Phonology Docs Navigation">
+    <span class="rp-nav-brand">ROMANCE-PHONOLOGY</span>
+    <a href="cataclysmic_latin_grammar_lab.html">文法ラボ (Aurea v8.0 GA)</a>
+    <a href="cataclysmic_latin_lab.html">音韻ラボ (Lăąy Rhămęy)</a>
+    <a href="romance_phonology_compendium.html" class="active">5言語音韻総覧</a>
+    <a href="romance_grammar_compendium.html">5言語文法総覧</a>
+    <a href="aurea_romana_v5_1_report.html">v5.1 歴史アーカイブ</a>
+  </nav>
+  <main>
+    <header class="hero">
+      <div class="hero-main">
+        <h1>ラテン語からロマンス5言語へ：音韻と正書法の完全総覧</h1>
+        <p class="deck">古典ラテン語および俗ラテン語からイタリア語・フランス語・スペイン語・ポルトガル語・ルーマニア語へ至る2,000年の音韻法則を、地理的分岐・母音・子音・形態音韻・二重語・実践変換アルゴリズムの5段階で体系化した保存版リファレンス。</p>
+        <p class="lead-verdict">ロマンス5言語の違いは不規則な暗記事項ではない。<strong>「東西ロマンス二分法（ラ・スペツィア＝リミニ線）」</strong>と<strong>「6大音声学的メカニズム（同化・口蓋化・軟化・二重母音化・鼻音化・脱落）」</strong>の適用順・適用範囲の差から、5言語の綴りと発音（IPA）の大部分は論理的に導出できる。</p>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-num">44%</span>
+        <p class="hero-num-cap">マリオ・ペイ指標によるフランス語の古典ラテン語強勢母音からの乖離度。最も保守的なイタリア語（12%）に対し、3.6倍以上の音韻革新を遂げている。</p>
+      </div>
+    </header>
+
+    <section class="sec">
+      <h2>第1段階：分岐地図と6大変化原理</h2>
+      <p class="measure">俗ラテン語から現代5言語への分岐は、北イタリアのラ・スペツィア（マッサ）とリミニ（セニガッリア）を結ぶ等語線によって大きく東西に分断される。西ロマンス（仏・西・葡）は母音間子音の軟化と <span class="lat">-s</span> 複数形を共有し、東ロマンス（伊・羅）は無声閉鎖音の保存と母音交替複数（<span class="lat">-i / -e</span>）を共有する。</p>
+
+      <div class="strip-3">
+        <div class="col-item">
+          <h4>母音間無声閉鎖音（-p-, -t-, -k-）</h4>
+          <p><span class="west-tag">西（仏・西・葡）</span>：有声化・摩擦音化・脱落へ軟化（<span class="lat">ROTA</span> → 西 <em>rueda</em>, 葡 <em>roda</em>, 仏 <em>roue</em>）。</p>
+          <p><span class="east-tag">東（伊・羅）</span>：無声のまま保存（伊 <em>ruota</em>, 羅 <em>roată</em>）。長子音対立は伊のみ保存。</p>
+        </div>
+        <div class="col-item">
+          <h4>語末 -s（複数形・動詞2人称単数）</h4>
+          <p><span class="west-tag">西（仏・西・葡）</span>：対格複数 <span class="lat">-s</span> を維持（<span class="lat">LUPŌS</span> → 西・葡 <em>lobos</em>, 仏 <em>loups</em>［黙字・リエゾン］）。</p>
+          <p><span class="east-tag">東（伊・羅）</span>：脱落・口蓋化し母音複数へ（<span class="lat">LUPĪ</span> → 伊 <em>lupi</em>, 羅 <em>lupi</em> <span class="ipa">[lupʲ]</span>）。</p>
+        </div>
+        <div class="col-item">
+          <h4>c + e/i の第1次口蓋化</h4>
+          <p><span class="west-tag">西（仏・西・葡）</span>：前方化・摩擦音化し <span class="ipa">/s, θ/</span>（仏 <em>ciel</em>, 葡 <em>céu</em>, 西 <em>cielo</em>）。</p>
+          <p><span class="east-tag">東（伊・羅）</span>：後部歯茎破擦音 <span class="ipa">/tʃ/</span> を保持（伊 <em>cielo</em>, 羅 <em>cer</em>）。</p>
+        </div>
+      </div>
+
+      <figure>
+        <div class="fig-title">フランス語の音韻乖離度は44%に達し、イタリア語（12%）の3.6倍以上変容している</div>
+        <svg class="chart" viewBox="0 0 700 370" role="img" aria-label="マリオ・ペイ指標による古典ラテン語からの音韻乖離度比較">
+          <line x1="160" y1="36" x2="160" y2="306" stroke="#9CA3AF" stroke-width="1"/>
+          <line x1="255" y1="36" x2="255" y2="306" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3,4"/>
+          <line x1="350" y1="36" x2="350" y2="306" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3,4"/>
+          <line x1="445" y1="36" x2="445" y2="306" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3,4"/>
+          <line x1="540" y1="36" x2="540" y2="306" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3,4"/>
+          <line x1="236" y1="32" x2="236" y2="310" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="236" y="22" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#4B5563">参考：サルデーニャ語 8%</text>
+          <rect x="442" y="10" width="12" height="12" fill="#1D4ED8"/>
+          <text x="460" y="21" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">西ロマンス</text>
+          <rect x="548" y="10" width="12" height="12" fill="#0F766E"/>
+          <text x="566" y="21" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#374151">東ロマンス</text>
+          <g class="svg-row">
+            <text x="148" y="74" text-anchor="end" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827">フランス語</text>
+            <rect x="160" y="52" width="418" height="32" fill="#1D4ED8"/>
+            <text x="590" y="74" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#1E3A8A">44.0%</text>
+          </g>
+          <g class="svg-row">
+            <text x="148" y="128" text-anchor="end" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827">ポルトガル語</text>
+            <rect x="160" y="106" width="294.5" height="32" fill="#1D4ED8"/>
+            <text x="466.5" y="128" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#1E3A8A">31.0%</text>
+          </g>
+          <g class="svg-row">
+            <text x="148" y="182" text-anchor="end" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827">ルーマニア語</text>
+            <rect x="160" y="160" width="223.25" height="32" fill="#0F766E"/>
+            <text x="395.25" y="182" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#115E59">23.5%</text>
+          </g>
+          <g class="svg-row">
+            <text x="148" y="236" text-anchor="end" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827">スペイン語</text>
+            <rect x="160" y="214" width="190" height="32" fill="#1D4ED8"/>
+            <text x="362" y="236" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#1E3A8A">20.0%</text>
+          </g>
+          <g class="svg-row">
+            <text x="148" y="290" text-anchor="end" font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#111827">イタリア語</text>
+            <rect x="160" y="268" width="114" height="32" fill="#0F766E"/>
+            <text x="286" y="290" font-family="JetBrains Mono, monospace" font-size="15" font-weight="500" fill="#115E59">12.0%</text>
+          </g>
+          <text x="160" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#4B5563">0%</text>
+          <text x="255" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#4B5563">10%</text>
+          <text x="350" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#4B5563">20%</text>
+          <text x="445" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#4B5563">30%</text>
+          <text x="540" y="330" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#4B5563">40%</text>
+          <text x="380" y="356" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#4B5563">古典ラテン語からの強勢母音乖離度（%）</text>
+        </svg>
+        <figcaption>出典：Mario Pei (1949) による強勢母音変化量に基づく乖離度指標。単位はパーセント（%）。</figcaption>
+      </figure>
+
+      <div class="split">
+        <div class="split-left">
+          <h3>バルトリの周辺古態論</h3>
+          <p>ローマ帝国の中心部（伊・仏）で起きた言語革新は、イベリア半島（西・葡）やダキア（羅）に届く前に途絶えるため、周辺部に古形が残る。</p>
+        </div>
+        <div class="split-right">
+          <dl class="rule-list">
+            <dt>語彙の対立：中心革新（伊・仏） vs 周辺古態（西・葡・羅）</dt>
+            <dd>比較級「より」：<span class="lat">PLŪS</span>（伊 <em>più</em>, 仏 <em>plus</em>）vs <span class="lat">MAGIS</span>（西 <em>más</em>, 葡 <em>mais</em>, 羅 <em>mai</em>）。「美しい」：<span class="lat">BELLU(M)</span>（伊 <em>bello</em>, 仏 <em>beau</em>）vs <span class="lat">FŌRMŌSU(M)</span>（西 <em>hermoso</em>, 葡 <em>formoso</em>, 羅 <em>frumos</em>）。「沸騰する」：<span class="lat">BULLĪRE</span>（伊・仏）vs <span class="lat">FERVERE</span>（西・葡・羅）。</dd>
+            <dt>音韻の対立：二重母音 AU と後舌母音</dt>
+            <dd>中心部（伊・仏）は <span class="lat">AURU(M)</span> を単母音 <span class="lat">o</span> へ簡略化（伊 <em>oro</em>, 仏 <em>or</em>）したが、周辺部では 羅 <em>aur</em>・葡 <em>ouro</em> が二重母音的要素を維持（西 <em>oro</em> は独自単母音化）。イタリア語は語彙面では中心革新派でありながら音韻面では最保守（12%）という二面性を持つ。</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h3>すべての変化を駆動した6大音声学的メカニズム</h3>
+      <div class="strip-3">
+        <div class="col-item">
+          <h4>1. 同化（Assimilation）</h4>
+          <p>隣接音・近接音の調音を近づける力。伊の逆行同化（<span class="lat">OCTŌ</span> → <em>otto</em>）や、語末母音が強勢母音を変えるメタフォニー（羅 <em>negru / neagră</em>, 葡 <em>novo / novos</em>）。</p>
+        </div>
+        <div class="col-item">
+          <h4>2. 口蓋化（Palatalization）</h4>
+          <p>前舌母音 <span class="lat">e, i</span> やヨッド <span class="ipa">/j/</span> に引かれて調音点が硬口蓋へ移動。<span class="ipa">/tʃ, dʒ, s, θ, ʃ, ʒ, x, ɲ, ʎ/</span> などロマンス諸語の新子音体系を生んだ最大原動力。</p>
+        </div>
+        <div class="col-item">
+          <h4>3. 軟化（Lenition）</h4>
+          <p>母音間の弱位置で「長子音 → 無声単子音 → 有声閉鎖音 → 摩擦・接近音 → 脱落」と段階的に弱化（<span class="lat">VĪTA</span> → 伊 <em>vita</em> → 西 <em>vida</em> <span class="ipa">[ˈbið̞a]</span> → 仏 <em>vie</em>）。</p>
+        </div>
+        <div class="col-item">
+          <h4>4. 二重母音化（Diphthongization）</h4>
+          <p>強勢半広母音 <span class="ipa">/ɛ, ɔ/</span> の引き伸ばしによる分裂。開音節限定（伊・仏）、開閉無条件（西）、非二重母音化（葡）、メタフォニー条件（羅）の4類型へ分岐。</p>
+        </div>
+        <div class="col-item">
+          <h4>5. 鼻音化（Nasalization）</h4>
+          <p>後続鼻音の軟口蓋下降を母音が先取り。仏・葡では鼻母音が音素化（<span class="lat">BONUM</span> → 仏 <em>bon</em> <span class="ipa">/bɔ̃/</span>, 葡 <em>bom</em> <span class="ipa">/bõ/</span>）し、羅では鼻音前の高舌・中舌化を誘発。</p>
+        </div>
+        <div class="col-item">
+          <h4>6. 脱落（Deletion / Elision）</h4>
+          <p>強弱アクセント強化による語中音脱落（<span class="lat">OCULUM</span> → <span class="lat">*oclum</span>）と語末音脱落。仏で極限に達し（<span class="lat">CANTĀRE</span> → <em>chanter</em> <span class="ipa">/ʃɑ̃te/</span>）、語長と音節構造を一変させた。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>第2段階：母音体系の再編と子音変化の全体マップ</h2>
+      <p class="measure">古典ラテン語の「長短10母音」は、強弱アクセントへの移行に伴い音長対立が崩壊し、音質（狭広）の対立へ再編成された。ここで後舌短母音 <span class="lat">ŭ</span> が <span class="lat">ō</span> と合流した西・伊（対称7母音）と、<span class="lat">ū</span> に留まったルーマニア語（非対称6母音）の根幹的分岐が生まれた。</p>
+
+      <figure>
+        <div class="fig-title">後舌短母音 ŭ の帰属が、西・伊の対称7母音とルーマニア語の非対称6母音を分けた</div>
+        <svg class="chart" viewBox="0 0 700 410" role="img" aria-label="古典ラテン語10母音から俗ラテン語対称7母音およびルーマニア語非対称6母音への合流図">
+          <text x="90" y="24" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#111827">古典ラテン語（10母音）</text>
+          <text x="350" y="24" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">西・伊祖型（対称7母音）</text>
+          <text x="605" y="24" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#115E59">羅祖型（非対称6母音）</text>
+          <g fill="none" stroke="#1D4ED8" stroke-width="1.8" opacity="0.72">
+            <path d="M 145 58 C 215 58, 225 58, 295 58"/>
+            <path d="M 145 94 C 215 94, 225 110, 295 110"/>
+            <path d="M 145 130 C 215 130, 225 114, 295 114"/>
+            <path d="M 145 166 C 215 166, 225 166, 295 166"/>
+            <path d="M 145 202 C 215 202, 225 218, 295 218"/>
+            <path d="M 145 238 C 215 238, 225 222, 295 222"/>
+            <path d="M 145 274 C 215 274, 225 274, 295 274"/>
+            <path d="M 145 310 C 215 310, 225 326, 295 326"/>
+            <path d="M 145 346 C 215 346, 225 330, 295 330" stroke="#1D4ED8" stroke-width="2.4"/>
+            <path d="M 145 382 C 215 382, 225 382, 295 382"/>
+          </g>
+          <g fill="none" stroke="#0F766E" stroke-width="1.8" opacity="0.75">
+            <path d="M 405 58 C 470 58, 490 58, 550 58"/>
+            <path d="M 405 112 C 470 112, 490 112, 550 112"/>
+            <path d="M 405 166 C 470 166, 490 166, 550 166"/>
+            <path d="M 405 220 C 470 220, 490 220, 550 220"/>
+            <path d="M 405 274 C 470 274, 490 296, 550 296"/>
+            <path d="M 405 322 C 470 322, 490 302, 550 302"/>
+            <path d="M 405 334 C 470 334, 490 374, 550 374" stroke="#0F766E" stroke-width="2.6" stroke-dasharray="6,3"/>
+            <path d="M 405 382 C 470 382, 490 382, 550 382"/>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle">
+            <g class="svg-node"><rect x="42" y="43" width="102" height="28" fill="#F8F9FB" stroke="#9CA3AF"/><text x="93" y="62" fill="#111827">ī  /iː/</text></g>
+            <g class="svg-node"><rect x="42" y="79" width="102" height="28" fill="#F8F9FB" stroke="#9CA3AF"/><text x="93" y="98" fill="#111827">ĭ  /i/</text></g>
+            <g class="svg-node"><rect x="42" y="115" width="102" height="28" fill="#F8F9FB" stroke="#9CA3AF"/><text x="93" y="134" fill="#111827">ē (+oe)</text></g>
+            <g class="svg-node"><rect x="42" y="151" width="102" height="28" fill="#F8F9FB" stroke="#9CA3AF"/><text x="93" y="170" fill="#111827">ĕ (+ae)</text></g>
+            <g class="svg-node"><rect x="42" y="187" width="102" height="28" fill="#F8F9FB" stroke="#9CA3AF"/><text x="93" y="206" fill="#111827">ă  /a/</text></g>
+            <g class="svg-node"><rect x="42" y="223" width="102" height="28" fill="#F8F9FB" stroke="#9CA3AF"/><text x="93" y="242" fill="#111827">ā  /aː/</text></g>
+            <g class="svg-node"><rect x="42" y="259" width="102" height="28" fill="#F8F9FB" stroke="#9CA3AF"/><text x="93" y="278" fill="#111827">ŏ  /o/</text></g>
+            <g class="svg-node"><rect x="42" y="295" width="102" height="28" fill="#F8F9FB" stroke="#9CA3AF"/><text x="93" y="314" fill="#111827">ō  /oː/</text></g>
+            <g class="svg-node"><rect x="42" y="331" width="102" height="28" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/><text x="93" y="350" fill="#1E3A8A" font-weight="700">ŭ  /u/ ★</text></g>
+            <g class="svg-node"><rect x="42" y="367" width="102" height="28" fill="#F8F9FB" stroke="#9CA3AF"/><text x="93" y="386" fill="#111827">ū  /uː/</text></g>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle">
+            <g class="svg-node"><rect x="296" y="43" width="108" height="28" fill="#F8F9FB" stroke="#1D4ED8"/><text x="350" y="62" fill="#1E3A8A">/i/ (ī)</text></g>
+            <g class="svg-node"><rect x="296" y="98" width="108" height="28" fill="#F8F9FB" stroke="#1D4ED8"/><text x="350" y="117" fill="#1E3A8A">/e/ (ĭ,ē)</text></g>
+            <g class="svg-node"><rect x="296" y="152" width="108" height="28" fill="#F8F9FB" stroke="#1D4ED8"/><text x="350" y="171" fill="#1E3A8A">/ɛ/ (ĕ,ae)</text></g>
+            <g class="svg-node"><rect x="296" y="206" width="108" height="28" fill="#F8F9FB" stroke="#1D4ED8"/><text x="350" y="225" fill="#1E3A8A">/a/ (ă,ā)</text></g>
+            <g class="svg-node"><rect x="296" y="260" width="108" height="28" fill="#F8F9FB" stroke="#1D4ED8"/><text x="350" y="279" fill="#1E3A8A">/ɔ/ (ŏ)</text></g>
+            <g class="svg-node"><rect x="296" y="314" width="108" height="28" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/><text x="350" y="333" fill="#1E3A8A" font-weight="700">/o/ (ō,ŭ)</text></g>
+            <g class="svg-node"><rect x="296" y="368" width="108" height="28" fill="#F8F9FB" stroke="#1D4ED8"/><text x="350" y="387" fill="#1E3A8A">/u/ (ū)</text></g>
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="14" text-anchor="middle">
+            <g class="svg-node"><rect x="551" y="43" width="112" height="28" fill="#F8F9FB" stroke="#0F766E"/><text x="607" y="62" fill="#115E59">/i/ (ī)</text></g>
+            <g class="svg-node"><rect x="551" y="98" width="112" height="28" fill="#F8F9FB" stroke="#0F766E"/><text x="607" y="117" fill="#115E59">/e/ (ĭ,ē)</text></g>
+            <g class="svg-node"><rect x="551" y="152" width="112" height="28" fill="#F8F9FB" stroke="#0F766E"/><text x="607" y="171" fill="#115E59">/ɛ/ (ĕ>ie)</text></g>
+            <g class="svg-node"><rect x="551" y="206" width="112" height="28" fill="#F8F9FB" stroke="#0F766E"/><text x="607" y="225" fill="#115E59">/a/ (ă,ā)</text></g>
+            <g class="svg-node"><rect x="551" y="285" width="112" height="28" fill="#F8F9FB" stroke="#0F766E"/><text x="607" y="304" fill="#115E59">/o/ (ŏ,ō)</text></g>
+            <g class="svg-node"><rect x="551" y="364" width="112" height="28" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="607" y="383" fill="#115E59" font-weight="700">/u/ (ŭ,ū) ★</text></g>
+          </g>
+          <text x="480" y="352" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="12" fill="#115E59">羅は ŭ が /u/ に留まる</text>
+        </svg>
+        <figcaption>古典ラテン語の二重母音 ae は /ɛ/ に、oe は /e/ に合流。au は各言語分岐後に独立変化（伊・西・仏 o、葡 ou、羅 au 保存）。</figcaption>
+      </figure>
+
+      <div class="strip-2">
+        <div class="col-item">
+          <h4>ĕ (/ɛ/), ŏ (/ɔ/) の二重母音化4類型と仏開音節大推移</h4>
+          <p><strong>①開音節限定（伊・仏）</strong>：伊 <span class="lat">ie [jɛ], uo [wɔ]</span>（<em>piede, nuovo</em>／閉音節 <em>terra, porta</em>）、仏 <span class="lat">ie, eu/œu [ø/œ]</span>（<em>pied, neuf</em>）。仏はさらに開音節で <span class="lat">a→e</span>（<em>mer</em>）、<span class="lat">ē/ĭ→oi [wa]</span>（<em>soif, trois</em>）、<span class="lat">ō/ŭ→eu [ø/œ]</span>（<em>fleur</em>）、無条件 <span class="lat">ū→u [y]</span>（<em>lune</em>）を起こす。</p>
+          <p><strong>②開閉無条件（西）</strong>：<span class="lat">ie [je], ue [we]</span>（<em>tierra, puerta</em>）。ただし後続ヨッドで阻止（<span class="lat">noctem</span> → <em>noche</em>）。</p>
+          <p><strong>③無二重母音化（葡）</strong>：単母音維持（<em>pé, terra, porta</em>）。代わりに語末 <span class="lat">-u</span> によるメタフォニー開閉交替（<em>novo</em> <span class="ipa">[o]</span> vs <em>nova/novos</em> <span class="ipa">[ɔ]</span>）。</p>
+          <p><strong>④メタフォニー条件（羅）</strong>：<span class="lat">ĕ→ie</span>（閉音節も <em>fier</em>）＋後続 <span class="lat">-a/-ă/-e</span> による <span class="lat">e→ea, o→oa</span>（<em>floare / flori</em>, <em>seară / seri</em>）。</p>
+        </div>
+        <div class="col-item">
+          <h4>非強勢母音（Syncope・Apocope・Prothesis）と環境同化</h4>
+          <p><strong>語中音脱落（Syncope）</strong>：早期汎ロマンス脱落（<span class="lat">oculum→*oclum</span>）に続き、後期西ロマンス脱落（<span class="lat">septimānam</span> → 仏 <em>semaine</em>, 西・葡 <em>semana</em> vs 伊 <em>settimana</em>, 羅 <em>săptămână</em>）で圧縮度は <strong>仏 ≫ 西 ≧ 葡 ≫ 羅・伊</strong>。</p>
+          <p><strong>語末母音（Apocope）</strong>：伊は完全保存、仏は <span class="lat">-a→-e [∅]</span> 以外全脱落、西は単一歯茎音後の <span class="lat">-e</span> 脱落（<em>pan, mar, sol</em>）、葡は音声的弱化（<span class="ipa">-o[u], -e[ɨ/i], -a[ɐ]</span>）、羅は <span class="lat">-u</span> 脱落・<span class="lat">-a→-ă [ə]</span>・<span class="lat">-i→[ʲ]</span> 口蓋化。語頭 <span class="lat">sC-</span> 添加は西・葡 <span class="lat">es-</span>、仏 <span class="lat">é-</span>（伊・羅は無添加）。</p>
+          <p><strong>鼻音化・アナフォネージ・二次的二重母音</strong>：仏は鼻母音化と母音間脱鼻音化（<em>bon / bonne</em>）＋バルチュの法則（<em>canem→chien</em>）、葡は単鼻5＋鼻二重母音（<em>-ão/-ões/-ães</em>）、羅は鼻音前高舌・中舌化（<em>lână, vânt, dinte, bun</em>）、伊はトスカーナ・アナフォネージ（<em>lingua, fungo, famiglia</em>）。接尾辞 <span class="lat">-ārium</span> は葡 <em>-eiro</em>、西 <em>-ero</em>、仏 <em>-ier</em>、伊 <em>-aio</em>、羅 <em>-ar</em> へ分岐。</p>
+        </div>
+      </div>
+
+      <h3>子音・口蓋化・子音群・流音・語末子音の5言語横断マスター対照表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>環境・ラテン語原音</th>
+              <th>イタリア語（伊）</th>
+              <th>フランス語（仏）</th>
+              <th>スペイン語（西）</th>
+              <th>ポルトガル語（葡）</th>
+              <th>ルーマニア語（羅）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="6">語頭単子音・母音間軟化・長子音</td></tr>
+            <tr><td><span class="lat">f-</span>（語頭）</td><td><span class="lat">f-</span> 保存（<em>farina</em>）</td><td><span class="lat">f-</span> 保存（<em>farine</em>）</td><td><span class="lat">h-</span> <span class="ipa">[∅]</span>（<em>harina</em>；<em>ue/r</em>前保存）</td><td><span class="lat">f-</span> 保存（<em>farinha</em>）</td><td><span class="lat">f-</span> 保存（<em>făină</em>）</td></tr>
+            <tr><td><span class="lat">h-</span> / <span class="lat">b- vs v-</span></td><td>h黙字 / <span class="ipa">/b/ ≠ /v/</span></td><td>h muet vs aspiré / <span class="ipa">/b/ ≠ /v/</span></td><td>h黙字 / ベタシズム合流 <span class="ipa">/b/</span></td><td>h黙字 / <span class="ipa">/b/ ≠ /v/</span></td><td>スラヴ由来有音 <span class="ipa">/h/</span> 復活 / <span class="ipa">/b/ ≠ /v/</span></td></tr>
+            <tr><td>母音間 <span class="lat">-p-, -t-, -c-</span></td><td>無声保存（<em>ripa, vita, amico</em>）</td><td><span class="lat">-v-, ∅, ∅</span>（<em>rive, vie, ami</em>）</td><td>有声接近音 <span class="ipa">[β̞, ð̞, ɣ̞]</span>（<em>vida, amigo</em>）</td><td>有声化 <span class="lat">-b-, -d-, -g-</span>（<em>vida, amigo</em>）</td><td>無声保存（<em>râpă, foc, lup</em>）</td></tr>
+            <tr><td>長子音 <span class="lat">-pp-/-ll-/-nn-</span></td><td>完全保存（<em>coppa, cavallo, anno</em>）</td><td>単子音化（<em>coupe, cheval, an</em>）</td><td>単子音化＋口蓋化 <span class="lat">ll, ñ</span>（<em>caballo, año</em>）</td><td>単子音化（<span class="lat">-l-/-n-</span>脱落の引き込み）</td><td>単子音化（<em>cupă, cal, an</em>）</td></tr>
+            <tr class="group-row"><td colspan="6">軟口蓋音の口蓋化と唇軟口蓋音</td></tr>
+            <tr><td>第1次 <span class="lat">c, g + e/i</span></td><td><span class="ipa">[tʃ, dʒ]</span> / 硬音 <span class="lat">ch, gh</span></td><td><span class="ipa">[s, ʒ]</span> / 硬音 <span class="lat">qu, gu</span></td><td><span class="ipa">[θ/s, x]</span> / 硬音 <span class="lat">qu, gu</span></td><td><span class="ipa">[s, ʒ]</span> / 硬音 <span class="lat">qu, gu</span></td><td><span class="ipa">[tʃ, dʒ]</span> / 硬音 <span class="lat">ch, gh</span></td></tr>
+            <tr><td>第2次 <span class="lat">ca, ga</span></td><td><span class="ipa">[k, g]</span> 保存</td><td><strong><span class="lat">ch</span> <span class="ipa">[ʃ]</span> / <span class="lat">j</span> <span class="ipa">[ʒ]</span></strong></td><td><span class="ipa">[k, g]</span> 保存</td><td><span class="ipa">[k, g]</span> 保存</td><td><span class="ipa">[k, g]</span> 保存</td></tr>
+            <tr><td><span class="lat">qu, gu</span>（+a / +e,i）</td><td><span class="ipa">[kw/kkw, gw]</span> 保持</td><td><span class="ipa">[k, g]</span> 単純化</td><td>a前 <span class="ipa">[kw/gw]</span>・e/i前 <span class="ipa">[k/g]</span></td><td>a前 <span class="ipa">[kw/gw]</span>・e/i前 <span class="ipa">[k/g]</span></td><td>a前唇音化 <strong><span class="lat">p, b</span></strong>・e/i前 <span class="ipa">[tʃ, dʒ]</span></td></tr>
+            <tr class="group-row"><td colspan="6">ヨッド・子音群・流音・語末子音</td></tr>
+            <tr><td><span class="lat">-ti- / -ci-</span></td><td><span class="ipa">[tts] / [ttʃ]</span> 区別</td><td><span class="ipa">[s] / [z]</span></td><td><span class="ipa">[θ/s]</span></td><td><span class="ipa">[s] / [z]</span></td><td><span class="lat">ț</span> <span class="ipa">[ts]</span></td></tr>
+            <tr><td><span class="lat">-li-</span> / <span class="lat">-ni-</span></td><td><span class="lat">gli</span> <span class="ipa">[ʎʎ]</span> / <span class="lat">gn</span> <span class="ipa">[ɲɲ]</span></td><td><span class="lat">ill</span> <span class="ipa">[j]</span> / <span class="lat">gn</span> <span class="ipa">[ɲ]</span></td><td><span class="lat">j</span> <span class="ipa">[x]</span> / <span class="lat">ñ</span> <span class="ipa">[ɲ]</span></td><td><span class="lat">lh</span> <span class="ipa">[ʎ]</span> / <span class="lat">nh</span> <span class="ipa">[ɲ]</span></td><td><span class="ipa">[j]/∅</span></td></tr>
+            <tr><td>語頭 <span class="lat">pl-, cl-, fl-</span></td><td><span class="lat">pi-, chi-, fi-</span></td><td>完全保存</td><td><span class="lat">ll-</span> <span class="ipa">[ʎ/ʝ]</span></td><td><span class="lat">ch-</span> <span class="ipa">[ʃ]</span></td><td><span class="lat">pl/fl</span> 保存・<span class="lat">cl/gl→chi/ghi</span></td></tr>
+            <tr><td>語中 <span class="lat">-c'l- / -t'l-</span></td><td><span class="lat">-cchi-</span> <span class="ipa">[kkj]</span></td><td><span class="lat">-il(l)-</span> <span class="ipa">[j]</span></td><td><span class="lat">-j-</span> <span class="ipa">[x]</span></td><td><span class="lat">-lh-</span> <span class="ipa">[ʎ]</span></td><td><span class="lat">-chi-</span> <span class="ipa">[c]</span></td></tr>
+            <tr><td><span class="lat">-ct- / -x- / -gn-</span></td><td>逆行同化 <span class="lat">tt, ss/sc, gn</span></td><td>口蓋化 <span class="lat">it, iss, gn</span></td><td>口蓋化 <span class="lat">ch, j, ñ</span></td><td>口蓋化 <span class="lat">it, x[ʃ], nh</span></td><td>両唇音化 <strong><span class="lat">pt, ps/s, mn</span></strong></td></tr>
+            <tr><td>音節末 <span class="lat">L</span> / 母音間 <span class="lat">-l-, -n-</span></td><td>保持</td><td><span class="lat">au/eau</span> 母音化</td><td>部分母音化・保持</td><td><span class="lat">ou</span> 化・<strong><span class="lat">-l-, -n-</span> 脱落</strong></td><td>保持・<strong><span class="lat">-l-→-r-</span></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>第3段階：5言語別・通時変化ロードマップ</h2>
+      <article class="roadmap-item">
+        <div class="roadmap-head"><h3>イタリア語</h3><span class="roadmap-metric east">乖離度 12% · 東ロマンス保守派</span></div>
+        <div class="roadmap-body"><p>俗ラテン語7母音体系と語末母音を最も忠実に保存。開音節限定 <span class="lat">ie/uo</span>、アナフォネージ、長子音保存と逆行同化、語頭阻害音+L半母音化、語末 <span class="lat">-s→-i</span>、統語的重複が特徴。</p></div>
+      </article>
+      <article class="roadmap-item">
+        <div class="roadmap-head"><h3>フランス語</h3><span class="roadmap-metric">乖離度 44% · 最大革新派</span></div>
+        <div class="roadmap-body"><p>フランク語基層による強烈な強勢で語中・語末母音が徹底脱落。開音節母音大推移、無条件 <span class="lat">ū→[y]</span>、母音間閉鎖音脱落、第2次口蓋化（<span class="lat">ca/ga→ch/j</span>）、音節末 <span class="lat">L</span> 母音化、鼻母音化を通過。</p></div>
+      </article>
+      <article class="roadmap-item">
+        <div class="roadmap-head"><h3>スペイン語</h3><span class="roadmap-metric">乖離度 20% · 安定5母音＋大推移</span></div>
+        <div class="roadmap-body"><p>開閉無条件 <span class="lat">ĕ→ie, ŏ→ue</span>、語頭 <span class="lat">f-→h-→∅</span>、<span class="lat">b/v</span> ベタシズム、長子音口蓋化（<span class="lat">ll, ñ</span>）、16〜17世紀の歯擦音大推移（<span class="ipa">[θ, s, x]</span> / <span class="ipa">[s, x]</span>）が特徴。正書法透明度最高。</p></div>
+      </article>
+      <article class="roadmap-item">
+        <div class="roadmap-head"><h3>ポルトガル語</h3><span class="roadmap-metric">乖離度 31% · 西イベリア独自進化</span></div>
+        <div class="roadmap-body"><p>非二重母音化＋母音間 <span class="lat">-l-, -n-</span> 脱落による引き込み連鎖と鼻二重母音（<span class="lat">-ão/-ões/-ães</span>）。欧州標準（EP）とブラジル標準（BP）の音声差と1990年正書法協定（AO1990）が鍵。</p></div>
+      </article>
+      <article class="roadmap-item">
+        <div class="roadmap-head"><h3>ルーマニア語</h3><span class="roadmap-metric east">乖離度 23.5% · 東ロマンス孤立進化</span></div>
+        <div class="roadmap-body"><p><span class="lat">ŭ→u</span> 保存と無声閉鎖音維持、鼻音前高舌・中舌化（<span class="lat">ă/â</span>）、メタフォニー（<span class="lat">ea/oa</span>）、<span class="lat">-l-→-r-</span> ロータシズム、両唇音化（<span class="lat">qu→p, -ct-→-pt-, -gn-→-mn-</span>）、後置定冠詞が特徴。</p></div>
+      </article>
+    </section>
+
+    <section class="full-band">
+      <h2>第4〜5段階：変換アルゴリズム＆逆引き15パターン</h2>
+      <div class="band-steps">
+        <div class="band-step"><span class="band-step-num">STEP 01</span><h4>俗ラテン語正規化</h4><p>対格単数 <span class="lat">-m</span> 脱落、次末音節強勢特定、語中音脱落（<span class="lat">oculum→*oclu</span>）。</p></div>
+        <div class="band-step"><span class="band-step-num">STEP 02</span><h4>強勢母音の5分岐</h4><p>7母音（羅6母音）写像と二重母音化4類型・メタフォニー。</p></div>
+        <div class="band-step"><span class="band-step-num">STEP 03</span><h4>語頭・母音間子音</h4><p><span class="lat">c/g+e,i</span> 口蓋化、仏 <span class="lat">ca→ch</span>・西 <span class="lat">f→h</span>、東西軟化、葡脱落、羅ロータシズム。</p></div>
+        <div class="band-step"><span class="band-step-num">STEP 04</span><h4>子音群・ヨッド処理</h4><p>語頭 <span class="lat">pl/cl/fl</span>、語中 <span class="lat">-ct-/-x-/-gn-</span> 3極分化、ヨッド連鎖、仏 <span class="lat">L</span> 母音化。</p></div>
+        <div class="band-step"><span class="band-step-num">STEP 05</span><h4>語末削減・正書法</h4><p>語末母音・<span class="lat">-s</span> を整え各国正書法へ写像。</p></div>
+      </div>
+
+      <h3 style="margin-top:40px;">逆引き15パターン</h3>
+      <div class="reverse-grid">
+        <div class="rev-item"><span class="rev-cue">01 · 仏 ch-（a/e前）</span><span class="rev-arrow">→</span> 拉 <span class="lat">ca-</span>（<em>champ ↔ campo</em>）</div>
+        <div class="rev-item"><span class="rev-cue">02 · 西 h-（無音）</span><span class="rev-arrow">→</span> 拉 <span class="lat">f-</span>（<em>hijo ↔ figlio, fils</em>）</div>
+        <div class="rev-item"><span class="rev-cue">03 · 西 ll- / 葡 ch- / 伊 pi,chi,fi</span><span class="rev-arrow">→</span> 拉 <span class="lat">pl,cl,fl-</span>（<em>llave, chave ↔ clé</em>）</div>
+        <div class="rev-item"><span class="rev-cue">04 · 羅 -pt- / 西 -ch- / 葡仏 -it- / 伊 -tt-</span><span class="rev-arrow">→</span> 拉 <span class="lat">-ct-</span>（<em>lapte, leche, leite, lait, latte</em>）</div>
+        <div class="rev-item"><span class="rev-cue">05 · 羅 p / b（a前）</span><span class="rev-arrow">→</span> 拉 <span class="lat">qu / gu</span>（<em>apă ↔ acqua, agua</em>）</div>
+        <div class="rev-item"><span class="rev-cue">06 · 仏 ê, â, ô, î, û（^）</span><span class="rev-arrow">→</span> 拉 <span class="lat">-s-</span>（<em>fête ↔ festa, fiesta</em>）</div>
+        <div class="rev-item"><span class="rev-cue">07 · 仏 au/eau / 葡 ou</span><span class="rev-arrow">→</span> 拉 <span class="lat">al / el</span>（<em>autre, outro ↔ altro</em>）</div>
+        <div class="rev-item"><span class="rev-cue">08 · 西葡 es- / 仏 é-</span><span class="rev-arrow">→</span> 拉 <span class="lat">sC-</span>（<em>escuela, école ↔ scuola</em>）</div>
+        <div class="rev-item"><span class="rev-cue">09 · 葡 母音連続 / -ão</span><span class="rev-arrow">→</span> 拉 <span class="lat">-l-, -n-</span>（<em>lua, mão ↔ luna, mano</em>）</div>
+        <div class="rev-item"><span class="rev-cue">10 · 羅 母音間 -r-</span><span class="rev-arrow">→</span> 拉 <span class="lat">-l-</span>（<em>cer, soare ↔ cielo, sole</em>）</div>
+        <div class="rev-item"><span class="rev-cue">11 · 西 -j- / 伊 -gl- / 葡 -lh- / 仏 -ill-</span><span class="rev-arrow">→</span> 拉 <span class="lat">-li- / -c'l-</span>（<em>hoja, foglia, folha, feuille</em>）</div>
+        <div class="rev-item"><span class="rev-cue">12 · 西 -ñ- / 葡 -nh- / 伊仏 -gn-</span><span class="rev-arrow">→</span> 拉 <span class="lat">-ni- / -gn-</span>（<em>puño, punho, pugno, pumn</em>）</div>
+        <div class="rev-item"><span class="rev-cue">13 · 西葡 -b,-d,-g- / 仏 ∅(-v-)</span><span class="rev-arrow">→</span> 拉 <span class="lat">-p,-t,-c-</span>（<em>mudar, muer ↔ mutare</em>）</div>
+        <div class="rev-item"><span class="rev-cue">14 · 西 ue / 伊 uo / 仏 eu / 羅 oa</span><span class="rev-arrow">→</span> 拉強勢 <span class="lat">ŏ</span>（<em>nuevo, nuovo, neuf ↔ novo</em>）</div>
+        <div class="rev-item"><span class="rev-cue">15 · 仏 oi [wa]</span><span class="rev-arrow">→</span> 拉開音節 <span class="lat">ē / ĭ</span>（<em>toile, étoile ↔ tela</em>）</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

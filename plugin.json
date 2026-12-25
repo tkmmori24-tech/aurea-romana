@@ -1,0 +1,13 @@
+{
+  "name": "romance-phonology",
+  "displayName": "Romance Phonology, Cataclysmic Latin & Aurea Romana",
+  "version": "2.0.0",
+  "description": "古典・俗ラテン語から現代ロマンス5言語（伊・仏・西・葡・羅）への通時音韻・正書法・形態変化の導出、破滅ロマンス語（Lăąy Rhămęy）音韻/文法変換エンジン（L1–L4）、および新古典標準語 Aurea Romana v8.0 GA（案Aゼロ衝突24枠・純ASCII 23字・統一2語幹・双方向形態素解析・110文ベンチマーク）を統合提供する比較言語学プラグイン。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "ラテン語 NOCTEM / FOCUM / CLAVEM からロマンス5言語への変化過程を法則別に導出して",
+    "フランス語の綴り（例：château, doigt, fête）からラテン語原形と他4言語を逆算して",
+    "古典ラテン語の文を Aurea Romana v8.0 GA（純ASCII 23字・案A 24枠・IPA付）と L4 崩壊ルートで比較変換して",
+    "Aurea Romana v8.0 GA の統一2語幹・PREMOVE接頭辞・反使役3分割を使って例文を作成し形態素解析して"
+  ]
+}

@@ -1,0 +1,2385 @@
+{
+  "version": "8.0.0-GA-EmpiricalFoundations",
+  "description": "Single Source of Truth (SSOT) for Aurea Romana v8.0 GA (Empirical Foundations: Plan-A Zero-Collision 24-cell, Proper-Noun 4-Case Hybrid Inflection, Ongenae-2026 Anticausative 3-Way Split & Mateu-2026 No Dative-of-Agent, Kodner-2022 Tolerance Principle & Pellegrini-2026 0.0-bit Derivational Entropy, PREMOVE 3D Prefix Metadata & Transitivized -bile Whitelist, Danckaert-Schaden-2026 Zero-Article Perfect Contrast, Etsi Concessive 2-Mood Rule, Spevak/Laurs-2026 Domain Integrity & 750-Core Readability, Uban-2026 Romance Stability, GF/Backoff Morphological Analyzer, 110/110 Idempotency)",
+  "core_irreg_perf_10": {
+    "esse": "fui",
+    "dare": "dedi",
+    "videre": "vidi",
+    "vincere": "vici",
+    "facere": "feci",
+    "dicere": "dixi",
+    "habere": "habui",
+    "stare": "steti",
+    "ferre": "tuli",
+    "volere": "volui"
+  },
+  "unified_s_stems_30": {
+    "core_17": {
+      "facere": "fact",
+      "dicere": "dict",
+      "scribere": "script",
+      "videre": "vis",
+      "venire": "vent",
+      "legere": "lect",
+      "ponere": "posit",
+      "ferre": "lat",
+      "ducere": "duct",
+      "mittere": "miss",
+      "capere": "capt",
+      "tenere": "tent",
+      "trahere": "tract",
+      "cedere": "cess",
+      "currere": "curs",
+      "vertere": "vers",
+      "agere": "act"
+    },
+    "extended_13": {
+      "habere": "habit",
+      "vincere": "vict",
+      "aperire": "apert",
+      "claudere": "claus",
+      "morire": "mort",
+      "nascere": "nat",
+      "tendere": "tens",
+      "premere": "press",
+      "fluere": "flux",
+      "struere": "struct",
+      "movere": "mot",
+      "solvere": "solut",
+      "rumpere": "rupt"
+    },
+    "all_30": {
+      "facere": "fact",
+      "dicere": "dict",
+      "scribere": "script",
+      "videre": "vis",
+      "venire": "vent",
+      "legere": "lect",
+      "ponere": "posit",
+      "ferre": "lat",
+      "ducere": "duct",
+      "mittere": "miss",
+      "capere": "capt",
+      "tenere": "tent",
+      "trahere": "tract",
+      "cedere": "cess",
+      "currere": "curs",
+      "vertere": "vers",
+      "agere": "act",
+      "habere": "habit",
+      "vincere": "vict",
+      "aperire": "apert",
+      "claudere": "claus",
+      "morire": "mort",
+      "nascere": "nat",
+      "tendere": "tens",
+      "premere": "press",
+      "fluere": "flux",
+      "struere": "struct",
+      "movere": "mot",
+      "solvere": "solut",
+      "rumpere": "rupt"
+    }
+  },
+  "intransitive_bile_guard_5": [
+    "ire",
+    "venire",
+    "stare",
+    "currere",
+    "fluere"
+  ],
+  "prepositions_21": {
+    "spatial_dual_3": [
+      "in",
+      "sub",
+      "super"
+    ],
+    "acc_18": [
+      "ex",
+      "ad",
+      "da",
+      "juxta",
+      "inter",
+      "ante",
+      "post",
+      "per",
+      "durante",
+      "usque",
+      "intra",
+      "cum",
+      "sine",
+      "pro",
+      "de",
+      "contra",
+      "secundum",
+      "salvo"
+    ],
+    "all_21": [
+      "in",
+      "sub",
+      "super",
+      "ex",
+      "ad",
+      "da",
+      "juxta",
+      "inter",
+      "ante",
+      "post",
+      "per",
+      "durante",
+      "usque",
+      "intra",
+      "cum",
+      "sine",
+      "pro",
+      "de",
+      "contra",
+      "secundum",
+      "salvo"
+    ],
+    "inf_allowed_5": [
+      "pro",
+      "ad",
+      "ante",
+      "post",
+      "sine"
+    ],
+    "que_clause_allowed_4": [
+      "pro",
+      "ante",
+      "post",
+      "sine"
+    ],
+    "role_coordinator": "como"
+  },
+  "subordinators_7": [
+    "que",
+    "si",
+    "quia",
+    "quando",
+    "dum",
+    "etsi",
+    "dummodo"
+  ],
+  "locative_adverbs_3": [
+    "hic",
+    "illic",
+    "ubi"
+  ],
+  "relatives_v6": {
+    "nom": "qui",
+    "acc": "quem",
+    "gen": "cuius",
+    "dat": "cui",
+    "spatial_static": "in/sub/super + cui"
+  },
+  "interrogatives_v6": [
+    "qui",
+    "quid",
+    "ubi",
+    "quando",
+    "como",
+    "cur",
+    "quante",
+    "quale"
+  ],
+  "pronouns_v7": {
+    "personal": {
+      "1_sg": {
+        "nom": "ego",
+        "acc": "me",
+        "gen": "mei",
+        "dat": "mihi",
+        "poss": "meus/mea"
+      },
+      "2_sg": {
+        "nom": "tu",
+        "acc": "te",
+        "gen": "tui",
+        "dat": "tibi",
+        "poss": "tuus/tua"
+      },
+      "3_sg": {
+        "nom": "el",
+        "acc": "elum",
+        "gen": "elius",
+        "dat": "elo",
+        "poss": "suus/sua (refl) / elius (non-refl)"
+      },
+      "1_pl": {
+        "nom": "nos",
+        "acc": "nos",
+        "gen": "nostri",
+        "dat": "nobis",
+        "poss": "noster/nostra"
+      },
+      "2_pl": {
+        "nom": "vos",
+        "acc": "vos",
+        "gen": "vostri",
+        "dat": "vobis",
+        "poss": "voster/vostra"
+      },
+      "3_pl": {
+        "nom": "eli",
+        "acc": "elos",
+        "gen": "elorum",
+        "dat": "elis",
+        "poss": "suus/sua (refl) / lor (non-refl)"
+      }
+    },
+    "reflexive": {
+      "acc": "se",
+      "gen": "sui",
+      "dat": "sibi",
+      "poss": "suus/sua"
+    },
+    "propositional": "hoc",
+    "compound_independent_examples": [
+      "illunum",
+      "istunum",
+      "illunus",
+      "istunus"
+    ]
+  },
+  "demonstratives_v6": {
+    "preposed_invariable_2": [
+      "ist",
+      "ill"
+    ],
+    "preposed_singular_one_2": [
+      "istun",
+      "illun"
+    ],
+    "standalone_16": {
+      "proximal": {
+        "sg": {
+          "nom": "iste",
+          "acc": "istum",
+          "gen": "istius",
+          "dat": "isto"
+        },
+        "pl": {
+          "nom": "isti",
+          "acc": "istos",
+          "gen": "istorum",
+          "dat": "istis"
+        }
+      },
+      "distal": {
+        "sg": {
+          "nom": "ille",
+          "acc": "illum",
+          "gen": "illius",
+          "dat": "illo"
+        },
+        "pl": {
+          "nom": "illi",
+          "acc": "illos",
+          "gen": "illorum",
+          "dat": "illis"
+        }
+      }
+    },
+    "intensive": "ipse"
+  },
+  "nouns_24_paradigm": {
+    "decl1_f": {
+      "sg": {
+        "nom": "a",
+        "acc": "am",
+        "gen": "is",
+        "dat": "ei"
+      },
+      "pl": {
+        "nom": "ae",
+        "acc": "as",
+        "gen": "arum",
+        "dat": "ibus"
+      }
+    },
+    "decl2_m": {
+      "sg": {
+        "nom": "us",
+        "acc": "um",
+        "gen": "is",
+        "dat": "o"
+      },
+      "pl": {
+        "nom": "i",
+        "acc": "os",
+        "gen": "orum",
+        "dat": "ibus"
+      }
+    },
+    "decl3_mf": {
+      "sg": {
+        "nom": "",
+        "acc": "em",
+        "gen": "is",
+        "dat": "ei"
+      },
+      "pl": {
+        "nom": "i",
+        "acc": "es",
+        "gen": "um",
+        "dat": "ibus"
+      }
+    },
+    "decl2_er_closed": {
+      "puer": "puer",
+      "liber": "libr",
+      "magister": "magistr",
+      "ager": "agr"
+    },
+    "old_decl3_neuter_us_to_decl2_m": [
+      "tempus",
+      "corpus",
+      "opus",
+      "frigus"
+    ],
+    "gender_priority_4": [
+      "1. Known natural sex (communal -ista/-tor default masculine when unspecified)",
+      "2. 4-case inflected proper nouns / acronyms / propositional clauses -> masculine (except -a final general proper nouns if female or decl1)",
+      "3. Morphological feminine: decl1 (-a) and decl3 (-tas / -tudo / -io)",
+      "4. Default unmarked masculine"
+    ]
+  },
+  "proper_noun_inflection_v7": {
+    "a_final": {
+      "rule": "decl1 direct",
+      "examples": {
+        "Tanaka": [
+          "Tanaka",
+          "Tanakam",
+          "Tanakis",
+          "Tanakei"
+        ]
+      }
+    },
+    "cons_final": {
+      "rule": "decl3 direct",
+      "examples": {
+        "Python": [
+          "Python",
+          "Pythonem",
+          "Pythonis",
+          "Pythonei"
+        ]
+      }
+    },
+    "o_final": {
+      "rule": "classical decl3 -on- stem",
+      "examples": {
+        "Tokyo": [
+          "Tokyo",
+          "Tokyonem",
+          "Tokyonis",
+          "Tokyonei"
+        ],
+        "Sato": [
+          "Sato",
+          "Satonem",
+          "Satonis",
+          "Satonei"
+        ]
+      }
+    },
+    "acronym_mixed_hyphen": {
+      "rule": "Romanian DOOM3 hyphenated decl3",
+      "examples": {
+        "AI": [
+          "AI",
+          "AI-em",
+          "AI-is",
+          "AI-ei"
+        ],
+        "iPhone": [
+          "iPhone",
+          "iPhone-em",
+          "iPhone-is",
+          "iPhone-ei"
+        ],
+        "PDF": [
+          "PDF",
+          "PDF-em",
+          "PDF-is",
+          "PDF-ei"
+        ],
+        "Wi-Fi": [
+          "Wi-Fi",
+          "Wi-Fi-em",
+          "Wi-Fi-is",
+          "Wi-Fi-ei"
+        ]
+      }
+    }
+  },
+  "adjectives_2class": {
+    "class_a_m": {
+      "sg": {
+        "nom": "us",
+        "acc": "um",
+        "gen": "is",
+        "dat": "o"
+      },
+      "pl": {
+        "nom": "i",
+        "acc": "os",
+        "gen": "orum",
+        "dat": "ibus"
+      }
+    },
+    "class_a_f": {
+      "sg": {
+        "nom": "a",
+        "acc": "am",
+        "gen": "is",
+        "dat": "ei"
+      },
+      "pl": {
+        "nom": "ae",
+        "acc": "as",
+        "gen": "arum",
+        "dat": "ibus"
+      }
+    },
+    "class_b_mf": {
+      "sg": {
+        "nom": "e",
+        "acc": "em",
+        "gen": "is",
+        "dat": "ei"
+      },
+      "pl": {
+        "nom": "i",
+        "acc": "es",
+        "gen": "um",
+        "dat": "ibus"
+      }
+    },
+    "word_order": {
+      "unmarked": "N+Adj (classificatory) / Adj+N (evaluative)",
+      "sandwich": "[Evaluative Adj] + N + [Classificatory Adj]",
+      "verbal_complex_limits": {
+        "pure_tma_max": 2,
+        "modal_causative_max": 3
+      }
+    }
+  },
+  "auxiliaries_v6": {
+    "ha_pres": {
+      "1_sg": "ho",
+      "2_sg": "has",
+      "3_sg": "ha",
+      "1_pl": "hamos",
+      "2_pl": "hates",
+      "3_pl": "han"
+    },
+    "ha_impf": {
+      "1_sg": "havo",
+      "2_sg": "havas",
+      "3_sg": "hava",
+      "1_pl": "havamos",
+      "2_pl": "havates",
+      "3_pl": "havan"
+    },
+    "ha_cond": {
+      "1_sg": "havia",
+      "2_sg": "havias",
+      "3_sg": "haviat",
+      "1_pl": "haviamos",
+      "2_pl": "haviates",
+      "3_pl": "haviant"
+    },
+    "sta_pres": {
+      "1_sg": "sto",
+      "2_sg": "stas",
+      "3_sg": "sta",
+      "1_pl": "stamos",
+      "2_pl": "states",
+      "3_pl": "stan"
+    },
+    "sta_impf": {
+      "1_sg": "stavo",
+      "2_sg": "stavas",
+      "3_sg": "stava",
+      "1_pl": "stavamos",
+      "2_pl": "stavates",
+      "3_pl": "stavan"
+    },
+    "sta_cond": {
+      "1_sg": "staria",
+      "2_sg": "starias",
+      "3_sg": "stariat",
+      "1_pl": "stariamos",
+      "2_pl": "stariates",
+      "3_pl": "stariant"
+    },
+    "va_pres": {
+      "1_sg": "vo",
+      "2_sg": "vas",
+      "3_sg": "va",
+      "1_pl": "vamos",
+      "2_pl": "vates",
+      "3_pl": "van"
+    },
+    "esse_pres": {
+      "1_sg": "so",
+      "2_sg": "es",
+      "3_sg": "est",
+      "1_pl": "somos",
+      "2_pl": "estes",
+      "3_pl": "son"
+    },
+    "esse_perf": {
+      "1_sg": "fui",
+      "2_sg": "fuis",
+      "3_sg": "fuit",
+      "1_pl": "fuimos",
+      "2_pl": "fuites",
+      "3_pl": "fuerunt"
+    },
+    "esse_impf": {
+      "1_sg": "eram",
+      "2_sg": "eras",
+      "3_sg": "erat",
+      "1_pl": "eramos",
+      "2_pl": "erates",
+      "3_pl": "eran"
+    },
+    "esse_plup": {
+      "1_sg": "fueram",
+      "2_sg": "fueras",
+      "3_sg": "fuerat",
+      "1_pl": "fueramos",
+      "2_pl": "fuerates",
+      "3_pl": "fueran"
+    },
+    "esse_fut": {
+      "1_sg": "ero",
+      "2_sg": "eris",
+      "3_sg": "erit",
+      "1_pl": "erimos",
+      "2_pl": "erites",
+      "3_pl": "erunt"
+    },
+    "esse_cond": {
+      "1_sg": "seria",
+      "2_sg": "serias",
+      "3_sg": "seriat",
+      "1_pl": "seriamos",
+      "2_pl": "seriates",
+      "3_pl": "seriant"
+    },
+    "esse_pcond": {
+      "1_sg": "fueria",
+      "2_sg": "fuerias",
+      "3_sg": "fueriat",
+      "1_pl": "fueriamos",
+      "2_pl": "fueriates",
+      "3_pl": "fueriant"
+    },
+    "cond_end": {
+      "1_sg": "ia",
+      "2_sg": "ias",
+      "3_sg": "iat",
+      "1_pl": "iamos",
+      "2_pl": "iates",
+      "3_pl": "iant"
+    },
+    "reg_perf": {
+      "1_sg": "vi",
+      "2_sg": "vis",
+      "3_sg": "vit",
+      "1_pl": "vimos",
+      "2_pl": "vites",
+      "3_pl": "verunt"
+    }
+  },
+  "phonology_v7": {
+    "alphabet_23": "abcdefghijlmnopqrstuvxz",
+    "passthrough_3": [
+      "k",
+      "w",
+      "y"
+    ],
+    "diphthongs_5": [
+      "ae",
+      "oe",
+      "au",
+      "ui",
+      "ei"
+    ],
+    "ui_diphthong_closed_2": [
+      "cui",
+      "huic"
+    ],
+    "eu_diphthong_roots_7": [
+      "europa",
+      "neutr",
+      "eureka",
+      "pseud",
+      "heu",
+      "seu",
+      "neu"
+    ],
+    "hybrid_glide_hiatus_exceptions": [
+      "via",
+      "vias",
+      "viam",
+      "viae",
+      "dies",
+      "diem",
+      "diei",
+      "diu",
+      "pius",
+      "pia",
+      "fuit",
+      "fui",
+      "fuis",
+      "ruina",
+      "pluit"
+    ],
+    "non_conditional_ia_nouns": [
+      "materia",
+      "materiam",
+      "materiae",
+      "materias",
+      "miseria",
+      "miseriam",
+      "miseriae",
+      "arteria",
+      "arteriam",
+      "arteriae",
+      "bateria",
+      "bateriam",
+      "batteria",
+      "batteriam",
+      "pizzeria",
+      "libreria",
+      "galleria",
+      "feria",
+      "ferias",
+      "imperia",
+      "criteria",
+      "bacteria",
+      "malaria",
+      "aria",
+      "maria",
+      "paria",
+      "varia",
+      "varias"
+    ],
+    "antepenult_lexicon": [
+      "dominus",
+      "dominum",
+      "domini",
+      "domino",
+      "milites",
+      "militum",
+      "militis",
+      "militi",
+      "epistula",
+      "epistulam",
+      "epistulae",
+      "frigida",
+      "frigidum",
+      "frigidus",
+      "frigidi",
+      "frigido",
+      "discipulo",
+      "discipulus",
+      "discipulum",
+      "discipuli",
+      "tecnica",
+      "tecnicam",
+      "tecnicus",
+      "tecnicum",
+      "rapidus",
+      "rapidum",
+      "rapida",
+      "rapidam",
+      "aliqui",
+      "aliquem",
+      "alicui",
+      "aliquid",
+      "alique",
+      "quilibet",
+      "quemlibet",
+      "cuilibet",
+      "quidlibet",
+      "dummodo",
+      "paululum",
+      "celere",
+      "celerem",
+      "celeri",
+      "vetere",
+      "veterem",
+      "facile",
+      "difficile",
+      "possibile",
+      "simile",
+      "stabile",
+      "visibile",
+      "folii",
+      "filii",
+      "janua",
+      "januam",
+      "januae",
+      "puero",
+      "pueri",
+      "puerum",
+      "habeo",
+      "habitu",
+      "habitus",
+      "habita",
+      "repete",
+      "quattuor",
+      "homines",
+      "hominem",
+      "hominis",
+      "homini",
+      "populus",
+      "populum",
+      "tabula",
+      "regula",
+      "fabula",
+      "insula",
+      "oculus",
+      "periculum",
+      "saeculum",
+      "camera",
+      "littera",
+      "numero",
+      "numerus",
+      "numerum",
+      "legere",
+      "facere",
+      "vincere",
+      "bibere",
+      "capere",
+      "dicere",
+      "scribere",
+      "edere",
+      "currere",
+      "ducere",
+      "mittere",
+      "ponere",
+      "trahere",
+      "cedere",
+      "vertere",
+      "agere",
+      "loquere",
+      "quaerere",
+      "cadere",
+      "vivere",
+      "credere",
+      "diligere",
+      "eligere",
+      "colligere",
+      "intellegere",
+      "redigere",
+      "exigere",
+      "transigere",
+      "accedere",
+      "excedere",
+      "procedere",
+      "concedere",
+      "recedere",
+      "succedere",
+      "discedere",
+      "occurrere",
+      "concurrere",
+      "recurrere",
+      "decurrere",
+      "adducere",
+      "inducere",
+      "educere",
+      "deducere",
+      "producere",
+      "conducere",
+      "reducere",
+      "admittere",
+      "immittere",
+      "emittere",
+      "demittere",
+      "permittere",
+      "promittere",
+      "committere",
+      "remittere",
+      "submittere",
+      "transmittere",
+      "omittere",
+      "apponere",
+      "imponere",
+      "exponere",
+      "deponere",
+      "proponere",
+      "componere",
+      "reponere",
+      "supponere",
+      "superponere",
+      "interponere",
+      "contraponere",
+      "anteponere",
+      "postponere",
+      "disponere",
+      "opponere",
+      "afficere",
+      "inficere",
+      "efficere",
+      "deficere",
+      "perficere",
+      "proficere",
+      "conficere",
+      "reficere",
+      "sufficere",
+      "interficere",
+      "accipere",
+      "incipere",
+      "excipere",
+      "decipere",
+      "percipere",
+      "concipere",
+      "recipere",
+      "addere",
+      "reddere",
+      "tradere",
+      "condere",
+      "dedere",
+      "perdere",
+      "prodere",
+      "subdere",
+      "attrahere",
+      "extrahere",
+      "detrahere",
+      "contrahere",
+      "retrahere",
+      "distrahere",
+      "advertere",
+      "invertere",
+      "convertere",
+      "revertere",
+      "subvertere",
+      "divertere",
+      "addicere",
+      "indicere",
+      "edicere",
+      "condicere",
+      "redicere",
+      "interdicere",
+      "contradicere",
+      "praedicere",
+      "ascribere",
+      "inscribere",
+      "exscribere",
+      "describere",
+      "perscribere",
+      "proscribere",
+      "conscribere",
+      "rescribere",
+      "subscribere",
+      "postscribere",
+      "transcribere",
+      "relegere",
+      "claudere",
+      "tendere",
+      "premere",
+      "fluere",
+      "struere",
+      "solvere",
+      "rumpere",
+      "nascere",
+      "reproducere",
+      "praesupponere",
+      "decomponere",
+      "recomponere",
+      "praecomponere",
+      "libero",
+      "liberas",
+      "liberat",
+      "optimizo",
+      "optimizas",
+      "optimizat",
+      "dominis",
+      "militei",
+      "epistulis",
+      "epistulei",
+      "frigidis",
+      "discipulis",
+      "tecnicis",
+      "rapidis",
+      "hominei",
+      "celerei",
+      "veterei",
+      "januis",
+      "januei",
+      "pueris",
+      "cameris",
+      "camerei",
+      "litteris",
+      "numeris",
+      "cetera",
+      "medicus",
+      "medicum",
+      "medicis",
+      "medico",
+      "examinat",
+      "examino",
+      "verificat",
+      "verifico",
+      "timeo",
+      "pluere",
+      "inventibile",
+      "transitibile",
+      "percursibile",
+      "praeventibile",
+      "contraventibile",
+      "aditibile",
+      "initibile",
+      "subitibile",
+      "reinventibile",
+      "fluminem",
+      "fluminis",
+      "fluminei",
+      "flumini",
+      "flumines"
+    ],
+    "productive_bile_stress_rule": "Productive -bil(e|em|es|is|ei|i|ibus) adjectives stress the antepenult (-'V.bi.le / -'V.bi.lem / -'bi.li.bus)",
+    "conditional_stress_rule": "Conditional endings -ia/-ias/-iat/-iamos/-iates/-iant always stress i as hiatus [ˈi.a...]",
+    "ill_ist_sandhi": {
+      "before_vowel": {
+        "ill": "il.l",
+        "ist": "is.t"
+      },
+      "before_cons_h_pause": {
+        "ill": "il",
+        "ist": "is"
+      }
+    },
+    "cyrillic_restored_note": "Direct restored phonetic Cyrillic without khimera palatalization (c->к, g->г, h->х, j->ј, v->в, qu->кв, gu->гв, ae->ае, oe->ое, ei->еи, x->кс, z->з)"
+  },
+  "loanword_collision_5": {
+    "virus": {
+      "decl": "3M",
+      "forms": [
+        "virus",
+        "virusem",
+        "virusis",
+        "virusei"
+      ],
+      "avoids": "virum (man)"
+    },
+    "radiofonus": {
+      "decl": "2M",
+      "forms": [
+        "radiofonus",
+        "radiofonum",
+        "radiofonis",
+        "radiofono"
+      ],
+      "avoids": "radius (ray/radius)"
+    },
+    "fotografia": {
+      "decl": "1F",
+      "forms": [
+        "fotografia",
+        "fotografiam",
+        "fotografis",
+        "fotografei"
+      ],
+      "avoids": "clipped foto"
+    },
+    "metrovia": {
+      "decl": "1F",
+      "forms": [
+        "metrovia",
+        "metroviam",
+        "metrovis",
+        "metrovei"
+      ],
+      "avoids": "metrum (meter)"
+    },
+    "datus": {
+      "decl": "2M",
+      "forms": [
+        "datus",
+        "datum",
+        "datis",
+        "dato"
+      ],
+      "avoids": "old neuter datum/data"
+    }
+  },
+  "discourse_markers_12": [
+    "salve",
+    "vale",
+    "ecce",
+    "claro",
+    "bene",
+    "quaeso",
+    "gratias",
+    "scusa",
+    "allora",
+    "dunque",
+    "tamen",
+    "immo"
+  ],
+  "light_verbs_3": {
+    "facere": "action / event / unassimilated loan verb (pausam facere, login facere)",
+    "habere": "state / possession / maintenance (licentiam habere, curam habere)",
+    "dare": "grant / transfer (licentiam dare)"
+  },
+  "technica_v7": {
+    "appendix_file": "cataclysm/AUREA_TECHNICA_APPENDIX.md",
+    "inference": [
+      "dunque",
+      "ergo"
+    ],
+    "role_marker": "como (4-case controller agreement)",
+    "topic_frame": "de + (NP_ACC | V-inf),",
+    "gloss_tags": [
+      "id est (i.e.)",
+      "sive",
+      "per exemplum (p.e.)"
+    ],
+    "issue_status": {
+      "settled": [
+        "Propositus",
+        "Approbatus",
+        "Reiectus",
+        "Completus",
+        "Obsolescente"
+      ],
+      "active_in_dat": [
+        "In progresso",
+        "In examinei",
+        "In suspenso"
+      ],
+      "todo_ad_inf": [
+        "Ad facere",
+        "Ad verificare"
+      ]
+    },
+    "temporal_proviso": [
+      "temporarie",
+      "pro tempum"
+    ]
+  },
+  "tier3_coinages_40": {
+    "it_digital": [
+      "computator",
+      "interrete",
+      "manuphonus",
+      "deonerare",
+      "superonerare",
+      "datus",
+      "serverus",
+      "programmatista",
+      "clavisignus",
+      "bugus",
+      "sistema",
+      "digitalizare"
+    ],
+    "work_economy": [
+      "administrator",
+      "telelabor",
+      "finidies",
+      "investitor",
+      "economista",
+      "credicarta",
+      "colloquius",
+      "calculator",
+      "optimizare",
+      "automatizare"
+    ],
+    "mobility_life": [
+      "aeroportus",
+      "cafeus",
+      "ferrovia",
+      "metrovia",
+      "autocarrus",
+      "biciclus",
+      "refrigerator",
+      "climatizator",
+      "supermercatus",
+      "navigator"
+    ],
+    "sns_emotion": [
+      "retisociale",
+      "publicare",
+      "probare",
+      "sequitor",
+      "influentor",
+      "radiofonus",
+      "fotografia",
+      "virus"
+    ]
+  },
+  "comenius_laddering_cards": [
+    {
+      "id": "secundum",
+      "scene": "論理・基準",
+      "aurea": "Secundum normam novam laboramos.",
+      "gloss": "新しい基準に従って私たちは働く",
+      "classical": "Secundum normam novam laboramus.",
+      "cognates": {
+        "it": "Secondo la nuova norma lavoriamo.",
+        "es": "Según la nueva norma trabajamos.",
+        "fr": "Selon la nouvelle norme nous travaillons.",
+        "pt": "Segundo a nova norma trabalhamos.",
+        "ro": "Conform noii norme lucrăm."
+      },
+      "diff_note": "前置詞21語閉集合の一般ACC統一＋ゼロ主語＋1複 -mos 統一"
+    },
+    {
+      "id": "hortative_vamos",
+      "scene": "勧誘・移動",
+      "aurea": "Vamos, ad hotelum imos!",
+      "gloss": "ホテルへ行こう！",
+      "classical": "Eamus ad deversorium!",
+      "cognates": {
+        "it": "Andiamo in hotel!",
+        "es": "¡Vamos al hotel!",
+        "fr": "Allons à l'hôtel !",
+        "pt": "Vamos ao hotel!",
+        "ro": "Să mergem la hotel!"
+      },
+      "diff_note": "文頭勧誘小辞 Vamos, ＋通常 SOV 1複直説法により、動詞複合体は100%主要部後置・二重「行く」解消"
+    },
+    {
+      "id": "adj_sandwich",
+      "scene": "カフェ・同化",
+      "aurea": "Heri bonum cafeum frigidum bibevi.",
+      "gloss": "昨日、美味しい冷たいコーヒーを飲んだ",
+      "classical": "Heri bonum cafeum frigidum bibi.",
+      "cognates": {
+        "it": "Ieri ho bevuto un buon caffè freddo.",
+        "es": "Ayer bebí un buen café frío.",
+        "fr": "Hier j'ai bu un bon café froid.",
+        "pt": "Ontem bebi um bom café frio.",
+        "ro": "Ieri am băut o cafea bună rece."
+      },
+      "diff_note": "積極4格同化 cafeum (eu 2音節 [ka.ˈfe.um]) × 規則合成過去 bibevi（現在＝過去衝突ゼロ）"
+    },
+    {
+      "id": "erasmian_daily",
+      "scene": "会話・修復",
+      "aurea": "Scusa, repete, quaeso; nunc intellectu ho, gratias!",
+      "gloss": "ごめん、もう一度言って；今わかった、助かる！",
+      "classical": "Ignosce, repete, quaeso; nunc intellexi, gratias!",
+      "cognates": {
+        "it": "Scusa, ripeti per favore; ora ho capito, grazie!",
+        "es": "Disculpa, repite por favor; ahora entendí, ¡gracias!",
+        "fr": "Excuse-moi, répète s'il te plaît ; maintenant j'ai compris !",
+        "pt": "Desculpa, repete por favor; agora entendi, obrigado!",
+        "ro": "Scuză-mă, repetă te rog; acum am înțeles, mersi!"
+      },
+      "diff_note": "談話標識12語 (scusa/quaeso/gratias) × 現在関連完了 -u ha × 純ASCII 23字"
+    },
+    {
+      "id": "three_layer_sov",
+      "scene": "議論・トピック",
+      "aurea": "De sistemam, elum intra un horam optimizavi.",
+      "gloss": "システムに関しては、私はそれを1時間以内に最適化した",
+      "classical": "De sistemate, ego eum intra unam horam optimizavi.",
+      "cognates": {
+        "it": "Quanto al sistema, l'ho ottimizzato entro un'ora.",
+        "es": "En cuanto al sistema, lo optimicé en una hora.",
+        "fr": "Quant au système, je l'ai optimisé en une heure.",
+        "pt": "Quanto ao sistema, otimizei-o dentro de uma hora.",
+        "ro": "Cât despre sistem, l-am optimizat într-o oră."
+      },
+      "diff_note": "y→i 正規化 (sistemam) ＋左端トピック de + ACC ＋性中立 elum 再受容＋不変化 un"
+    },
+    {
+      "id": "intellectual_register",
+      "scene": "知的・仕様書",
+      "aurea": "Clara norma tecnica valet; ergo bugum statim emendamos.",
+      "gloss": "明快な技術基準が有効だ；ゆえにバグを遅滞なく修正する",
+      "classical": "Clara norma technica valet; ergo bugum statim emendamus.",
+      "cognates": {
+        "it": "La chiara norma tecnica vale; dunque correggiamo il bug subito.",
+        "es": "La clara norma técnica vale; por tanto corregimos el bug de inmediato.",
+        "fr": "La claire norme technique vaut ; donc nous corrigeons le bug aussitôt.",
+        "pt": "A clara norma técnica vale; portanto corrigimos o bug imediatamente.",
+        "ro": "Norma tehnică clară e valabilă; deci corectăm bug-ul imediat."
+      },
+      "diff_note": "ch→c 正規化 tecnica・演繹 ergo 一本化・積極4格同化 bugum"
+    }
+  ],
+  "benchmarks_90": [
+    {
+      "id": 1,
+      "part": "classical",
+      "latin": "Puer librum legit.",
+      "aurea_v7_ga": "Puer librum legit.",
+      "gloss": "少年は本を読む",
+      "tag": "SOV・純正4格"
+    },
+    {
+      "id": 2,
+      "part": "classical",
+      "latin": "Puella aquam bibit.",
+      "aurea_v7_ga": "Puella aquam bibit.",
+      "gloss": "少女は水を飲む",
+      "tag": "部分属格廃止・bibevi規則化"
+    },
+    {
+      "id": 3,
+      "part": "classical",
+      "latin": "Rex filio gladium dedit.",
+      "aurea_v7_ga": "Rex filio gladium dedit.",
+      "gloss": "王は息子に剣を与えた",
+      "tag": "純正DAT・滑音[jV]"
+    },
+    {
+      "id": 4,
+      "part": "classical",
+      "latin": "Dominus servi domum vidit.",
+      "aurea_v7_ga": "Dominus servis domum vidit.",
+      "gloss": "主人は奴隷の家を見た",
+      "tag": "案A第2男性GEN.SG -is・古典強勢"
+    },
+    {
+      "id": 5,
+      "part": "classical",
+      "latin": "Milites urbem ceperunt.",
+      "aurea_v7_ga": "Militi urbem capeverunt.",
+      "gloss": "兵士たちは都市を占領した",
+      "tag": "案A第3NOM.PL -i・規則合成過去"
+    },
+    {
+      "id": 6,
+      "part": "classical",
+      "latin": "Lupus ovem vorabit.",
+      "aurea_v7_ga": "Lupus ovem vorare va.",
+      "gloss": "狼は羊を貪るだろう",
+      "tag": "近接未来 Inf+va"
+    },
+    {
+      "id": 7,
+      "part": "classical",
+      "latin": "Mater filiam amat.",
+      "aurea_v7_ga": "Mater filiam amat.",
+      "gloss": "母は娘を愛している",
+      "tag": "自然性・滑音[jV]"
+    },
+    {
+      "id": 8,
+      "part": "classical",
+      "latin": "Folium cadit et folia cadunt.",
+      "aurea_v7_ga": "Folius cadit et folii cadunt.",
+      "gloss": "一枚の葉が落ち、葉群が落ちる",
+      "tag": "2性制(-us/-i)"
+    },
+    {
+      "id": 9,
+      "part": "classical",
+      "latin": "Pluit in silva.",
+      "aurea_v7_ga": "In silvei pluit.",
+      "gloss": "森に雨が降る",
+      "tag": "案A第1DAT.SG -ei・空間静止"
+    },
+    {
+      "id": 10,
+      "part": "classical",
+      "latin": "Rex non videt hostem.",
+      "aurea_v7_ga": "Rex hostem non videt.",
+      "gloss": "王は敵を見ない",
+      "tag": "定動詞直前否定 non"
+    },
+    {
+      "id": 11,
+      "part": "classical",
+      "latin": "Nemo librum habet.",
+      "aurea_v7_ga": "Nemo librum habet.",
+      "gloss": "誰も本を持っていない",
+      "tag": "否定一致廃止・純粋論理否定"
+    },
+    {
+      "id": 12,
+      "part": "classical",
+      "latin": "Puer vult legere librum.",
+      "aurea_v7_ga": "Puer librum legere volet.",
+      "gloss": "少年は本を読みたがる",
+      "tag": "volere統一・第3短強勢"
+    },
+    {
+      "id": 13,
+      "part": "classical",
+      "latin": "Epistula a puella scribitur.",
+      "aurea_v7_ga": "Epistula per puellam scripta est.",
+      "gloss": "手紙は少女によって書かれる",
+      "tag": "現在動作受動 est・per+ACC"
+    },
+    {
+      "id": 14,
+      "part": "classical",
+      "latin": "Miles fortiter pugnat.",
+      "aurea_v7_ga": "Miles fortemente pugnat.",
+      "gloss": "兵士は勇敢に戦う",
+      "tag": "B類副詞 -emente"
+    },
+    {
+      "id": 15,
+      "part": "classical",
+      "latin": "Puer celeriter currit.",
+      "aurea_v7_ga": "Puer celeremente currit.",
+      "gloss": "少年は素早く走る",
+      "tag": "B類副詞 -emente"
+    },
+    {
+      "id": 16,
+      "part": "classical",
+      "latin": "Si rex venisset, urbs duravisset.",
+      "aurea_v7_ga": "Si rex ventu hava, urbs duratu haviat.",
+      "gloss": "もし王が来ていたら都市は保った",
+      "tag": "過去反事実・h保持・3単-t"
+    },
+    {
+      "id": 17,
+      "part": "classical",
+      "latin": "Pater dixit filium venire.",
+      "aurea_v7_ga": "Pater dixit que filius veniriat.",
+      "gloss": "父は息子が来ると言った",
+      "tag": "過去未来条件法 -iat・右外置"
+    },
+    {
+      "id": 18,
+      "part": "classical",
+      "latin": "Ego panem edo.",
+      "aurea_v7_ga": "Panem edo.",
+      "gloss": "私はパンを食べる",
+      "tag": "ゼロ主語・部分属格廃止"
+    },
+    {
+      "id": 19,
+      "part": "classical",
+      "latin": "Tu vinum bibis.",
+      "aurea_v7_ga": "Vinum bibis.",
+      "gloss": "君はワインを飲む",
+      "tag": "ゼロ主語・bibevis規則化"
+    },
+    {
+      "id": 20,
+      "part": "classical",
+      "latin": "Nos pacem quaerimus.",
+      "aurea_v7_ga": "Pacem quaeremos.",
+      "gloss": "私たちは平和を求める",
+      "tag": "ゼロ主語・1複-mos・復元音[k]"
+    },
+    {
+      "id": 21,
+      "part": "classical",
+      "latin": "Vos regis vocem auditis.",
+      "aurea_v7_ga": "Regis vocem audites.",
+      "gloss": "君たちは王の声を聞く",
+      "tag": "ゼロ主語・2複-tes・誤訳修正"
+    },
+    {
+      "id": 22,
+      "part": "classical",
+      "latin": "Canis carnem edit.",
+      "aurea_v7_ga": "Canis carnem edit.",
+      "gloss": "犬は肉を食べる",
+      "tag": "部分属格廃止→ACC"
+    },
+    {
+      "id": 23,
+      "part": "classical",
+      "latin": "Homo est in domo.",
+      "aurea_v7_ga": "Homo in domo sta.",
+      "gloss": "人は家の中にいる",
+      "tag": "空間静止 in+DAT・第4→第2M"
+    },
+    {
+      "id": 24,
+      "part": "classical",
+      "latin": "Puer librum legerat.",
+      "aurea_v7_ga": "Puer librum lectu hava.",
+      "gloss": "少年は本を読み終えていた",
+      "tag": "過去完了 -u hava (h保持)"
+    },
+    {
+      "id": 25,
+      "part": "classical",
+      "latin": "Puella cantat et saltat.",
+      "aurea_v7_ga": "Puella cantat et saltat.",
+      "gloss": "少女は歌いそして踊る",
+      "tag": "等位接続"
+    },
+    {
+      "id": 26,
+      "part": "classical",
+      "latin": "Rex servos liberavit.",
+      "aurea_v7_ga": "Rex servos liberavit.",
+      "gloss": "王は奴隷たちを解放した",
+      "tag": "規則合成過去 -avit"
+    },
+    {
+      "id": 27,
+      "part": "classical",
+      "latin": "Magister discipulo veritatem dicit.",
+      "aurea_v7_ga": "Magister discipulo veritatem dicit.",
+      "gloss": "師は弟子に真理を語る",
+      "tag": "純正DAT・古典強勢"
+    },
+    {
+      "id": 28,
+      "part": "classical",
+      "latin": "Aves in caelo volant.",
+      "aurea_v7_ga": "Avi in caelo volant.",
+      "gloss": "鳥たちは空を飛ぶ",
+      "tag": "案A第3NOM.PL -i・空間静止"
+    },
+    {
+      "id": 29,
+      "part": "classical",
+      "latin": "Aqua frigida est.",
+      "aurea_v7_ga": "Aqua frigida est.",
+      "gloss": "水は冷たい",
+      "tag": "本質コピュラ・古典強勢"
+    },
+    {
+      "id": 30,
+      "part": "classical",
+      "latin": "Amor omnia vincit.",
+      "aurea_v7_ga": "Amor totum vincit.",
+      "gloss": "愛はすべてを征服する",
+      "tag": "中性複数廃止→totum"
+    },
+    {
+      "id": 31,
+      "part": "daily",
+      "latin": "Veni, vidi, vici.",
+      "aurea_v7_ga": "Venivi, vidi, vici.",
+      "gloss": "来た、見た、勝った",
+      "tag": "不規則過去10語純化(venivi)"
+    },
+    {
+      "id": 32,
+      "part": "daily",
+      "latin": "Ventus se levat.",
+      "aurea_v7_ga": "Ventus se levat.",
+      "gloss": "風立ちぬ",
+      "tag": "再帰中動態"
+    },
+    {
+      "id": 33,
+      "part": "daily",
+      "latin": "Cafeam nunc bibo.",
+      "aurea_v7_ga": "Nunc cafeum bibendo sto.",
+      "gloss": "今コーヒーを飲んでいる",
+      "tag": "積極4格同化・eu2音節・進行"
+    },
+    {
+      "id": 34,
+      "part": "daily",
+      "latin": "Heri Tanaka vidi.",
+      "aurea_v7_ga": "Heri Tanakam vidi.",
+      "gloss": "昨日田中さんを見た",
+      "tag": "-a末固有名ACC屈折"
+    },
+    {
+      "id": 35,
+      "part": "daily",
+      "latin": "Fortasse dormit.",
+      "aurea_v7_ga": "Forsan nunc dormit.",
+      "gloss": "今ごろ寝ているんだろうな",
+      "tag": "推量 forsan+直説法(fi廃止)"
+    },
+    {
+      "id": 36,
+      "part": "daily",
+      "latin": "Ianuam iam clausi.",
+      "aurea_v7_ga": "Jam januam clausu ho.",
+      "gloss": "ドアをもう閉めてある",
+      "tag": "j統一・現在関連完了"
+    },
+    {
+      "id": 37,
+      "part": "daily",
+      "latin": "Cras domum redibo.",
+      "aurea_v7_ga": "Cras ad domum redire volo.",
+      "gloss": "明日家へ帰るつもりだ",
+      "tag": "意志volo分離・方向ad+ACC"
+    },
+    {
+      "id": 38,
+      "part": "daily",
+      "latin": "Puerum librum legere feci.",
+      "aurea_v7_ga": "Puero librum legere feci.",
+      "gloss": "少年に本を読ませた",
+      "tag": "他動詞使役DAT昇格"
+    },
+    {
+      "id": 39,
+      "part": "daily",
+      "latin": "Me ire laxa!",
+      "aurea_v7_ga": "Me ire laxa!",
+      "gloss": "私を行かせて！",
+      "tag": "自動詞放任ACC"
+    },
+    {
+      "id": 40,
+      "part": "daily",
+      "latin": "Ante cenare manum lavi.",
+      "aurea_v7_ga": "Ante cenare manum lavavi.",
+      "gloss": "夕食の前に手を洗った",
+      "tag": "人称不定詞廃止・規則過去"
+    },
+    {
+      "id": 41,
+      "part": "daily",
+      "latin": "Amice, aquam bibis.",
+      "aurea_v7_ga": "Amicus, aquam bibis.",
+      "gloss": "友よ、水を飲んでいるね",
+      "tag": "呼格全廃→NOM"
+    },
+    {
+      "id": 42,
+      "part": "daily",
+      "latin": "Python in Tokyo disco.",
+      "aurea_v7_ga": "In Tokyonei Pythonem disco.",
+      "gloss": "東京でPythonを学んでいる",
+      "tag": "-o末固有名DAT(-onei)+子音末ACC(-em)"
+    },
+    {
+      "id": 43,
+      "part": "daily",
+      "latin": "Hodie non laboro.",
+      "aurea_v7_ga": "Hodie non laboro.",
+      "gloss": "今日は働かない",
+      "tag": "滑音[ˈho.dje]・否定non"
+    },
+    {
+      "id": 44,
+      "part": "daily",
+      "latin": "Ille liber bonus est.",
+      "aurea_v7_ga": "Ill liber bonus est.",
+      "gloss": "その本は良い",
+      "tag": "前置不変化ill・見出しliber"
+    },
+    {
+      "id": 45,
+      "part": "daily",
+      "latin": "Puer fessus est.",
+      "aurea_v7_ga": "Puer fessus sta.",
+      "gloss": "少年は疲れている",
+      "tag": "一時状態sta"
+    },
+    {
+      "id": 46,
+      "part": "daily",
+      "latin": "Eamus ad hotel!",
+      "aurea_v7_ga": "Vamos, ad hotelum imos!",
+      "gloss": "ホテルへ行こう！",
+      "tag": "文頭勧誘小辞Vamos,+SOV 1複"
+    },
+    {
+      "id": 47,
+      "part": "daily",
+      "latin": "iPhone in bus oblivi.",
+      "aurea_v7_ga": "In buso iPhone-em oblivivi.",
+      "gloss": "バスにiPhoneを忘れた！",
+      "tag": "混在綴り固有名ハイフンACC"
+    },
+    {
+      "id": 48,
+      "part": "daily",
+      "latin": "Pro vincere pugnamus.",
+      "aurea_v7_ga": "Pro vincere pugnamos.",
+      "gloss": "勝つために私たちは戦う",
+      "tag": "人称不定詞廃止・1複-mos"
+    },
+    {
+      "id": 49,
+      "part": "daily",
+      "latin": "Si pluit, domo manebo.",
+      "aurea_v7_ga": "Si pluit, in domo manere volo.",
+      "gloss": "もし雨が降ったら家にいるよ",
+      "tag": "空間静止in+DAT・意志volo"
+    },
+    {
+      "id": 50,
+      "part": "daily",
+      "latin": "Salis et panis habeo.",
+      "aurea_v7_ga": "Paucum salem et panem habeo.",
+      "gloss": "塩とパンが少しある",
+      "tag": "部分属格廃止→paucum+ACC"
+    },
+    {
+      "id": 51,
+      "part": "advanced",
+      "latin": "Meus novus computator plus rapidus quam tuus est.",
+      "aurea_v7_ga": "Meus novus computator plus rapidus quam tuus est.",
+      "gloss": "私の新しいPCはあなたのより速い",
+      "tag": "所有詞A類屈折統一・ille-tuo廃止"
+    },
+    {
+      "id": 52,
+      "part": "advanced",
+      "latin": "Ea quiete et bene loquitur.",
+      "aurea_v7_ga": "El quietamente et bene loquit.",
+      "gloss": "彼女は静かに、そして上手に話す",
+      "tag": "性中立el・デポネント能動化"
+    },
+    {
+      "id": 53,
+      "part": "advanced",
+      "latin": "Heri in cafeo nos invicem vidimus.",
+      "aurea_v7_ga": "Heri in cafeo nos mutuamente vidimos.",
+      "gloss": "昨日のカフェで私たちは互いを見た",
+      "tag": "空間DAT cafeo・mutuamente"
+    },
+    {
+      "id": 54,
+      "part": "advanced",
+      "latin": "Non istum librum, sed illum mihi des, quaeso.",
+      "aurea_v7_ga": "Non ist librum, sed illum mihi da, quaeso.",
+      "gloss": "この本ではなく、あれを私にください",
+      "tag": "対比否定・ist連音・命令da"
+    },
+    {
+      "id": 55,
+      "part": "advanced",
+      "latin": "Colloquium in 2026-12-15 ad horam quattuordecim et triginta minutas est.",
+      "aurea_v7_ga": "Colloquius in 2026-12-15 ad horam decem-quattuor et triginta minutas est.",
+      "gloss": "会議は2026年12月15日14時30分だ",
+      "tag": "triginta・minutas・ISO日付"
+    },
+    {
+      "id": 56,
+      "part": "advanced",
+      "latin": "Tu hac nocte ramenum edisne?",
+      "aurea_v7_ga": "In ist noctei ramenum edis?",
+      "gloss": "あなたは今夜ラーメンを食べますか？",
+      "tag": "時間時点in+DAT統一・ne廃止"
+    },
+    {
+      "id": 57,
+      "part": "advanced",
+      "latin": "Quis ad hotel de Tokyo ivit?",
+      "aurea_v7_ga": "Qui ad hotelum de Tokyonem ivit?",
+      "gloss": "誰が東京のホテルへ行ったのですか？",
+      "tag": "-o末固有名de+ACC(-onem)"
+    },
+    {
+      "id": 58,
+      "part": "advanced",
+      "latin": "Liber quem ego heri emi valde bonus est.",
+      "aurea_v7_ga": "Liber valde bonus est, quem heri comparavi.",
+      "gloss": "私が昨日買った本はとても面白い",
+      "tag": "関係節右外置・ゼロ主語"
+    },
+    {
+      "id": 59,
+      "part": "advanced",
+      "latin": "Ego in statione mansi, ut tu venires.",
+      "aurea_v7_ga": "In stationei manevi, pro que tu venirias.",
+      "gloss": "あなたが来るために私は駅で待った",
+      "tag": "案A第3DAT.SG -ei・目的条件法"
+    },
+    {
+      "id": 60,
+      "part": "advanced",
+      "latin": "Nemo illum secretum numquam scit.",
+      "aurea_v7_ga": "Numquam nemo ill secretum scit.",
+      "gloss": "誰もその秘密を絶対に知らない",
+      "tag": "否定一致廃止・ill連音"
+    },
+    {
+      "id": 61,
+      "part": "advanced",
+      "latin": "Non time, statim proficiscamur!",
+      "aurea_v7_ga": "Non time, vamos, statim partimos!",
+      "gloss": "恐れるな、今すぐ出発しよう！",
+      "tag": "直接禁止・勧誘小辞Vamos,+SOV 1複"
+    },
+    {
+      "id": 62,
+      "part": "advanced",
+      "latin": "Si is tempus habuisset, venisset.",
+      "aurea_v7_ga": "Si el tempum habitu hava, ventu haviat.",
+      "gloss": "彼は来ただろうに（もし時間があれば）",
+      "tag": "habit-登録・h保持・3単-t"
+    },
+    {
+      "id": 63,
+      "part": "advanced",
+      "latin": "Ea fortasse iam ad aeroportum pervenit.",
+      "aurea_v7_ga": "El forsan jam ad aeroportum perventu ha.",
+      "gloss": "彼女はもう空港に着いたのだろう",
+      "tag": "推量 forsan+現在関連完了"
+    },
+    {
+      "id": 64,
+      "part": "advanced",
+      "latin": "Porta ab eo aperta est, et nunc aperta stat.",
+      "aurea_v7_ga": "Porta per elum aperta fuit, et nunc aperta sta.",
+      "gloss": "扉は彼によって開けられ、今開いている",
+      "tag": "過去完結受動 fuit vs 状態 sta"
+    },
+    {
+      "id": 65,
+      "part": "advanced",
+      "latin": "Ego cras telelaborem facere fortasse possum.",
+      "aurea_v7_ga": "Cras telelaborem facere forsan poto.",
+      "gloss": "私は明日リモートワークできるはずだ",
+      "tag": "推量 forsan+直説法・2層上限"
+    },
+    {
+      "id": 66,
+      "part": "advanced",
+      "latin": "Bona programmatista AI optimizavit.",
+      "aurea_v7_ga": "Bona programmatista AI-em optimizavit.",
+      "gloss": "優秀な女性プログラマがAIを最適化した",
+      "tag": "自然性・頭字語ハイフンACC"
+    },
+    {
+      "id": 67,
+      "part": "advanced",
+      "latin": "Amicae, iPhone videte!",
+      "aurea_v7_ga": "Amicae, iPhone-em videte!",
+      "gloss": "友人たち（女）よ、iPhoneを見て！",
+      "tag": "呼格廃止・混在綴りハイフンACC"
+    },
+    {
+      "id": 68,
+      "part": "advanced",
+      "latin": "In busum ascendit et juxta supermercatum descendit.",
+      "aurea_v7_ga": "In busum ascendevit et juxta supermercatum descendevit.",
+      "gloss": "バスに乗って、スーパーのそばで降りた",
+      "tag": "空間方向 in+ACC (busum)"
+    },
+    {
+      "id": 69,
+      "part": "advanced",
+      "latin": "Filii multos serveros administrant.",
+      "aurea_v7_ga": "Filii multos serveros administrant.",
+      "gloss": "息子たちは複数台のサーバを管理する",
+      "tag": "積極4格同化 serveros・一致"
+    },
+    {
+      "id": 70,
+      "part": "advanced",
+      "latin": "Etsi pluebat, nos feliciter ambulavimus.",
+      "aurea_v7_ga": "Etsi pluebat, felicemente ambulavimos.",
+      "gloss": "雨だったけれど、私たちは楽しく歩いた",
+      "tag": "B類felice副詞・ゼロ主語"
+    },
+    {
+      "id": 71,
+      "part": "module",
+      "latin": "Hodie frigus sentio, et dormire volo.",
+      "aurea_v7_ga": "Hodie frigum sentio, et dormire volo.",
+      "gloss": "今日は寒くて、なんだか眠くなってきた",
+      "tag": "旧第3中性 frigus→frigum"
+    },
+    {
+      "id": 72,
+      "part": "module",
+      "latin": "Scusa, nunc aquam non habet!",
+      "aurea_v7_ga": "Scusa, nunc aquam non i ha!",
+      "gloss": "ごめん、いま水が一滴もないんだ！",
+      "tag": "存在 non i ha+ACC(ihabet廃止)"
+    },
+    {
+      "id": 73,
+      "part": "module",
+      "latin": "Dicunt aliquem modo totum cafeum bibere finivisse.",
+      "aurea_v7_ga": "Dicunt que aliqui modo totum cafeum bibere finivit.",
+      "gloss": "誰かがたった今飲み干したばかりらしいよ",
+      "tag": "文頭伝聞(ke廃止)・modo復元"
+    },
+    {
+      "id": 74,
+      "part": "module",
+      "latin": "Aliquis mihi dixit hic bonum cafeum semper esse!",
+      "aurea_v7_ga": "Aliqui mihi dixit que hic bonum cafeum semper i ha!",
+      "gloss": "ある人がここには美味しいコーヒーがあると言った",
+      "tag": "不定aliqui・存在i ha+ACC"
+    },
+    {
+      "id": 75,
+      "part": "module",
+      "latin": "Allora, hic paulo dormire possumne?",
+      "aurea_v7_ga": "Allora, hic paulo dormire poto?",
+      "gloss": "じゃあ、ここでちょっとうたた寝してもいい？",
+      "tag": "程度副詞paulo・licet/ne廃止"
+    },
+    {
+      "id": 76,
+      "part": "module",
+      "latin": "Hic dormire non licet, sed quilibet pausam facere potest.",
+      "aurea_v7_ga": "Hic dormire non potes, sed quilibet pausam facere potet.",
+      "gloss": "ここで寝るのはダメだが、誰でも休憩できる",
+      "tag": "licet廃止→potere・quilibet"
+    },
+    {
+      "id": 77,
+      "part": "module",
+      "latin": "Fortasse tu heri nimis laboravisti!",
+      "aurea_v7_ga": "Forsan heri nimis laboravis!",
+      "gloss": "君、昨日働き過ぎたんだろうな！",
+      "tag": "推量 forsan+過去(fi廃止)"
+    },
+    {
+      "id": 78,
+      "part": "module",
+      "latin": "Ea ad aeroportum ire volebat.",
+      "aurea_v7_ga": "El ad aeroportum ire volebat.",
+      "gloss": "彼女は空港へ行くつもりだった",
+      "tag": "過去意図 ire volebat(ibam廃止)"
+    },
+    {
+      "id": 79,
+      "part": "module",
+      "latin": "Ego hoc iam scio, et bonum est te hic esse.",
+      "aurea_v7_ga": "Hoc jam scio, et bonus est que tu hic es.",
+      "gloss": "私はそれをもう知っている、君がここにいるのは良いことだ",
+      "tag": "命題主語男性単数bonus・j統一"
+    },
+    {
+      "id": 80,
+      "part": "module",
+      "latin": "De currere, vere ego cucurri!",
+      "aurea_v7_ga": "De currere, veramente currevi!",
+      "gloss": "走ることにかけては、私は本当に走ったんだ！",
+      "tag": "左端de+Inf・veramente正規化"
+    },
+    {
+      "id": 81,
+      "part": "module",
+      "latin": "Secundum normam novam nos laboramus.",
+      "aurea_v7_ga": "Secundum normam novam laboramos.",
+      "gloss": "新しい基準に従って私たちは働く",
+      "tag": "前置詞21語・ゼロ主語・一致"
+    },
+    {
+      "id": 82,
+      "part": "module",
+      "latin": "Rex administratori licentiam dat et curam tenet.",
+      "aurea_v7_ga": "Rex administratorei licentiam dat et curam habet.",
+      "gloss": "王は管理者に許可を与え、気を配り続ける",
+      "tag": "案A第3DAT.SG -ei・軽動詞3種"
+    },
+    {
+      "id": 83,
+      "part": "module",
+      "latin": "Heri ego bonum cafeum frigidum bibi.",
+      "aurea_v7_ga": "Heri bonum cafeum frigidum bibevi.",
+      "gloss": "昨日、私は美味しい冷たいコーヒーを飲んだ",
+      "tag": "規則過去bibevi・eu2音節"
+    },
+    {
+      "id": 84,
+      "part": "module",
+      "latin": "Scusa, repete, quaeso; nunc intellexi, gratias!",
+      "aurea_v7_ga": "Scusa, repete, quaeso; nunc intellectu ho, gratias!",
+      "gloss": "ごめん、もう一度言って；今わかった、助かる！",
+      "tag": "修復層・現在関連完了"
+    },
+    {
+      "id": 85,
+      "part": "module",
+      "latin": "De sistemate, ego eum intra unam horam optimizavi.",
+      "aurea_v7_ga": "De sistemam, elum intra un horam optimizavi.",
+      "gloss": "システムに関しては、私はそれを1時間以内に最適化した",
+      "tag": "y→i正規化・de+ACC・不変化un"
+    },
+    {
+      "id": 86,
+      "part": "module",
+      "latin": "Clara norma technica valet; ergo bugum statim emendamus.",
+      "aurea_v7_ga": "Clara norma tecnica valet; ergo bugum statim emendamos.",
+      "gloss": "明快な技術基準が有効だ；ゆえにバグを遅滞なく修正する",
+      "tag": "ch→c・ergo一本化・積極同化bugum"
+    },
+    {
+      "id": 87,
+      "part": "module",
+      "latin": "Omnes serveri laborant, praeter illum unum.",
+      "aurea_v7_ga": "Omni serveri laborant, salvo illunum.",
+      "gloss": "あの1台を除いて、すべてのサーバが稼働している",
+      "tag": "B類形容詞NOM.PL -i・salvo illunum"
+    },
+    {
+      "id": 88,
+      "part": "module",
+      "latin": "Ego pausam non facio, nisi opus completum est.",
+      "aurea_v7_ga": "Pausam non facio, si opus completus non sta.",
+      "gloss": "作業が完了しない限り、私は休憩を取らない",
+      "tag": "nisi→si..non・状態受動sta"
+    },
+    {
+      "id": 89,
+      "part": "module",
+      "latin": "Homo tamquam civis legem observat; proinde pax manet.",
+      "aurea_v7_ga": "Homo como civis legem observat; ergo pax manet.",
+      "gloss": "人間は市民としての資格において法を守る；したがって平和が保たれる",
+      "tag": "役割como一致・ergo一本化"
+    },
+    {
+      "id": 90,
+      "part": "module",
+      "latin": "Allora, factum! Cum gaudio te adjuvare volo.",
+      "aurea_v7_ga": "Allora, factu! Cum gustum te adjuvare volo.",
+      "gloss": "じゃあ、対応済みだよ！喜んで君を手伝うつもりだ",
+      "tag": "不変化factu!・cum gustum(ACC)"
+    }
+  ],
+  "anticausative_v8": {
+    "source_refs": [
+      "Ongenae (2026) Non-prototypical anticausatives in Classical Latin, JoLL 25(1)",
+      "Ongenae (2026) Anticausativization and lability in Late Latin, Studies in Language",
+      "Mateu (2026) Datives of agent in Latin, Glossa 11(1)"
+    ],
+    "strategies_3": {
+      "external_agent_or_force": "Action passive (esse/fuit + per + ACC). Reflexive se is strictly forbidden with external Agent/Instrument/Force.",
+      "internal_spontaneous_telic": "Reflexive anticausative (se + 3rd-person active verb) for inanimate internal/spontaneous bounded state-change.",
+      "result_state": "Resultative state passive (PP_A + sta/stava/stariat)."
+    },
+    "dative_of_agent_policy": "FORBIDDEN: Dative is restricted to [+human] recipient/beneficiary/state-holder; grammatical agentivity is unified to per + ACC."
+  },
+  "empirical_gates_v8": {
+    "tolerance_principle": {
+      "ref": "Kodner (2022) NLLT 41 (H095)",
+      "formula": "theta_N = N / ln(N)",
+      "irreg_perf_closed": 10,
+      "irreg_s_stem_closed": 30,
+      "factory_462_theta": 75.3,
+      "factory_1690_theta": 227.38
+    },
+    "derivational_entropy": {
+      "ref": "Pellegrini, Litta, Iurescia & Passarotti (2026) Morphology 36(1)",
+      "target_conditional_entropy_bits": 0.0,
+      "classical_latin_io_baseline_ratio": 0.77,
+      "wfl_fictional_bil_baseline_ratio": 0.17,
+      "aurea_fictional_bil_count": 0
+    },
+    "syncretism_metrics": {
+      "ref": "Storme; Ainsworth (2019, H004); LRFG Metasyncretism (2026)",
+      "intra_declension_collisions": 0,
+      "cells_per_declension": 8,
+      "inter_declension_shared_markers": [
+        "GEN.SG=-is",
+        "DAT.PL=-ibus",
+        "DAT.SG(1/3)=-ei"
+      ]
+    },
+    "readability_and_domain_integrity": {
+      "ref": "Laurs (2026) JoLL 25(2); Spevak (2026) JoLL 25(2)",
+      "core_vocab_target": 750,
+      "max_hyperbaton_allowed": 0,
+      "domain_integrity_strict": true
+    }
+  },
+  "premove_verb_metadata_v8": {
+    "ref": "Farina et al. (2026) PREMOVE/PrevNet (LREC 2026 / Umanistica Digitale 25)",
+    "transitivized_bile_whitelist_8": [
+      "adire",
+      "contravenire",
+      "inire",
+      "invenire",
+      "percurrere",
+      "praevenire",
+      "subire",
+      "transire"
+    ],
+    "prefixes_18": {
+      "re": {
+        "origin": "verb_only",
+        "spatial_vector": "ITERATIVE",
+        "telicity_shift": "neutral",
+        "valency_effect": "preserve"
+      },
+      "dis": {
+        "origin": "verb_only",
+        "spatial_vector": "REVERSAL",
+        "telicity_shift": "telic",
+        "valency_effect": "preserve"
+      },
+      "de": {
+        "origin": "prep",
+        "spatial_vector": "SOURCE",
+        "telicity_shift": "telic",
+        "valency_effect": "preserve"
+      },
+      "prae": {
+        "origin": "verb_only",
+        "spatial_vector": "PATH",
+        "telicity_shift": "telic",
+        "valency_effect": "transitivize"
+      },
+      "super": {
+        "origin": "prep",
+        "spatial_vector": "LOCATION",
+        "telicity_shift": "neutral",
+        "valency_effect": "preserve"
+      },
+      "sub": {
+        "origin": "prep",
+        "spatial_vector": "GOAL",
+        "telicity_shift": "telic",
+        "valency_effect": "applicative_dat"
+      },
+      "con": {
+        "origin": "prep",
+        "spatial_vector": "GOAL",
+        "telicity_shift": "telic",
+        "valency_effect": "preserve"
+      },
+      "ad": {
+        "origin": "prep",
+        "spatial_vector": "GOAL",
+        "telicity_shift": "telic",
+        "valency_effect": "transitivize"
+      },
+      "inter": {
+        "origin": "prep",
+        "spatial_vector": "LOCATION",
+        "telicity_shift": "neutral",
+        "valency_effect": "preserve"
+      },
+      "contra": {
+        "origin": "prep",
+        "spatial_vector": "COUNTER",
+        "telicity_shift": "telic",
+        "valency_effect": "transitivize"
+      },
+      "trans": {
+        "origin": "prep",
+        "spatial_vector": "PATH",
+        "telicity_shift": "telic",
+        "valency_effect": "transitivize"
+      },
+      "in": {
+        "origin": "prep",
+        "spatial_vector": "GOAL",
+        "telicity_shift": "telic",
+        "valency_effect": "transitivize"
+      },
+      "ex": {
+        "origin": "prep",
+        "spatial_vector": "SOURCE",
+        "telicity_shift": "telic",
+        "valency_effect": "preserve"
+      },
+      "per": {
+        "origin": "prep",
+        "spatial_vector": "PATH",
+        "telicity_shift": "telic",
+        "valency_effect": "transitivize"
+      },
+      "pro": {
+        "origin": "prep",
+        "spatial_vector": "PATH",
+        "telicity_shift": "atelic",
+        "valency_effect": "preserve"
+      },
+      "ante": {
+        "origin": "prep",
+        "spatial_vector": "LOCATION",
+        "telicity_shift": "neutral",
+        "valency_effect": "preserve"
+      },
+      "post": {
+        "origin": "prep",
+        "spatial_vector": "LOCATION",
+        "telicity_shift": "neutral",
+        "valency_effect": "preserve"
+      },
+      "ob": {
+        "origin": "prep",
+        "spatial_vector": "COUNTER",
+        "telicity_shift": "telic",
+        "valency_effect": "applicative_dat"
+      }
+    }
+  },
+  "syntax_v8_refinements": {
+    "zero_article_perfect_3way_contrast": {
+      "ref": "Danckaert & Schaden (2026) NLLT 44",
+      "active_perfect": "invariable -u + ha/hava/haviat (verbal poststate)",
+      "possessive_modified_np": "NP_ACC + agreeing_Adj_ACC + habeo (lexical possession)",
+      "result_state": "PP_A(-us/-a) + sta (adjectival state)"
+    },
+    "demonstrative_person_domain": {
+      "ref": "Bernstein, Ordonez & Roca (2025); Dufour (2026) JoLL 25(2)",
+      "ist": "speaker/hearer proximal discourse domain (determiner; never definite article)",
+      "ill": "non-participant distal/anaphoric domain (determiner; never definite article)",
+      "ipse": "invariable intensifier only (never article/determiner)"
+    },
+    "concessive_etsi_2mood": {
+      "ref": "Romance Concessive Syntax Survey (2026-12-21, Romanian-type indicative/conditional split)",
+      "factual_concessive": "etsi + indicative",
+      "hypothetical_counterfactual_concessive": "etsi + conditional"
+    },
+    "restrictive_adverb_split": {
+      "ref": "Evolution of Restrictive Particles (2026-12-12)",
+      "solum": "quantity/scope restriction only",
+      "modo": "temporal just-now only"
+    },
+    "inferential_negation": "non est que + indicative (Romance inferential construction, 2026-11-28)"
+  },
+  "technica_v8": {
+    "appendix_file": "cataclysm/AUREA_TECHNICA_APPENDIX.md",
+    "inference": [
+      "dunque",
+      "ergo"
+    ],
+    "role_marker": "como (4-case controller agreement)",
+    "topic_frame": "de + (NP_ACC | V-inf),",
+    "gloss_tags": [
+      "id est (i.e.)",
+      "sive",
+      "per exemplum (p.e.)"
+    ],
+    "issue_status": {
+      "settled": [
+        "Propositus",
+        "Approbatus",
+        "Reiectus",
+        "Completus",
+        "Obsolescente"
+      ],
+      "active_in_dat": [
+        "In progresso",
+        "In examinei",
+        "In suspenso"
+      ],
+      "todo_ad_inf": [
+        "Ad facere",
+        "Ad verificare"
+      ]
+    },
+    "temporal_proviso": [
+      "temporarie",
+      "pro tempum"
+    ],
+    "general_extender": "et cetera (etc.) [invariable non-exhaustive list closer; symmetric with per exemplum]",
+    "coinage_3_routes": {
+      "ref": "Neo-Latin Coinage Studies (H308, H310, H050, Dowson 2020, antebrachium 2026-12-17)",
+      "route_1_native_derivation": "Unified 2-stem + 18 prefixes + productive suffixes (-io, -tor, -bile, -arius)",
+      "route_2_structural_calque": "Transparent compound calque with ASCII-23 normalization (e.g., antebracium, telelabor, interrete)",
+      "route_3_reborrowing_assimilation": "4-case loanword assimilation (+ 5-word collision dict) or DOOM3 hyphenated acronym/proper inflection"
+    },
+    "romance_stability_audit": {
+      "ref": "Uban et al. (2026) Cross-lingual Lexical Semantic Change in Romance (P015)",
+      "high_stability_anchors": [
+        "manus",
+        "oculus",
+        "filius",
+        "dormire",
+        "bibere",
+        "aqua",
+        "rex",
+        "liber",
+        "pater",
+        "mater",
+        "nox",
+        "dies"
+      ],
+      "false_friend_watch": [
+        "bucca",
+        "causa",
+        "civitas",
+        "virtus",
+        "species"
+      ]
+    },
+    "core_adverbs_extra_6": [
+      "saepe",
+      "etiam",
+      "adhuc",
+      "paene",
+      "tunc",
+      "ubique"
+    ]
+  },
+  "benchmarks_v8_empirical_20": [
+    {
+      "id": 91,
+      "part": "empirical",
+      "latin": "Porta sua sponte aperitur.",
+      "aurea_v7_ga": "Porta spontaneamente se aperit.",
+      "aurea_v8_ga": "Porta spontaneamente se aperit.",
+      "gloss": "扉はひとりでに開く",
+      "tag": "反使役se(内的自発・Ongenae2026)"
+    },
+    {
+      "id": 92,
+      "part": "empirical",
+      "latin": "Porta vento aperta est.",
+      "aurea_v7_ga": "Porta per ventum aperta fuit.",
+      "aurea_v8_ga": "Porta per ventum aperta fuit.",
+      "gloss": "扉は風によって開けられた",
+      "tag": "外的Force受動per+ACC(Ongenae2026)"
+    },
+    {
+      "id": 93,
+      "part": "empirical",
+      "latin": "Liber mihi legendus est.",
+      "aurea_v7_ga": "Liber per me legendus est.",
+      "aurea_v8_ga": "Liber per me legendus est.",
+      "gloss": "その本は私によって読まれるべきだ",
+      "tag": "行為者与格禁止→per+ACC(Mateu2026)"
+    },
+    {
+      "id": 94,
+      "part": "empirical",
+      "latin": "Epistulam longam iam scripsi.",
+      "aurea_v7_ga": "Jam epistulam longam scriptu ho.",
+      "aurea_v8_ga": "Jam epistulam longam scriptu ho.",
+      "gloss": "私は長い手紙をもう書いてしまった",
+      "tag": "冠詞ゼロ×不変化-u ha完了(Danckaert2026)"
+    },
+    {
+      "id": 95,
+      "part": "empirical",
+      "latin": "Epistulam scriptam habeo.",
+      "aurea_v7_ga": "Epistulam scriptam habeo.",
+      "aurea_v8_ga": "Epistulam scriptam habeo.",
+      "gloss": "私は書かれた手紙を持っている",
+      "tag": "所有+一致形容詞vs-u ha最小対"
+    },
+    {
+      "id": 96,
+      "part": "empirical",
+      "latin": "Etsi pluit, nos eximus.",
+      "aurea_v7_ga": "Etsi pluit, eximos.",
+      "aurea_v8_ga": "Etsi pluit, eximos.",
+      "gloss": "雨が降っているけれども、私たちは出かける",
+      "tag": "事実譲歩etsi+直説法"
+    },
+    {
+      "id": 97,
+      "part": "empirical",
+      "latin": "Etsi plueret, nos exiremus.",
+      "aurea_v7_ga": "Etsi plueriat, exiriamos.",
+      "aurea_v8_ga": "Etsi plueriat, exiriamos.",
+      "gloss": "たとえ雨が降るとしても、私たちは出かけるだろう",
+      "tag": "仮定譲歩etsi+条件法(ルーマニア型)"
+    },
+    {
+      "id": 98,
+      "part": "empirical",
+      "latin": "Hic liber bonus est, sed ille ipse melior est.",
+      "aurea_v7_ga": "Ist liber bonus est, sed ille ipse plus bonus est.",
+      "aurea_v8_ga": "Ist liber bonus est, sed ille ipse plus bonus est.",
+      "gloss": "この本は良いが、あれ自身はもっと良い",
+      "tag": "指示詞人称領域ist/ill＆ipse強意"
+    },
+    {
+      "id": 99,
+      "part": "empirical",
+      "latin": "Regi epistulam ad urbem misi.",
+      "aurea_v7_ga": "Regei ad urbem epistulam mittevi.",
+      "aurea_v8_ga": "Regei ad urbem epistulam mittevi.",
+      "gloss": "私は王に宛てて都へ手紙を送った",
+      "tag": "与格[+human]到達vs ad+ACC方向"
+    },
+    {
+      "id": 100,
+      "part": "empirical",
+      "latin": "Magnam rex urbem vidit.",
+      "aurea_v7_ga": "Rex magnam urbem vidit.",
+      "aurea_v8_ga": "Rex magnam urbem vidit.",
+      "gloss": "王は大きな都を見た",
+      "tag": "領域完全性:ヒュペルバトン解消(Spevak2026)"
+    },
+    {
+      "id": 101,
+      "part": "empirical",
+      "latin": "Solum unum librum modo legi.",
+      "aurea_v7_ga": "Modo solum un librum legevi.",
+      "aurea_v8_ga": "Modo solum un librum legevi.",
+      "gloss": "私はたった今1冊だけ本を読んだ",
+      "tag": "制限副詞solum(限定)vs modo(直近時間)"
+    },
+    {
+      "id": 102,
+      "part": "empirical",
+      "latin": "Multa instrumenta habemus, exempli gratia Python, SQL, et cetera.",
+      "aurea_v7_ga": "Multos instrumentos habemos, per exemplum Pythonem, SQL-em, et cetera.",
+      "aurea_v8_ga": "Multos instrumentos habemos, per exemplum Pythonem, SQL-em, et cetera.",
+      "gloss": "私たちは多くの道具を持っている、例えばPython、SQLなど",
+      "tag": "per exemplum+DOOM3+一般拡張et cetera"
+    },
+    {
+      "id": 103,
+      "part": "empirical",
+      "latin": "Solutio nova inveniri potest; inventibilis est.",
+      "aurea_v7_ga": "Solutio nova inventa esse potet; inventibile est.",
+      "aurea_v8_ga": "Solutio nova inventa esse potet; inventibile est.",
+      "gloss": "新しい解決策は見つけられうる；発見可能だ",
+      "tag": "PREMOVE他動詞化invenire→inventibile"
+    },
+    {
+      "id": 104,
+      "part": "empirical",
+      "latin": "Flumen transitibile celeriter transivimus.",
+      "aurea_v7_ga": "Fluminem transitibilem celeremente transivimos.",
+      "aurea_v8_ga": "Fluminem transitibilem celeremente transivimos.",
+      "gloss": "私たちは渡れる川を速やかに渡り切った",
+      "tag": "PREMOVE経路transire→transitibile"
+    },
+    {
+      "id": 105,
+      "part": "empirical",
+      "latin": "Medicus antebrachium aegroti examinat.",
+      "aurea_v7_ga": "Medicus aegrotis antebracium examinat.",
+      "aurea_v8_ga": "Medicus aegrotis antebracium examinat.",
+      "gloss": "医師は患者の前腕を診察する",
+      "tag": "Technica Route2構造カルク(ch→c)・GEN -is"
+    },
+    {
+      "id": 106,
+      "part": "empirical",
+      "latin": "Administrator JSON et CSV per API verificat.",
+      "aurea_v7_ga": "Administrator JSON-em et CSV-em per API-em verificat.",
+      "aurea_v8_ga": "Administrator JSON-em et CSV-em per API-em verificat.",
+      "gloss": "管理者はAPI経由でJSONとCSVを検証する",
+      "tag": "Technica Route3回帰借用＋DOOM3頭字語4格"
+    },
+    {
+      "id": 107,
+      "part": "empirical",
+      "latin": "Non est quod timeam, sed celeriter laboro.",
+      "aurea_v7_ga": "Non est que timeo, sed celeremente laboro.",
+      "aurea_v8_ga": "Non est que timeo, sed celeremente laboro.",
+      "gloss": "恐れているというわけではなく、迅速に作業しているのだ",
+      "tag": "推論否定コピュラ non est que+直説法"
+    },
+    {
+      "id": 108,
+      "part": "empirical",
+      "latin": "In mensa liber est, et hic multa aqua est.",
+      "aurea_v7_ga": "In mensei liber sta, et hic multam aquam i ha.",
+      "aurea_v8_ga": "In mensei liber sta, et hic multam aquam i ha.",
+      "gloss": "机の上に本が置かれており、ここには多くの水がある",
+      "tag": "場所文sta vs 存在文i ha+ACC最小対"
+    },
+    {
+      "id": 109,
+      "part": "empirical",
+      "latin": "Puer nunc epistulam scribit.",
+      "aurea_v7_ga": "Nunc puer epistulam scribendo sta.",
+      "aurea_v8_ga": "Nunc puer epistulam scribendo sta.",
+      "gloss": "少年は今まさに手紙を書いている",
+      "tag": "進行相 -ndo sta純粋進行(Vangaever2019)"
+    },
+    {
+      "id": 110,
+      "part": "empirical",
+      "latin": "Filius boni regis aquam frigida manu bibit.",
+      "aurea_v7_ga": "Filius bonis regis cum manum frigidum aquam bibit.",
+      "aurea_v8_ga": "Filius bonis regis cum manum frigidum aquam bibit.",
+      "gloss": "善良な王の息子は冷たい手で水を飲む",
+      "tag": "ロマンス安定コア語＋案A4格総合(Uban2026)"
+    }
+  ]
+}

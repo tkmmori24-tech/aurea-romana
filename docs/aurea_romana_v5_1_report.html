@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurea Romana v5.1 統合仕様・スラブ語要素比較監査報告書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --band: #F4F6F9;
+  --ink: #11151C;
+  --ink2: #2C3440;
+  --mute: #4A5568;
+  --hair: #D6DCE5;
+  --accent: #1B365D;
+  --accent-text: #132847;
+  --accent-2: #7A1F2B;
+  --accent-2-text: #641621;
+  --pad-x: clamp(24px, 9.5vw, 108px);
+}
+* { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0; padding: 64px var(--pad-x) 88px; background: var(--paper); }
+main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.span-12 { grid-column: 1 / -1; }
+.measure { max-width: 68ch; }
+.rp-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 10px var(--pad-x); margin: -64px calc(-1 * var(--pad-x)) 32px; background: #F4F6F9; border-bottom: 1px solid var(--hair); font-size: 12.5px; }
+.rp-nav-brand { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--accent-text); margin-right: 6px; }
+.rp-nav a { color: var(--ink2); text-decoration: none; padding: 3px 8px; border-radius: 5px; }
+.rp-nav a:hover { background: #E2E8F0; color: var(--ink); }
+.rp-nav a.active { background: var(--accent); color: #fff; font-weight: 600; }
+.archive-banner { grid-column: 1 / -1; background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid var(--accent-2); padding: 14px 18px; margin-bottom: 28px; font-size: 14px; line-height: 1.65; color: #450A0A; }
+.archive-banner strong { color: #7F1D1D; }
+.archive-banner a { color: var(--accent-text); font-weight: 700; text-decoration: underline; }
+h1 {
+  font-family: 'Noto Serif JP', 'Instrument Serif', Georgia, serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 20px;
+  text-wrap: pretty;
+}
+.latin-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent-text);
+  font-size: 1.12em;
+}
+.deck { font-size: 18px; line-height: 1.75; color: var(--ink2); margin: 0 0 40px; max-width: 66ch; }
+h2 {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+h3 { font-family: 'Noto Serif JP', Georgia, serif; font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--accent-text); margin: 28px 0 10px; }
+p { margin: 0 0 16px; color: var(--ink2); }
+strong { color: var(--ink); font-weight: 700; }
+code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-size: 0.9em; color: var(--accent-text); background: #F0F4F8; padding: 1px 5px; }
+.lat { font-family: 'Instrument Serif', 'Noto Serif JP', Georgia, serif; font-style: italic; font-size: 1.12em; color: var(--ink); }
+.sec { margin-top: 84px; padding-top: 32px; border-top: 1px solid var(--hair); }
+.sec-first { margin-top: 56px; }
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 2px solid var(--accent);
+  border-bottom: 1px solid var(--hair);
+  margin: 0 0 48px;
+}
+.metric-num { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 5vw, 58px); line-height: 1.05; color: var(--accent-text); margin: 0 0 8px; white-space: nowrap; }
+.metric-num.warn { color: var(--accent-2-text); }
+.metric-label { font-size: 14px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+.metric-desc { font-size: 13px; line-height: 1.55; color: var(--mute); margin: 0; }
+figure { margin: 36px 0 40px; padding: 0; }
+.fig-title { font-family: 'Noto Serif JP', Georgia, serif; font-size: 20px; font-weight: 700; line-height: 1.38; color: var(--ink); margin: 0 0 14px; }
+figcaption { font-size: 13px; line-height: 1.6; color: var(--mute); margin-top: 10px; }
+svg.viz { display: block; width: 100%; height: auto; overflow: visible; }
+svg.viz .hover-group { transition: opacity 0.15s ease; cursor: default; }
+svg.viz:hover .hover-group { opacity: 0.58; }
+svg.viz .hover-group:hover { opacity: 1; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 24px 0 28px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+thead th { font-family: 'JetBrains Mono', 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 600; text-align: left; color: var(--ink); padding: 10px 12px 10px 0; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+tbody td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--hair); color: var(--ink2); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 1px solid var(--ink); }
+.num-col { white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent-text); font-weight: 600; }
+.tag-ok { color: var(--accent-text); font-weight: 700; white-space: nowrap; }
+.tag-no { color: var(--accent-2-text); font-weight: 700; white-space: nowrap; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
+.cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
+.col-item { border-top: 1px solid var(--hair); padding-top: 16px; }
+.col-item h3 { margin-top: 0; }
+.split-sec { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.split-left { grid-column: 1 / span 4; }
+.split-right { grid-column: 5 / span 8; }
+ul.clean-list { list-style: none; padding: 0; margin: 12px 0 20px; }
+ul.clean-list li { position: relative; padding-left: 18px; margin-bottom: 10px; color: var(--ink2); }
+ul.clean-list li::before { content: "—"; position: absolute; left: 0; color: var(--accent-text); font-weight: 700; }
+ol.craft-list { list-style: none; counter-reset: craft; padding: 0; margin: 16px 0 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+ol.craft-list li { counter-increment: craft; position: relative; padding-left: 34px; color: var(--ink2); font-size: 15px; }
+ol.craft-list li::before { content: counter(craft); position: absolute; left: 0; top: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1; color: var(--accent-text); }
+.full-band { grid-column: 1 / -1; margin-inline: calc(-1 * var(--pad-x)); padding: 64px var(--pad-x); background: var(--band); margin-top: 84px; border-top: 2px solid var(--accent); border-bottom: 1px solid var(--hair); }
+.dialogue { margin: 18px 0 24px; }
+.dl-line { padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.dl-speaker { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; color: var(--accent-text); margin-right: 8px; }
+.dl-ja { display: block; font-size: 14px; color: var(--mute); margin-top: 3px; }
+.essay-lat { font-family: 'Noto Serif JP', Georgia, serif; font-size: 16px; line-height: 1.85; color: var(--ink); border-left: 3px solid var(--accent); padding-left: 20px; margin: 18px 0 20px; }
+.essay-ja { font-size: 14.5px; line-height: 1.8; color: var(--ink2); margin-bottom: 20px; }
+.pull-quote { margin: 72px 0 24px; padding: 28px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.pull-quote blockquote { margin: 0; font-family: 'Noto Serif JP', Georgia, serif; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.5; color: var(--accent-text); max-width: 44ch; }
+.pull-quote p { margin: 14px 0 0; font-size: 14px; color: var(--mute); }
+@media screen and (max-width: 900px) {
+  .metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3, .cols-2, ol.craft-list { grid-template-columns: 1fr; }
+  .split-left, .split-right { grid-column: 1 / -1; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  .rp-nav { display: none !important; }
+  * { overflow: visible !important; white-space: normal !important; }
+  section, .sec { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .metric-strip, .cols-3, .cols-2, .dl-line { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<nav class="rp-nav" aria-label="Romance Phonology Docs Navigation">
+  <span class="rp-nav-brand">ROMANCE-PHONOLOGY</span>
+  <a href="cataclysmic_latin_grammar_lab.html">文法ラボ (Aurea v8.0 GA)</a>
+  <a href="cataclysmic_latin_lab.html">音韻ラボ (Lăąy Rhămęy)</a>
+  <a href="romance_phonology_compendium.html">5言語音韻総覧</a>
+  <a href="romance_grammar_compendium.html">5言語文法総覧</a>
+  <a href="aurea_romana_v5_1_report.html" class="active">v5.1 歴史アーカイブ</a>
+</nav>
+<main>
+  <aside class="archive-banner" role="note">
+    <strong>【歴史アーカイブ通知】</strong> 本文書は <strong>Aurea Romana v5.1</strong>（2026年12月時点）の設計記録であり、すでに後継版によって置き換えられています。本文中の旧仕様（<code>ihabet</code>・<code>librus</code>・<code>puellis/puellai</code>・<code>pe</code> 固有名標識等）は廃止済みです。現行の <strong>Aurea Romana v8.0 GA</strong>（案Aゼロ衝突24枠・純ASCII 23字・統一2語幹・110文ベンチマーク）については、
+    <a href="cataclysmic_latin_grammar_lab.html">文法インタラクティブ実験室 (v8.0 GA)</a> および
+    <a href="../cataclysm/AUREA_SPECIFICATION.md">統合仕様書 (AUREA_SPECIFICATION.md)</a> を参照してください。
+  </aside>
+  <header class="span-12">
+    <h1><span class="latin-title">Aurea Romana v5.1</span>：古典ラテン語OSと現代ロマンスUIを衝突ゼロで統合した新古典ロマンス語</h1>
+    <p class="deck">
+      8領域の並列仕様設計、スラブ語派20要素の比較監査、およびPythonによる全パラダイム自動検証を経て確定した最終報告書（2026年12月策定）。古典ラテン語の切れ味と現代ロマンス諸語の明快さを両立しつつ、スラブ語から着想を得た「ラテン・ロマンス純正DNAの4機能」だけを無衝突で組み込んだ。
+    </p>
+
+    <div class="metric-strip">
+      <div>
+        <div class="metric-num">0</div>
+        <div class="metric-label">全パラダイム同形衝突</div>
+        <p class="metric-desc">名詞24・形容詞16・代名詞32・指示詞48・助動詞14系統・機能語62語を自動検証済み</p>
+      </div>
+      <div>
+        <div class="metric-num">24 / 16</div>
+        <div class="metric-label">名詞24形・統一形容詞16形</div>
+        <p class="metric-desc">旧第3変化形容詞を第1/2型へ一元化し、新規語尾暗記ゼロで4格一致を復活</p>
+      </div>
+      <div>
+        <div class="metric-num">+4</div>
+        <div class="metric-label">v5.1 純正DNA拡張</div>
+        <p class="metric-desc">与格経験者・3分類不定・Aktionsart 5接頭辞・存在否定属格をロマンス純度100%で統合</p>
+      </div>
+      <div>
+        <div class="metric-num warn">10</div>
+        <div class="metric-label">却下したスラブ語的地雷</div>
+        <p class="metric-desc">完了体ペア強制・ゼロコピュラ・双数・有生ACC=GEN・フル2P連鎖等を構造監査で排除</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="span-12 sec-first">
+    <div class="split-sec">
+      <div class="split-left">
+        <h2>設計結論：三原則の均衡と「純正DNA」の線引き</h2>
+      </div>
+      <div class="split-right measure">
+        <p>
+          Aurea Romana v5.1 の設計判断は、<strong>①OSは古典ラテン語</strong>（SOV基本語順・冠詞ゼロ・ゼロ主語・実用4格・1語合成過去）、<strong>②UIは現代ロマンス諸語の最適解</strong>（伊・西・葡・仏・羅＋地域ロマンス＋クレオール）、<strong>③最小ルール×衝突ゼロ</strong>の3原則に集約される。
+        </p>
+        <p>
+          v5.0 統合の過程で判明した最大の技術的発見は、ゼロ主語×SOV言語では「裸の非人称 <code>habet</code>」「限定不変化指示詞」「旧第3形容詞の <code>-is</code>」「コア4比較級の <code>-or</code>」が致命的な同形衝突を起こす点である。これらを <code>ihabet</code>（1語融合存在動詞）導入・形容詞完全一元化・完全分析比較級で根絶したうえで、スラブ語由来の20候補から「古典ラテン語および現代ロマンス語に実例がある4機能」のみを v5.1 へ編入した。スラブ語特有の異物（焦点疑問 <code>li</code> や文末驚愕 <code>ek!</code>）は本流から切り離し、東方方言ブランチ扱いとしている。
+        </p>
+      </div>
+    </div>
+
+    <figure class="span-12">
+      <div class="fig-title">語彙派生（Aktionsart接頭辞）とTMA3語積み木を層分離することで、屈折の衝突を完全に遮断する</div>
+      <svg class="viz" viewBox="0 0 700 390" role="img" aria-label="Aurea Romana v5.1 動詞句の層構造とSOV右枝分かれTMA積み木図">
+        <g class="hover-group">
+          <title>語彙派生層（TMA語数消費 0語）：sub- / ex- / per- / re- / super- は語幹に非同化で直結</title>
+          <rect x="20" y="24" width="660" height="72" fill="#F4F6F9" stroke="#D6DCE5" stroke-width="1"/>
+          <line x1="20" y1="24" x2="20" y2="96" stroke="#1B365D" stroke-width="4"/>
+          <text x="38" y="52" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#132847">第1層：語彙派生層（Aktionsart 5接頭辞 — TMA語数消費 0）</text>
+          <text x="38" y="76" font-family="JetBrains Mono, monospace" font-size="13" fill="#2C3440">sub- (軽く) · ex- (突発起動) · per- (徹底完遂) · re- (反復) · super- (過剰)</text>
+        </g>
+        <line x1="120" y1="96" x2="120" y2="128" stroke="#1B365D" stroke-width="1.5"/>
+        <polygon points="115,126 125,126 120,134" fill="#1B365D"/>
+        <text x="20" y="156" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#11151C">第2層：SOV右枝分かれ TMA積み木（基本2語・最大3語上限・屈折は最後尾1語のみ）</text>
+        <g class="hover-group">
+          <title>Slot 0 意味核：本動詞（接頭辞付き可）。直後のスロットが指定する非定形（Inf / -ndo / -tu）を取る</title>
+          <rect x="20" y="172" width="142" height="92" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.5"/>
+          <text x="32" y="196" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#132847">SLOT 0 · 意味核</text>
+          <text x="32" y="220" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#11151C">本動詞 V</text>
+          <text x="32" y="242" font-family="JetBrains Mono, monospace" font-size="12" fill="#4A5568">Inf / -ndo / -tu</text>
+        </g>
+        <line x1="162" y1="218" x2="184" y2="218" stroke="#1B365D" stroke-width="1.5"/>
+        <polygon points="182,213 182,223 190,218" fill="#1B365D"/>
+        <g class="hover-group">
+          <title>Slot 1 態（Voice）：動作受動 essere / 状態受動 stare（左隣に不変化過去分詞 -tu を要求）</title>
+          <rect x="192" y="172" width="146" height="92" fill="#FFFFFF" stroke="#D6DCE5" stroke-width="1.5"/>
+          <text x="204" y="196" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#132847">SLOT 1 · 態</text>
+          <text x="204" y="220" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#11151C">essere / stare</text>
+          <text x="204" y="242" font-family="Noto Sans JP, sans-serif" font-size="12" fill="#4A5568">動作受動 / 状態受動</text>
+        </g>
+        <line x1="338" y1="218" x2="360" y2="218" stroke="#1B365D" stroke-width="1.5"/>
+        <polygon points="358,213 358,223 366,218" fill="#1B365D"/>
+        <g class="hover-group">
+          <title>Slot 2 相（Aspect）：完了 habere / 進行 stare / 継続 seguire / 近接過去 de+Inf+venire</title>
+          <rect x="368" y="172" width="146" height="92" fill="#FFFFFF" stroke="#D6DCE5" stroke-width="1.5"/>
+          <text x="380" y="196" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#132847">SLOT 2 · 相</text>
+          <text x="380" y="220" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#11151C">ha / sta / seguire</text>
+          <text x="380" y="242" font-family="Noto Sans JP, sans-serif" font-size="12" fill="#4A5568">完了・進行・継続・近接</text>
+        </g>
+        <line x1="514" y1="218" x2="536" y2="218" stroke="#1B365D" stroke-width="1.5"/>
+        <polygon points="534,213 534,223 542,218" fill="#1B365D"/>
+        <g class="hover-group">
+          <title>Slot 3 法・時制・推量（終端屈折）：未来 va / 過去未来 ibam / 法助動詞 / 推量 fi</title>
+          <rect x="544" y="172" width="136" height="92" fill="#1B365D"/>
+          <text x="556" y="196" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#D6E2F0">SLOT 3 · 終端</text>
+          <text x="556" y="220" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#FFFFFF">va / ibam / fi</text>
+          <text x="556" y="242" font-family="Noto Sans JP, sans-serif" font-size="12" fill="#E2E8F0">人称屈折はここ1語</text>
+        </g>
+        <g class="hover-group">
+          <title>文末モダリティ・スロット：伝聞 ke（推量 fi の外側）→ 疑問 ne（最外殻）</title>
+          <rect x="20" y="294" width="660" height="76" fill="#FFFFFF" stroke="#7A1F2B" stroke-width="1.2"/>
+          <text x="36" y="320" font-family="Noto Sans JP, sans-serif" font-size="14" font-weight="700" fill="#641621">第3層：文末モダリティと3語上限の実例</text>
+          <text x="36" y="346" font-family="JetBrains Mono, monospace" font-size="13" fill="#11151C">perlegendo stare va ke ne?   |   de perfacere venio   |   lectu estu ha</text>
+        </g>
+      </svg>
+      <figcaption>構造仕様：4語以上の助動詞連鎖・同一スロット重複・逆順連結・推量 <code>fi</code> への進行/完了重複（<code>*manducando stando fi</code>）は文法外として禁止。</figcaption>
+    </figure>
+  </section>
+
+  <section class="span-12 sec">
+    <h2>v5.0 確定仕様：7領域の衝突を解消し、暗記負荷を最小化</h2>
+    <p class="measure">
+      v5.0 では、過去未来の視認性改善（領域A）からクレオール的TMA合成・長文技法（領域F〜G）まで全7領域を統合監査した。特に、ゼロ主語環境で所有と存在が100%衝突する <code>habet</code> 問題、旧第3変化形容詞の主格/属格 <code>-is</code> 衝突、コア4比較級（<code>melior</code> 等）の複数属格 <code>-or</code> 衝突、および事柄中立 <code>-u</code> による2性制汚染を構造レベルで根絶している。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>領域</th><th>対象機能</th><th>採否</th><th>確定仕様と衝突ゼロ処方箋</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num-col">A</td><td>過去未来 <code>ibam</code> 系</td><td class="tag-ok">採択</td><td><code>vava</code> を廃止し <code>ibam / ibas / ibat / ibamos / ibates / iban</code> へ置換。移動目的は <code>ad/pro + Inf</code> を必須とし、裸 <code>Inf + ibam</code> を過去未来専用に固定。</td></tr>
+          <tr><td class="num-col">B</td><td>形容詞4格一致・比較級</td><td class="tag-ok">一元化・分析型</td><td>全形容詞を第1/2型（<code>-us / -a</code>）へ一元化（<code>fortis → fortus/forta</code>）。コア4比較級は GEN.PL <code>-or</code> と衝突するため却下し、<code>plus / minus / tam / maxime + Adj</code>＋<code>quam</code> 同格に統一。</td></tr>
+          <tr><td class="num-col">C</td><td><code>essere</code> 化・非人称存在</td><td class="tag-ok">採択（1語融合）</td><td><code>esse → essere</code> で人称不定詞・未来・条件法を <code>stare</code> と完全対称化。非人称存在は不分離の1語動詞 <code>ihabet</code>（<code>ihabebat / ihabere / ihabendo</code>）へ融合し所有 <code>habet</code> と完全分離。</td></tr>
+          <tr><td class="num-col">D</td><td>5大ロマンス日常機能</td><td class="tag-ok">採択</td><td>接尾辞 <code>-in- / -on- / -astr-</code>（既存 <code>-inus</code> 衝突語幹は <code>-ell-</code>）、仏型近接過去 <code>de + Inf + venire</code>、継続 <code>-ndo + seguire</code>、起動 <code>comenciare</code>、終了 <code>finire</code>、談話マーカー14語を標準化。</td></tr>
+          <tr><td class="num-col">E</td><td>地域ロマンス4機能</td><td class="tag-ok">3採択・1却下</td><td>事柄 <code>hoc</code>（GEN/DATは <code>de/ad hoc</code>）、文末伝聞 <code>ke</code>（<code>que</code> と綴・音・位置で3重分離）、3系列指示 <code>iste/ipse/ille</code>（限定も2性4格一致、<code>ipse</code> は前置＝ソ/後置＝自身）。事柄中立 <code>-u</code> は2性制汚染のため却下し男性単数 <code>-us</code> に統一。</td></tr>
+          <tr><td class="num-col">F</td><td>クレオール機能美</td><td class="tag-ok">採択</td><td>SOV右枝分かれTMA積み木（最大3語上限）、文頭動詞コピー強調（<code>Currere, ego currevi!</code> コンマ必須）、動詞連続（<code>-ndo + V</code>）、副詞・形容詞限定の2回畳語（<code>pauco pauco</code>）。</td></tr>
+          <tr><td class="num-col">G</td><td>長文スタイルガイド</td><td class="tag-ok">採択</td><td>情報構造（Topic＝文頭、Focus＝動詞直前）、アスペクト遠近法、人称不定詞による従属節軽量化、<strong>柔軟 SOV ＆ 重い要素の右外置</strong>（重い前置詞句 <code>V + PP</code>・長大関係節 <code>ille ... qui</code>・<code>que</code>補文・並列列挙）、指示の完全分離（<code>seis</code> vs <code>eis</code>・<code>hoc</code>）の5技法を体系化。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="span-12 sec">
+    <h2>屈折と語彙の骨格：名詞24形・統一形容詞16形・動詞対称系・3層語彙</h2>
+    <p class="measure">
+      表記は標準ラテン文字・長短記号なし・完全1文字1音（<code>qu</code>=[kw], <code>k</code>=[k], <code>c</code>=[k], <code>j</code>=[j]）。名詞は完全2性制（旧中性主格 <code>-um</code> は <code>-us</code> へ統一し、<code>-um</code> は対格専用）を貫き、形容詞は名詞の第1・第2変化語尾を100%流用するため新規暗記語尾はゼロである。
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>格</th><th>第1女性 (<code>puella</code>)</th><th>第2男性 (<code>librus</code>)</th><th>第3子音 (<code>rex/reg-</code>)</th><th>統一形容詞 (<code>fort-</code> M/F)</th><th>3系列指示 (<code>ist-/ips-/ill-</code> M/F)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num-col">NOM.SG</td><td><code>puella</code></td><td><code>librus</code></td><td><code>rex</code></td><td><code>fortus / forta</code></td><td><code>iste / ista</code> (<code>ipse, ille</code>)</td></tr>
+          <tr><td class="num-col">ACC.SG</td><td><code>puellam</code></td><td><code>librum</code></td><td><code>regem</code></td><td><code>fortum / fortam</code></td><td><code>istum / istam</code></td></tr>
+          <tr><td class="num-col">GEN.SG</td><td><code>puellis</code></td><td><code>libris</code></td><td><code>regis</code></td><td><code>fortis / fortis</code></td><td><code>istis / istis</code></td></tr>
+          <tr><td class="num-col">DAT.SG</td><td><code>puellai</code></td><td><code>librui</code></td><td><code>regui</code></td><td><code>fortui / fortai</code></td><td><code>istui / istai</code></td></tr>
+          <tr><td class="num-col">NOM.PL</td><td><code>puellae</code></td><td><code>libri</code></td><td><code>reges</code></td><td><code>forti / fortae</code></td><td><code>isti / istae</code></td></tr>
+          <tr><td class="num-col">ACC.PL</td><td><code>puellas</code></td><td><code>libros</code></td><td><code>regos</code></td><td><code>fortos / fortas</code></td><td><code>istos / istas</code></td></tr>
+          <tr><td class="num-col">GEN.PL</td><td><code>puellar</code></td><td><code>libror</code></td><td><code>regor</code></td><td><code>fortor / fortar</code></td><td><code>istor / istar</code></td></tr>
+          <tr><td class="num-col">DAT.PL</td><td><code>puellais</code></td><td><code>libruis</code></td><td><code>reguis</code></td><td><code>fortuis / fortais</code></td><td><code>istuis / istais</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols-3">
+      <div class="col-item">
+        <h3>動詞・助動詞の対称体系</h3>
+        <ul class="clean-list">
+          <li><strong>現在⇔過去対称助動詞</strong>：未来 <code>va</code> (<code>vo..van</code>) ⇔ 過去未来 <code>ibam</code> (<code>ibam..iban</code>)、完了 <code>ha</code> ⇔ <code>ava</code>、進行/状態 <code>sta</code> ⇔ <code>stava</code>、コピュラ/動作受動 <code>est</code> ⇔ <code>erat</code>、推量 <code>fi</code> (<code>-ndo fi / -tu fi</code>)。</li>
+          <li><strong>1語合成過去＆過去分詞</strong>：コア12動詞のみ不規則、他は完全規則 <code>-vi..-verunt</code>、不変化分詞 <code>-atu/-etu/-itu</code>。</li>
+          <li><strong>法・人称不定詞</strong>：接続法は幹母音反転＋5不規則幹、条件法 <code>-ía..-íant</code>、人称不定詞 <code>-ro/-res/-re/-rmos/-rtes/-ren</code>（<code>essere/stare</code> 含む）。</li>
+        </ul>
+      </div>
+      <div class="col-item">
+        <h3>前置詞19語・機能語・代名詞</h3>
+        <ul class="clean-list">
+          <li><strong>前置詞19語（100% ACC支配）</strong>：<code>in, intro, ex, ad, da, super, sub, juxta, inter, ante, post, per, durante, usque, cum, sine, pro, de, contra</code>（すべて100%ラテン純正）。</li>
+          <li><strong>代名詞・関係詞・接続詞</strong>：強形1系統24形（<code>ego/me/meis/mai</code> 等）＋再帰 <code>se/seis/sai</code>＋事柄 <code>hoc</code>＋関係詞 <code>qui/quem/cuis/cui</code>＋従属接続詞6語（<code>que, quia, etsi, quando, dum, si</code>）。</li>
+          <li><strong>疑問・否定・談話14語</strong>：文末 <code>ne</code>・文末伝聞 <code>ke</code>・否定一致 <code>non</code>。談話マーカー <code>Salve!, Vale!, Ecce!, Claro!, Bene!, Queso, Gratias!, Scusa!, Allora, Dunque, Tamen</code> 等。</li>
+        </ul>
+      </div>
+      <div class="col-item">
+        <h3>3層語彙モデル（Tier 1〜3）</h3>
+        <ul class="clean-list">
+          <li><strong>Tier 1（固有保護）</strong>：人名・地名・商標（<code>Tanaka, Tokyo, iPhone</code>）は大文字原綴を無変化保護し、NP左端に <code>pe</code>（前置詞直後は抑制）・<code>a</code>・<code>de</code> を前置（<code>pe novum iPhone</code>）。</li>
+          <li><strong>Tier 2（現代語帰化）</strong>：<code>-a</code> 終止は1F（<code>pizza, camera</code>）、その他は2M <code>-us</code>（<code>hotelus, busus, serverus, ramenus, cafeus</code>）。外来動詞は第1変化 <code>-are</code>（<code>clicare, programmare</code>）。</li>
+          <li><strong>Tier 3（生産的造語コア40語）</strong>：<code>computatrus, interrete (3M), manuphonus, intellectrus, deonerare, cafearius, aeroportus (2M), economista, programmista</code> 等。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="span-12 sec">
+    <h2>スラブ語20要素の監査結果：ロマンス純正DNAの4機能だけを v5.1 へ統合</h2>
+    <p class="measure">
+      「Aurea Romana にスラブ語的要素を入れるべきか」という問いに対し、10体のサブエージェントでスラブ語派20以上の文法要素を網羅検証した。その結果、<strong>ロマンス語としての純度と品格を守るには「スラブ語特有の異物」を却下し、スラブ語から着想を得つつ古典ラテン語・現代ロマンス語に明確な実例がある4機能だけを再起動する</strong>のが最適解と結論づけた。
+    </p>
+    <figure class="span-12">
+      <div class="fig-title">スラブ語20候補のうち、ロマンス実例に裏打ちされた4機能だけが純度を保ったまま表現力を拡張する</div>
+      <svg class="viz" viewBox="0 0 700 410" role="img" aria-label="スラブ語由来20候補のAurea Romana適合性評価チャート">
+        <line x1="250" y1="36" x2="250" y2="372" stroke="#11151C" stroke-width="1.2"/>
+        <line x1="400" y1="36" x2="400" y2="372" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="550" y1="36" x2="550" y2="372" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="650" y1="36" x2="650" y2="372" stroke="#D6DCE5" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="250" y="24" font-family="JetBrains Mono, monospace" font-size="12" fill="#4A5568" text-anchor="middle">0</text>
+        <text x="400" y="24" font-family="JetBrains Mono, monospace" font-size="12" fill="#4A5568" text-anchor="middle">50（部分適合）</text>
+        <text x="550" y="24" font-family="JetBrains Mono, monospace" font-size="12" fill="#4A5568" text-anchor="middle">85（推奨）</text>
+        <text x="650" y="24" font-family="JetBrains Mono, monospace" font-size="12" fill="#4A5568" text-anchor="middle">100</text>
+        <g class="hover-group">
+          <title>与格経験者＋Licet/Necesse est：ラテン語 mihi placet・ルーマニア語 mi-e frig に完全実例あり（v5.1 採用）</title>
+          <text x="238" y="72" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#11151C" text-anchor="end">与格経験者＋非人称モダリティ</text>
+          <rect x="250" y="54" width="392" height="26" fill="#1B365D"/>
+          <text x="650" y="72" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#132847">v5.1 採用</text>
+        </g>
+        <g class="hover-group">
+          <title>3分類不定相関表（-dam / -piam / -libet）：古典ラテン語 quidam/quispiam/quilibet 直系（v5.1 採用）</title>
+          <text x="238" y="124" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#11151C" text-anchor="end">3分類不定相関表 (-dam/-piam/-libet)</text>
+          <rect x="250" y="106" width="384" height="26" fill="#1B365D"/>
+          <text x="642" y="124" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#132847">v5.1 採用</text>
+        </g>
+        <g class="hover-group">
+          <title>Aktionsart 5接頭辞（sub-/ex-/per-/re-/super-）：古典ラテン語 subridere/perlegere 直系（v5.1 採用）</title>
+          <text x="238" y="176" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#11151C" text-anchor="end">Aktionsart 5接頭辞 (sub-/per- 等)</text>
+          <rect x="250" y="158" width="368" height="26" fill="#1B365D"/>
+          <text x="626" y="176" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#132847">v5.1 採用</text>
+        </g>
+        <g class="hover-group">
+          <title>存在否定の属格統合（Aquis non ihabet）：仏 Il n'y a pas d'eau＋古典 Nihil aquae est と一致（v5.1 採用）</title>
+          <text x="238" y="228" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#11151C" text-anchor="end">存在否定の属格統合 (non ihabet)</text>
+          <rect x="250" y="210" width="352" height="26" fill="#1B365D"/>
+          <text x="610" y="228" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="#132847">v5.1 採用</text>
+        </g>
+        <g class="hover-group">
+          <title>焦点疑問小辞 li・文末驚愕小辞 ek!：無衝突だが非ロマンス色が強く本流から分離</title>
+          <text x="238" y="280" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#2C3440" text-anchor="end">焦点疑問 li・文末驚愕 ek!</text>
+          <rect x="250" y="262" width="212" height="26" fill="#7D8FA3"/>
+          <text x="470" y="280" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#4A5568">東方方言ブランチ送り</text>
+        </g>
+        <g class="hover-group">
+          <title>完了体ペア強制・ゼロコピュラ・有生ACC=GEN・双数・具格新設・所有形容詞・フル2P連鎖・-tu一致：v5.0を破壊</title>
+          <text x="238" y="332" font-family="Noto Sans JP, sans-serif" font-size="13" fill="#641621" text-anchor="end">ゼロコピュラ・双数・完了体強制等 (10件)</text>
+          <rect x="250" y="314" width="60" height="26" fill="#7A1F2B"/>
+          <text x="318" y="332" font-family="Noto Sans JP, sans-serif" font-size="13" font-weight="700" fill="#641621">絶対却下（致命的衝突）</text>
+        </g>
+        <text x="450" y="398" font-family="Noto Sans JP, sans-serif" font-size="12" fill="#4A5568" text-anchor="middle">Aurea Romana 理念適合スコア（ロマンス純正度 × 衝突ゼロ × 表現力寄与の定性評価）</text>
+      </svg>
+      <figcaption>評価基準：既存パラダイムとの同形・統語衝突の有無、古典ラテン語・現代ロマンス諸語における歴史的実例の有無、暗記コスト対効果の3軸。</figcaption>
+    </figure>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>カテゴリ・機能</th><th>判定</th><th>ラテン・ロマンス実例 / 却下根拠</th><th>v5.1 実装例</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>与格経験者＋非人称モダリティ</strong></td><td class="tag-ok">v5.1 採用</td><td>羅 <em>mihi bene est / licet / necesse est</em>、羅馬尼亜 <em>mi-e frig / mi-e dor</em>、西 <em>me apetece</em>、伊 <em>mi piace</em>。</td><td><code>Mai frigidus est.</code> / <code>Eui dormire se volet.</code> / <code>Hic fumare non licet.</code></td></tr>
+          <tr><td><strong>3分類不定相関表</strong></td><td class="tag-ok">v5.1 採用</td><td>羅 <em>quidam</em>（話者既知）/ <em>quispiam</em>（話者未知）/ <em>quilibet</em>（任意）の完全規則復活。</td><td><code>Quisdam</code> / <code>Quispiam</code> / <code>Quislibet</code>（6軸×3接尾辞）</td></tr>
+          <tr><td><strong>Aktionsart 5接頭辞</strong></td><td class="tag-ok">v5.1 採用</td><td>羅 <em>subridere</em>（伊 <em>sorridere</em>）、<em>exclamare</em>、<em>perlegere</em>、<em>rescribere</em>、<em>superabundare</em>。</td><td><code>sub- / ex- / per- / re- / super-</code>（非同化・1動詞1接頭辞）</td></tr>
+          <tr><td><strong>前方分離・適用態交替 (<code>A [P-V]</code> ⇄ <code>[P A] V</code>)</strong></td><td class="tag-ok">v5.1 採用</td><td>古典黄金期（前1世紀）の <em>flumen transire</em> ⇄ <em>trans flumen ire</em>・<em>periculum subire</em> ⇄ <em>sub tectum ire</em> を全前置詞ACC統一で純化（<code>re-</code> は非分離）。</td><td><code>Flumen transit.</code>（横断完遂）⇄ <code>Trans flumen it.</code>（空間経路） / <code>Legem derogat.</code> ⇄ <code>De legem rogat.</code></td></tr>
+          <tr><td><strong>存在否定の属格統合</strong></td><td class="tag-ok">v5.1 採用</td><td>仏 <em>Il n'y a pas d'eau</em>＋羅 <em>Nihil aquae est</em>。部分属格 <code>-is</code> をゼロ量へ拡張（Tier 1除外）。</td><td><code>Aquam ihabet.</code> → <code>Aquis non ihabet.</code></td></tr>
+          <tr><td><strong>焦点疑問 <code>li</code>・驚愕 <code>ek!</code></strong></td><td class="tag-no">本流見送り</td><td>衝突はゼロだが非ロマンス色が強い。本流では動詞直前フォーカス語順と <code>Ecce!</code> で代替。</td><td>東方方言 <em>Aurea Romana Orientalis</em> 用オプションとして分離</td></tr>
+          <tr><td><strong>地雷10項目</strong>（ゼロコピュラ・双数・完了体ペア強制・有生ACC=GEN・具格新設・フル2P連鎖・所有形容詞・<code>-tu</code>一致・他動詞<code>-no/-to</code>・数詞格支配）</td><td class="tag-no">絶対却下</td><td>ゼロ主語×裸名詞化禁止の崩壊、全パラダイム1.5倍膨張、Tier 1保護破壊、TMA右枝分かれの分断を招く。</td><td><code>est/sta</code>・<code>ut + ACC</code>・<code>ambo/amba</code>・<code>se + V</code> で代替</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="full-band">
+    <h2>長文スタイルガイドと実演サンプル（v5.0〜v5.1 フル稼働）</h2>
+    <p class="measure">Aurea Romana は日常会話の軽快さと古典散文の論理密度を両立する。長文執筆では以下の5大技法を標準指針とする。</p>
+    <ol class="craft-list">
+      <li><strong>情報構造（Topic＝文頭、Focus＝動詞直前）</strong>：既出の話題を文頭に置き、新情報・対比の核（1句のみ）を動詞直前へ配置。主語焦点は OSV 倒置、行為対比は文頭動詞コピー強調（<code>Currere, ego currevi!</code>）を使う。</li>
+      <li><strong>アスペクト遠近法</strong>：背景・情景は未完了過去 <code>-bam</code>、物語を駆動する出来事の連鎖は1語合成過去、現在の帰結は完了 <code>-tu ha</code>・状態受動 <code>-tu sta</code> で3層に描き分ける。</li>
+      <li><strong>従属節の軽量化</strong>：条件（<code>si</code>）・譲歩（<code>etsi</code>）・因果（<code>quia</code>）のみ接続詞6語を使い、時間前後（<code>ante/post</code>）・目的（<code>pro</code>）・付帯否定（<code>sine</code>）は人称不定詞（<code>-ro..-ren</code>）へ圧縮する。</li>
+      <li><strong>柔軟 SOV ＆ 重い要素の右外置（Flexible SOV &amp; Heavy Extraposition）</strong>：短文・日常会話は無標 SOV で締めつつ、4格明示の恩恵を活かして<strong>重い前置詞句（<code>V + PP</code>）・並列列挙・6語以上の長大関係節・<code>que</code> 補文</strong>は主節動詞の右へ外置する（カエサル実戦型運用）。長大関係節では先行詞に前方照応指示詞 <code>ille</code>（格一致）を冠して照応を一意に確定する。</li>
+      <li><strong>指示の完全分離</strong>：同一主語は徹底してゼロ主語（Ø）で繋ぎ、交代時のみ明示。所有は <code>seis</code>（自分）vs <code>eis</code>（他人）、談話距離は <code>iste / ipse / ille</code>、命題全体は <code>hoc</code> に分離する。</li>
+    </ol>
+    <div class="cols-2">
+      <div class="col-item">
+        <h3>実演サンプル1：v5.1 現代日常会話（純正4機能フル稼働）</h3>
+        <div class="dialogue">
+          <div class="dl-line"><span class="dl-speaker">A</span><span class="lat">Salve! Mai hodie frigidus est, et dormire se volet... In isto cafearium calidis cafeis ihabet ne?</span><span class="dl-ja">やあ！今日は寒くて、なんだか眠くなってきちゃった…このカフェに温かいコーヒーは少しあるかな？（与格経験者・非意志的欲求・部分属格）</span></div>
+          <div class="dl-line"><span class="dl-speaker">B</span><span class="lat">Scusa, nunc cafeis non ihabet! Quispiam totum cafeum de perbibere venit ke.</span><span class="dl-ja">ごめん、いまコーヒーが一滴もないんだって！誰か［正体不明］がたった今全部飲み干したばかりらしいよ。（存在否定属格・話者未知不定・<code>per-</code>＋近接過去＋伝聞 <code>ke</code>）</span></div>
+          <div class="dl-line"><span class="dl-speaker">A</span><span class="lat">Veremente? Quisdam mai dixit que hic bonus cafeus semper ihabet! Allora, hic subdormire licet ne?</span><span class="dl-ja">本当に？ある人［誰かは伏せる］が、ここにはいつもおいしいコーヒーがあるって言ってたのに！じゃあ、ここでちょっとうたた寝してもいい？（話者既知不定・<code>sub-</code>・非人称許可）</span></div>
+          <div class="dl-line"><span class="dl-speaker">B</span><span class="lat">Haha, hic dormire non licet, sed quislibet in parco juxta pausam facere potet. Tu heri superlaboratu fi!</span><span class="dl-ja">はは、ここで寝るのはダメだけど、隣の公園なら誰でも休憩できるよ。君、昨日働き過ぎたんだろうな！（一般禁止・任意不定・<code>super-</code>＋過去推量 <code>-tu fi</code>）</span></div>
+        </div>
+      </div>
+      <div class="col-item">
+        <h3>実演サンプル2：長文エッセイ（<em>De nova urbis memoria</em>・約195語）</h3>
+        <div class="essay-lat">
+          Pluebat, ventus frigidus per longas vias flabat, et parvus cafearius iam clausu stabat. In ipso noctis silentio, Marcus ante seis antiquum computatrum sedebat et veterem epistulam legendo seguit. Subito manuphonus sonavit, screenum illuminavit, et novum nuntium da Iulia monstravit. Illa ad aeroportum ire ibat, sed propter gravam tempestatem in stationem manere debuit.<br><br>
+          Post ipsum nuntium legere, Marcus statim surrexit, clausam portam aperuit et intro noctem cucurrit. Curreret? Immo: currere, is vere cucurrit! Pro pe Iulia ante mediam noctem videre, sine breva pausa facere, per omnas vias ad stationem festinavit. Ibi multos fessos viatores ihabebat, et illa amica in angulo sedebat, quam Marcus post tres longos annos sine uno verbo diceren iterum vidit.<br><br>
+          Iulia seis librum clausit, sed eis epistulam in manu servavit. Hoc Marcum valde movit. "Etsi tempus plus brevus quam nosor spes est, te hic essere bonus est," is dixit. Hodie antiqua tristitia fractu sta, quia nova memoria inter eos natu ha, et ei cras simul per novam urbem ambulando stare van.
+        </div>
+        <p class="essay-ja"><strong>日本語訳：</strong>雨が降り、冷たい風が長い通りを吹き抜け、小さなカフェはすでに閉まった状態だった。その夜の静寂の中、マルクスは自分の古いPCの前に座り、古い手紙を読み続けていた。突然スマホが鳴り、画面が光り、ユリアからの新しいメッセージを表示した。彼女は空港へ行くつもりだったが、激しい嵐のせいで駅に留まらなければならなかったのだ。そのメッセージを読んだ後、マルクスはすぐに立ち上がり、閉まった扉を開け、夜の中へと駆け出した。走ったかだって？いや、走ることにかけては、彼は本当に全力で走ったのだ！真夜中前にユリアに会うため、短い休憩も取らず、あらゆる通りを抜けて駅へ急いだ。そこには大勢の疲れた旅人たちがおり、隅にはあの友人が座っていた——マルクスが3年もの長い歳月のあいだ一言も交わさずにいて、いま再び目にしたその友人が。ユリアは自分の本を閉じたが、彼の手紙は手の中に残していた。このことがマルクスを深く動かした。「時間は私たちの希望より短いけれど、君がここにいてくれることは良いことだ」と彼は言った。今日、古い悲しみは打ち砕かれた状態にある。二人の間に新しい記憶が生まれたからだ。そして明日、二人は一緒に新しい街を歩き続けていることだろう。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="span-12">
+    <div class="pull-quote">
+      <blockquote>「他語族の珍しい機能を集めるのではなく、ラテン語OSとロマンスUIの衝突をゼロに磨き上げたとき、新古典ロマンス語は最も鋭く、最も美しくなる。」</blockquote>
+      <p>Aurea Romana v5.1 設計総括 — 2026年12月15日</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
