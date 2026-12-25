@@ -1,17 +1,17 @@
-# Aurea Romana v8.0 GA 全110文ベンチマーク正本（学術実証基盤・ゼロ衝突24枠・110/110冪等）
+# Aurea Romana v9.0 GA 全110文ベンチマーク正本（Pan-Romance Dialectica・案A完全刷新・ゼロ衝突24枠・110/110冪等）
 
-本書は、[AUREA_SPECIFICATION.md](AUREA_SPECIFICATION.md)（`v8.0.0-GA-EmpiricalFoundations`）および [grammar_engine.py](grammar_engine.py) / [cataclysmic_latin_grammar_lab.html](../docs/cataclysmic_latin_grammar_lab.html) と **100% 機械一致し、かつ全110文で `T(T(x)) == T(x)` 冪等性および [aurea_morph_analyzer.py](aurea_morph_analyzer.py) 100% LR(1) ラウンドトリップ解析を満たす全110文ベンチマーク正本** である。
+本書は、[AUREA_SPECIFICATION.md](AUREA_SPECIFICATION.md)（`v9.0.0-GA-PanRomanceDialectica`）および [grammar_engine.py](grammar_engine.py) / [cataclysmic_latin_grammar_lab.html](../docs/cataclysmic_latin_grammar_lab.html) と **100% 機械一致し、かつ全110文で `T(T(x)) == T(x)` 冪等性および [aurea_morph_analyzer.py](aurea_morph_analyzer.py) 100% LR(1) ラウンドトリップ解析を満たす全110文ベンチマーク正本** である。
 
 - **文字表記**: 純ASCII 23字（鋭アクセント `´`・マクロン廃止、T1固有名/頭字語のみ原綴パススルー）。
 - **発音・強勢**: Ramist 古典復元音 × 現代 `v=[v]` × ハイブリッド滑音（非強勢 `i+V=[jV]`）× 二重母音5種（`ae/oe/au/ui/ei=[ei̯]`）× `eu` 原則2音節 × `ill/ist` 決定論連音 × イタリア語方式 penultimo（辞書古典倒数第3強勢＆条件法 `-ia` 形態強勢保持）× 屈折固有名 `[Base]suf`。
-- **非破壊継承**: パート 1〜4（`#01`–`#90`）は v7.0 GA 確定出力を 100% そのまま維持し、パート 5（`#91`–`#110`）に v8.0 GA 学術実証・統語精密化・PREMOVE 他動化 `-bile`・Aurea Technica 造語3ルート検証用の 20 文を追加する。
-- **#31 古典慣用引用注記**: v7.0/v8.0 GA の不規則合成過去10語純化（現在＝過去衝突ゼロ）に従い規則形 `Venivi, vidi, vici.` を正式出力とする（カエサル古典慣用引用句としての `Veni, vidi, vici.` は別注記）。
+- **継承と刷新**: パート 1〜4（`#01`–`#90`）は v7.0/v8.0 GA 基盤を継承しつつ v9.0 Plan A 完全刷新（`#22 Cane`, `#81 Conforme`, `#89 como cive`）を反映し、パート 5（`#91`–`#110`）に学術実証・統語精密化・PREMOVE 他動化 `-bile`・Aurea Technica 造語3ルート・前置2語属格（`#110 Bonis regis filius`）検証用の 20 文を収録する。
+- **#31 古典慣用引用注記**: v7.0–v9.0 GA の不規則合成過去10語純化（現在＝過去衝突ゼロ）に従い規則形 `Venivi, vidi, vici.` を正式出力とする（カエサル古典慣用引用句としての `Veni, vidi, vici.` は別注記）。
 
 ---
 
 ## パート 1：基礎古典 30文（`#01`–`#30`）
 
-| # | 日本語訳 | Latin 原入力 | v8.0 GA 確定出力（v7.0互換・純ASCII 23字） | IPA（Ramist / penultimo） | 監査修正ポイント |
+| # | 日本語訳 | Latin 原入力 | v9.0 GA 確定出力（Plan A刷新・純ASCII 23字） | IPA（Ramist / penultimo） | 監査修正ポイント |
 |---|---|---|---|---|---|
 | **01** | 少年は本を読む | `Puer librum legit.` | `Puer librum legit.` | `/ˈpu.er ˈli.brum ˈle.ɡit./` | SOV・純正4格 |
 | **02** | 少女は水を飲む | `Puella aquam bibit.` | `Puella aquam bibit.` | `/pu.ˈel.la ˈa.kʷam ˈbi.bit./` | 部分属格廃止・現在形3単 |
@@ -34,7 +34,7 @@
 | **19** | 君はワインを飲む | `Tu vinum bibis.` | `Vinum bibis.` | `/ˈvi.num ˈbi.bis./` | ゼロ主語・現在形2単 |
 | **20** | 私たちは平和を求める | `Nos pacem quaerimus.` | `Pacem quaeremos.` | `/ˈpa.kem kʷae̯.ˈre.mos./` | ゼロ主語・1複-mos・復元音[k] |
 | **21** | 君たちは王の声を聞く | `Vos regis vocem auditis.` | `Regis vocem audites.` | `/ˈre.ɡis ˈvo.kem au̯.ˈdi.tes./` | ゼロ主語・2複-tes・誤訳修正 |
-| **22** | 犬は肉を食べる | `Canis carnem edit.` | `Canis carnem edit.` | `/ˈka.nis ˈkar.nem ˈe.dit./` | 部分属格廃止→ACC |
+| **22** | 犬は肉を食べる | `Canis carnem edit.` | `Cane carnem edit.` | `/ˈka.ne ˈkar.nem ˈe.dit./` | 案A第3単主格(-e)・部分属格廃止→ACC |
 | **23** | 人は家の中にいる | `Homo est in domo.` | `Homo in domo sta.` | `/ˈho.mo in ˈdo.mo sta./` | 空間静止 in+DAT・第4→第2M |
 | **24** | 少年は本を読み終えていた | `Puer librum legerat.` | `Puer librum lectu hava.` | `/ˈpu.er ˈli.brum ˈlek.tu ˈha.va./` | 過去完了 -u hava (h保持) |
 | **25** | 少女は歌いそして踊る | `Puella cantat et saltat.` | `Puella cantat et saltat.` | `/pu.ˈel.la ˈkan.tat et ˈsal.tat./` | 等位接続 |
@@ -48,7 +48,7 @@
 
 ## パート 2：日常・名言 20文（`#31`–`#50`）
 
-| # | 日本語訳 | Latin 原入力 | v8.0 GA 確定出力（v7.0互換・純ASCII 23字） | IPA（Ramist / penultimo） | 監査修正ポイント |
+| # | 日本語訳 | Latin 原入力 | v9.0 GA 確定出力（Plan A刷新・純ASCII 23字） | IPA（Ramist / penultimo） | 監査修正ポイント |
 |---|---|---|---|---|---|
 | **31** | 来た、見た、勝った | `Veni, vidi, vici.` | `Venivi, vidi, vici.` | `/ve.ˈni.vi, ˈvi.di, ˈvi.ki./` | 不規則過去10語純化(venivi)（※古典慣用引用: *Veni, vidi, vici.*） |
 | **32** | 風立ちぬ | `Ventus se levat.` | `Ventus se levat.` | `/ˈven.tus se ˈle.vat./` | 再帰中動態 |
@@ -75,7 +75,7 @@
 
 ## パート 3：高度構文 20文（`#51`–`#70`）
 
-| # | 日本語訳 | Latin 原入力 | v8.0 GA 確定出力（v7.0互換・純ASCII 23字） | IPA（Ramist / penultimo） | 監査修正ポイント |
+| # | 日本語訳 | Latin 原入力 | v9.0 GA 確定出力（Plan A刷新・純ASCII 23字） | IPA（Ramist / penultimo） | 監査修正ポイント |
 |---|---|---|---|---|---|
 | **51** | 私の新しいPCはあなたのより速い | `Meus novus computator plus rapidus quam tuus est.` | `Meus novus computator plus rapidus quam tuus est.` | `/ˈme.us ˈno.vus kom.pu.ˈta.tor plus ˈra.pi.dus kʷam ˈtu.us est./` | 所有詞A類屈折統一・ille-tuo廃止 |
 | **52** | 彼女は静かに、そして上手に話す | `Ea quiete et bene loquitur.` | `El quietamente et bene loquit.` | `/el kʷi.e.ta.ˈmen.te et ˈbe.ne ˈlo.kʷit./` | 性中立el・デポネント能動化 |
@@ -102,7 +102,7 @@
 
 ## パート 4：モジュール改訂・レジスター 20文（`#71`–`#90`）
 
-| # | 日本語訳 | Latin 原入力 | v8.0 GA 確定出力（v7.0互換・純ASCII 23字） | IPA（Ramist / penultimo） | 監査修正ポイント |
+| # | 日本語訳 | Latin 原入力 | v9.0 GA 確定出力（Plan A刷新・純ASCII 23字） | IPA（Ramist / penultimo） | 監査修正ポイント |
 |---|---|---|---|---|---|
 | **71** | 今日は寒くて、なんだか眠くなってきた | `Hodie frigus sentio, et dormire volo.` | `Hodie frigum sentio, et dormire volo.` | `/ˈho.dje ˈfri.ɡum ˈsen.tjo, et dor.ˈmi.re ˈvo.lo./` | 旧第3中性 frigus→frigum |
 | **72** | ごめん、いま水が一滴もないんだ！ | `Scusa, nunc aquam non habet!` | `Scusa, nunc aquam non i ha!` | `/ˈsku.sa, nunk ˈa.kʷam non i ha!/` | 存在 non i ha+ACC(ihabet廃止) |
@@ -114,7 +114,7 @@
 | **78** | 彼女は空港へ行くつもりだった | `Ea ad aeroportum ire volebat.` | `El ad aeroportum ire volebat.` | `/el ad ae̯.ro.ˈpor.tum ˈi.re vo.ˈle.bat./` | 過去意図 ire volebat(ibam廃止) |
 | **79** | 私はそれをもう知っている、君がここにいるのは良いことだ | `Ego hoc iam scio, et bonum est te hic esse.` | `Hoc jam scio, et bonus est que tu hic es.` | `/hok jam ˈski.o, et ˈbo.nus est kʷe tu hik es./` | 命題主語男性単数bonus・j統一 |
 | **80** | 走ることにかけては、私は本当に走ったんだ！ | `De currere, vere ego cucurri!` | `De currere, veramente currevi!` | `/de ˈkur.re.re, ve.ra.ˈmen.te kur.ˈre.vi!/` | 左端de+Inf・veramente正規化 |
-| **81** | 新しい基準に従って私たちは働く | `Secundum normam novam nos laboramus.` | `Secundum normam novam laboramos.` | `/se.ˈkun.dum ˈnor.mam ˈno.vam la.bo.ˈra.mos./` | 前置詞21語・ゼロ主語・一致 |
+| **81** | 新しい基準に従って私たちは働く | `Secundum normam novam nos laboramus.` | `Conforme normam novam laboramos.` | `/kon.ˈfor.me ˈnor.mam ˈno.vam la.bo.ˈra.mos./` | 前置詞21語(conforme)・ゼロ主語・一致 |
 | **82** | 王は管理者に許可を与え、気を配り続ける | `Rex administratori licentiam dat et curam tenet.` | `Rex administratorei licentiam dat et curam habet.` | `/reks ad.mi.nis.tra.ˈto.rei̯ li.ˈken.tjam dat et ˈku.ram ˈha.bet./` | 案A第3DAT.SG -ei・軽動詞3種 |
 | **83** | 昨日、私は美味しい冷たいコーヒーを飲んだ | `Heri ego bonum cafeum frigidum bibi.` | `Heri bonum cafeum frigidum bibevi.` | `/ˈhe.ri ˈbo.num ka.ˈfe.um ˈfri.ɡi.dum bi.ˈbe.vi./` | 規則過去bibevi・eu2音節 |
 | **84** | ごめん、もう一度言って；今わかった、助かる！ | `Scusa, repete, quaeso; nunc intellexi, gratias!` | `Scusa, repete, quaeso; nunc intellectu ho, gratias!` | `/ˈsku.sa, ˈre.pe.te, ˈkʷae̯.so; nunk in.tel.ˈlek.tu ho, ˈɡra.tjas!/` | 修復層・現在関連完了 |
@@ -122,14 +122,14 @@
 | **86** | 明快な技術基準が有効だ；ゆえにバグを遅滞なく修正する | `Clara norma technica valet; ergo bugum statim emendamus.` | `Clara norma tecnica valet; ergo bugum statim emendamos.` | `/ˈkla.ra ˈnor.ma ˈtek.ni.ka ˈva.let; ˈer.ɡo ˈbu.ɡum ˈsta.tim e.men.ˈda.mos./` | ch→c・ergo一本化・積極同化bugum |
 | **87** | あの1台を除いて、すべてのサーバが稼働している | `Omnes serveri laborant, praeter illum unum.` | `Omni serveri laborant, salvo illunum.` | `/ˈom.ni ser.ˈve.ri la.ˈbo.rant, ˈsal.vo il.ˈlu.num./` | B類形容詞NOM.PL -i・salvo illunum |
 | **88** | 作業が完了しない限り、私は休憩を取らない | `Ego pausam non facio, nisi opus completum est.` | `Pausam non facio, si opus completus non sta.` | `/ˈpau̯.sam non ˈfa.kjo, si ˈo.pus kom.ˈple.tus non sta./` | nisi→si..non・状態受動sta |
-| **89** | 人間は市民としての資格において法を守る；したがって平和が保たれる | `Homo tamquam civis legem observat; proinde pax manet.` | `Homo como civis legem observat; ergo pax manet.` | `/ˈho.mo ˈko.mo ˈki.vis ˈle.ɡem ob.ˈser.vat; ˈer.ɡo paks ˈma.net./` | 役割como一致・ergo一本化 |
+| **89** | 人間は市民としての資格において法を守る；したがって平和が保たれる | `Homo tamquam civis legem observat; proinde pax manet.` | `Homo como cive legem observat; ergo pax manet.` | `/ˈho.mo ˈko.mo ˈki.ve ˈle.ɡem ob.ˈser.vat; ˈer.ɡo paks ˈma.net./` | 役割como一致・第3単主格(-e)・ergo一本化 |
 | **90** | じゃあ、対応済みだよ！喜んで君を手伝うつもりだ | `Allora, factum! Cum gaudio te adjuvare volo.` | `Allora, factu! Cum gustum te adjuvare volo.` | `/al.ˈlo.ra, ˈfak.tu! kum ˈɡus.tum te a.dju.ˈva.re ˈvo.lo./` | 不変化factu!・cum gustum(ACC) |
 
 ---
 
-## パート 5：学術実証・v8.0 拡張 20文（`#91`–`#110`）
+## パート 5：学術実証・v8.0/v9.0 拡張 20文（`#91`–`#110`）
 
-| # | 日本語訳 | Latin 原入力 | v8.0 GA 確定出力（学術実証基盤・純ASCII 23字） | IPA（Ramist / penultimo） | 学術根拠・監査ポイント |
+| # | 日本語訳 | Latin 原入力 | v9.0 GA 確定出力（学術実証・Plan A刷新・純ASCII 23字） | IPA（Ramist / penultimo） | 学術根拠・監査ポイント |
 |---|---|---|---|---|---|
 | **91** | 扉はひとりでに開く | `Porta sua sponte aperitur.` | `Porta spontaneamente se aperit.` | `/ˈpor.ta spon.ta.ne.a.ˈmen.te se a.ˈpe.rit./` | 反使役se(内的自発・Ongenae2026) |
 | **92** | 扉は風によって開けられた | `Porta vento aperta est.` | `Porta per ventum aperta fuit.` | `/ˈpor.ta per ˈven.tum a.ˈper.ta ˈfu.it./` | 外的Force受動per+ACC(Ongenae2026) |
@@ -150,4 +150,4 @@
 | **107** | 恐れているというわけではなく、迅速に作業しているのだ | `Non est quod timeam, sed celeriter laboro.` | `Non est que timeo, sed celeremente laboro.` | `/non est kʷe ˈti.me.o, sed ke.le.re.ˈmen.te la.ˈbo.ro./` | 推論否定コピュラ non est que+直説法 |
 | **108** | 机の上に本が置かれており、ここには多くの水がある | `In mensa liber est, et hic multa aqua est.` | `In mensei liber sta, et hic multam aquam i ha.` | `/in ˈmen.sei̯ ˈli.ber sta, et hik ˈmul.tam ˈa.kʷam i ha./` | 場所文sta vs 存在文i ha+ACC最小対 |
 | **109** | 少年は今まさに手紙を書いている | `Puer nunc epistulam scribit.` | `Nunc puer epistulam scribendo sta.` | `/nunk ˈpu.er e.ˈpis.tu.lam skri.ˈben.do sta./` | 進行相 -ndo sta純粋進行(Vangaever2019) |
-| **110** | 善良な王の息子は冷たい手で水を飲む | `Filius boni regis aquam frigida manu bibit.` | `Filius bonis regis cum manum frigidum aquam bibit.` | `/ˈfi.ljus ˈbo.nis ˈre.ɡis kum ˈma.num ˈfri.ɡi.dum ˈa.kʷam ˈbi.bit./` | ロマンス安定コア語＋案A4格総合(Uban2026) |
+| **110** | 善良な王の息子は冷たい手で水を飲む | `Filius boni regis aquam frigida manu bibit.` | `Bonis regis filius cum manum frigidum aquam bibit.` | `/ˈbo.nis ˈre.ɡis ˈfi.ljus kum ˈma.num ˈfri.ɡi.dum ˈa.kʷam ˈbi.bit./` | ロマンス安定コア語＋2語属格前置＋案A4格総合(Uban2026) |

@@ -720,7 +720,7 @@ def verify_gate5_gf_and_backoff_analyzer() -> None:
 
 def main() -> int:
     ssot = json.loads((CATACLYSM_DIR / "aurea_spec_data.json").read_text(encoding="utf-8"))
-    assert ssot["version"].startswith(("8.0.0", "9.0.0")), f"Unexpected SSOT version: {ssot['version']}"
+    assert ssot["version"] == "9.0.0-GA-PanRomanceDialectica", f"Unexpected SSOT version: {ssot['version']}"
     verify_gate1_kodner_tolerance(ssot)
     verify_gate2_derivational_entropy_and_premove(ssot)
     verify_gate3_plan_a_zero_collision_and_metasyncretism(ssot)

@@ -72,7 +72,7 @@ _O_FINAL_PROPER_BASES: Set[str] = {
 _KNOWN_PROPER_BASES: Set[str] = {
     "washington", "python", "london", "canon", "boston", "berlin",
     "paris", "madrid", "dublin", "lisbon", "newton", "clinton", "amazon",
-    "shinjuku",
+    "shinjuku", "suzuki", "claude", "kobe", "kyushu",
 }
 _KNOWN_PROPER_SURFACES: Set[str] = {
     "sato", "satonem", "satonis", "satonei",
@@ -86,9 +86,19 @@ _DECL3_DEFAULT_STEMS: Dict[str, str] = {
     "lux": "luc", "cor": "cord", "urbs": "urb", "miles": "milit",
     "homo": "homin", "pater": "patr", "mater": "matr", "frater": "fratr",
     "soror": "soror", "nomen": "nomin", "flumen": "flumin", "examen": "examin",
-    "civis": "civ", "dies": "di", "res": "r", "interrete": "interret",
+    "civis": "civ", "cive": "civ",
+    "dies": "di", "die": "di",
+    "res": "r", "re": "r",
+    "species": "speci", "specie": "speci",
+    "facies": "faci", "facie": "faci",
+    "interfacies": "interfaci", "interfacie": "interfaci",
+    "series": "seri", "serie": "seri",
+    "fides": "fid", "fide": "fid",
+    "interrete": "interret",
     "solutio": "solution", "statio": "station", "veritas": "veritat",
-    "caro": "carn", "panis": "pan", "avis": "av", "ovis": "ov", "hostis": "host",
+    "caro": "carn", "panis": "pan", "pane": "pan",
+    "canis": "can", "cane": "can",
+    "avis": "av", "ovis": "ov", "hostis": "host", "hoste": "host",
 }
 _DECL2_PERSONAL_FEM_PAIRS: Set[str] = {"fili", "amic", "serv", "domin"}
 
@@ -259,16 +269,16 @@ def _is_acronym_or_mixed(surface: str) -> bool:
 
 
 def inflect_proper(base: str) -> Dict[str, str]:
-    """Synthesize all 4 cases for a proper noun or acronym (Aurea v8.0 hybrid / DOOM3 rules)."""
+    """Synthesize all 4 cases for a proper noun or acronym (Aurea v9.0 hybrid / DOOM3 rules)."""
     clean = _STRIP_HYPH_CASE_RE.sub("", base)
-    if _is_acronym_or_mixed(clean):
+    lo = clean.lower()
+    if _is_acronym_or_mixed(clean) or (lo.endswith(("i", "e", "u")) and len(clean) >= 2):
         return {
             "NOM.SG": clean,
             "ACC.SG": f"{clean}-em",
             "GEN.SG": f"{clean}-is",
             "DAT.SG": f"{clean}-ei",
         }
-    lo = clean.lower()
     if lo.endswith("a") and len(clean) >= 2:
         st = clean[:-1]
         return {"NOM.SG": clean, "ACC.SG": st + "am", "GEN.SG": st + "is", "DAT.SG": st + "ei"}
@@ -868,12 +878,14 @@ class AureaMorphAnalyzer:
         # Subordinators (strict 7) & Coordinators & Role marker & Negation
         for c in self.ssot["subordinators_7"]:
             self._add_closed(c, c, "CONJ", "SUBORD")
+        self._add_closed("quasi", "quasi", "CONJ", "SUBORD_MANNER")
         for c in ("et", "sed", "aut", "nec", "neque", "sive"):
             self._add_closed(c, c, "CONJ", "COORD")
         self._add_closed("como", "como", "COMO", "ROLE_AGREE")
         self._add_closed("non", "non", "NEG", "LOGICAL_NOT")
         self._add_closed("i", "i", "CLIT", "EXISTENTIAL")
         self._add_closed("o", "o", "DISC", "VOC_EMPH")
+        self._add_closed("permisu", "permisus", "N", "ACC.SG", ["permis", "u"])
 
         # Locative, core, and §2.2 extra 6 adverbs (registered before discourse markers so 'bene' keeps ADV primary)
         extra_adv_6 = tuple(self.ssot.get("technica_v8", {}).get("core_adverbs_extra_6", ()))
@@ -922,7 +934,7 @@ class AureaMorphAnalyzer:
             ("lor", "lor", "POSS.INVAR"),
             ("qui", "qui", "REL/INT.NOM"), ("quem", "qui", "REL/INT.ACC"), ("cuius", "qui", "REL/INT.GEN"), ("cui", "qui", "REL/INT.DAT"),
             ("quid", "quid", "INT.NOM/ACC"), ("quando", "quando", "INT/CONJ"), ("cur", "cur", "INT.ADV"),
-            ("quante", "quante", "INT.ADV"), ("quale", "quale", "INT.ADJ"), ("quota", "quotus", "INT.ADJ.F"),
+            ("quante", "quante", "INT.ADV"), ("quota", "quotus", "INT.ADJ.F"),
             ("nemo", "nemo", "PRON.NOM.SG"), ("nihil", "nihil", "PRON.INVAR"),
             ("aliqui", "aliqui", "IND.NOM.SG"), ("aliquem", "aliqui", "IND.ACC.SG"), ("alicuius", "aliqui", "IND.GEN.SG"), ("alicui", "aliqui", "IND.DAT.SG"),
             ("aliquid", "aliquid", "IND.INVAR"),
@@ -931,6 +943,10 @@ class AureaMorphAnalyzer:
         ]
         for f, lem, ft in pron_rows:
             self._add_closed(f, lem, "PRON", ft)
+
+        # Class-B Interrogative/Relative Adjective 'quale' (full 8-cell paradigm)
+        for ft, form in inflect_adjective("quale", "B", "qual").items():
+            self._add_closed(form, "quale", "ADJ", ft, ["qual", form[4:]])
 
         # Class-A Possessives (meus, tuus, suus, noster, voster) — NO bogus *nostrus / *vostrus!
         for lem, st in (("meus", "me"), ("tuus", "tu"), ("suus", "su"), ("noster", "nostr"), ("voster", "vostr")):
@@ -1125,9 +1141,17 @@ class AureaMorphAnalyzer:
             "nomen": ("nomen", "N", "NOM.SG", "nomin"),
             "flumen": ("flumen", "N", "NOM.SG", "flumin"),
             "examen": ("examen", "N", "NOM.SG", "examin"),
-            "civis": ("civis", "N", "NOM.SG", "civ"),
-            "dies": ("dies", "N", "NOM.SG", "di"),
-            "res": ("res", "N", "NOM.SG", "r"),
+            "cive": ("civis", "N", "NOM.SG", "civ"),
+            "pane": ("panis", "N", "NOM.SG", "pan"),
+            "cane": ("canis", "N", "NOM.SG", "can"),
+            "hoste": ("hostis", "N", "NOM.SG", "host"),
+            "die": ("dies", "N", "NOM.SG", "di"),
+            "re": ("res", "N", "NOM.SG", "r"),
+            "specie": ("species", "N", "NOM.SG", "speci"),
+            "facie": ("facies", "N", "NOM.SG", "faci"),
+            "interfacie": ("interfacies", "N", "NOM.SG", "interfaci"),
+            "serie": ("series", "N", "NOM.SG", "seri"),
+            "fide": ("fides", "N", "NOM.SG", "fid"),
             "veritas": ("veritas", "N", "NOM.SG", "veritat"),
             "caro": ("caro", "N", "NOM.SG", "carn"),
             "computator": ("computator", "N", "NOM.SG", "computator"),
@@ -1140,7 +1164,7 @@ class AureaMorphAnalyzer:
         for form, (lem, pos, ft, stem) in irregular_3rd.items():
             self._add_closed(form, lem, pos, ft, [form])
             self.known_stems[stem] = (lem, pos, "3MF")
-        for st3, lem3 in (("pan", "panis"), ("av", "avis"), ("ov", "ovis"), ("host", "hostis"), ("sal", "sal")):
+        for st3, lem3 in (("av", "avis"), ("ov", "ovis"), ("sal", "sal")):
             self.known_stems.setdefault(st3, (lem3, "N", "3MF"))
 
         # 3. Common 1F nominal stems (resolves -ei/-is/-ibus accurately, e.g. #09 silvei -> silva)

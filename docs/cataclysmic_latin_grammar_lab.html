@@ -850,8 +850,8 @@ const FRENCH_BENCHMARK = 90;
 
 /* === SSOT_AUREA_DATA_START === */
 const SSOT_AUREA_DATA = {
-  "version": "8.0.0-GA-EmpiricalFoundations",
-  "description": "Single Source of Truth (SSOT) for Aurea Romana v8.0 GA (Empirical Foundations: Plan-A Zero-Collision 24-cell, Proper-Noun 4-Case Hybrid Inflection, Ongenae-2026 Anticausative 3-Way Split & Mateu-2026 No Dative-of-Agent, Kodner-2022 Tolerance Principle & Pellegrini-2026 0.0-bit Derivational Entropy, PREMOVE 3D Prefix Metadata & Transitivized -bile Whitelist, Danckaert-Schaden-2026 Zero-Article Perfect Contrast, Etsi Concessive 2-Mood Rule, Spevak/Laurs-2026 Domain Integrity & 750-Core Readability, Uban-2026 Romance Stability, GF/Backoff Morphological Analyzer, 110/110 Idempotency)",
+  "version": "9.0.0-GA-PanRomanceDialectica",
+  "description": "Single Source of Truth (SSOT) for Aurea Romana v9.0 GA (Pan-Romance Dialectica, Plan-A Clean Refresh: Zero Intra-Declension/Functional Collisions, 8 Expressive Supplements, Formal EBNF, Vowel-Final DOOM3 Proper Nouns, OOV Latin Generalization, 100% Py-JS Parity)",
   "core_irreg_perf_10": {
     "esse": "fui",
     "dare": "dedi",
@@ -948,7 +948,7 @@ const SSOT_AUREA_DATA = {
     "acc_18": [
       "ex",
       "ad",
-      "da",
+      "ab",
       "juxta",
       "inter",
       "ante",
@@ -962,7 +962,7 @@ const SSOT_AUREA_DATA = {
       "pro",
       "de",
       "contra",
-      "secundum",
+      "conforme",
       "salvo"
     ],
     "all_21": [
@@ -971,7 +971,7 @@ const SSOT_AUREA_DATA = {
       "super",
       "ex",
       "ad",
-      "da",
+      "ab",
       "juxta",
       "inter",
       "ante",
@@ -985,7 +985,7 @@ const SSOT_AUREA_DATA = {
       "pro",
       "de",
       "contra",
-      "secundum",
+      "conforme",
       "salvo"
     ],
     "inf_allowed_5": [
@@ -1262,6 +1262,35 @@ const SSOT_AUREA_DATA = {
           "Wi-Fi-em",
           "Wi-Fi-is",
           "Wi-Fi-ei"
+        ]
+      }
+    },
+    "vowel_iku_hyphen": {
+      "rule": "Romanian DOOM3 hyphenated decl3 for -i/-e/-u final proper nouns",
+      "examples": {
+        "Suzuki": [
+          "Suzuki",
+          "Suzuki-em",
+          "Suzuki-is",
+          "Suzuki-ei"
+        ],
+        "Claude": [
+          "Claude",
+          "Claude-em",
+          "Claude-is",
+          "Claude-ei"
+        ],
+        "Kobe": [
+          "Kobe",
+          "Kobe-em",
+          "Kobe-is",
+          "Kobe-ei"
+        ],
+        "Kyushu": [
+          "Kyushu",
+          "Kyushu-em",
+          "Kyushu-is",
+          "Kyushu-ei"
         ]
       }
     }
@@ -1925,7 +1954,7 @@ const SSOT_AUREA_DATA = {
       "settled": [
         "Propositus",
         "Approbatus",
-        "Reiectus",
+        "Rejectus",
         "Completus",
         "Obsolescente"
       ],
@@ -1998,7 +2027,7 @@ const SSOT_AUREA_DATA = {
     {
       "id": "secundum",
       "scene": "論理・基準",
-      "aurea": "Secundum normam novam laboramos.",
+      "aurea": "Conforme normam novam laboramos.",
       "gloss": "新しい基準に従って私たちは働く",
       "classical": "Secundum normam novam laboramus.",
       "cognates": {
@@ -2259,7 +2288,7 @@ const SSOT_AUREA_DATA = {
       "id": 22,
       "part": "classical",
       "latin": "Canis carnem edit.",
-      "aurea_v7_ga": "Canis carnem edit.",
+      "aurea_v7_ga": "Cane carnem edit.",
       "gloss": "犬は肉を食べる",
       "tag": "部分属格廃止→ACC"
     },
@@ -2731,7 +2760,7 @@ const SSOT_AUREA_DATA = {
       "id": 81,
       "part": "module",
       "latin": "Secundum normam novam nos laboramus.",
-      "aurea_v7_ga": "Secundum normam novam laboramos.",
+      "aurea_v7_ga": "Conforme normam novam laboramos.",
       "gloss": "新しい基準に従って私たちは働く",
       "tag": "前置詞21語・ゼロ主語・一致"
     },
@@ -2795,7 +2824,7 @@ const SSOT_AUREA_DATA = {
       "id": 89,
       "part": "module",
       "latin": "Homo tamquam civis legem observat; proinde pax manet.",
-      "aurea_v7_ga": "Homo como civis legem observat; ergo pax manet.",
+      "aurea_v7_ga": "Homo como cive legem observat; ergo pax manet.",
       "gloss": "人間は市民としての資格において法を守る；したがって平和が保たれる",
       "tag": "役割como一致・ergo一本化"
     },
@@ -3002,6 +3031,39 @@ const SSOT_AUREA_DATA = {
     },
     "inferential_negation": "non est que + indicative (Romance inferential construction, 2026-11-28)"
   },
+  "syntax_v9_dialectica": {
+    "coordinators_6": [
+      "et",
+      "sed",
+      "aut",
+      "nec",
+      "neque",
+      "sive"
+    ],
+    "manner_hypothetical": "quasi",
+    "polite_conditional_verbs": [
+      "proponeria",
+      "desideraria",
+      "poteria",
+      "diceria"
+    ],
+    "present_perfect_passive": "PP_A + statu ha",
+    "permission_light_verb": "permisu habere",
+    "decl3_e_normalized_nominatives": [
+      "cive",
+      "pane",
+      "cane",
+      "hoste",
+      "die",
+      "re",
+      "specie",
+      "facie",
+      "interfacie",
+      "serie",
+      "fide"
+    ],
+    "preposed_2word_genitive_fixed": true
+  },
   "technica_v8": {
     "appendix_file": "cataclysm/AUREA_TECHNICA_APPENDIX.md",
     "inference": [
@@ -3019,7 +3081,7 @@ const SSOT_AUREA_DATA = {
       "settled": [
         "Propositus",
         "Approbatus",
-        "Reiectus",
+        "Rejectus",
         "Completus",
         "Obsolescente"
       ],
@@ -3253,8 +3315,8 @@ const SSOT_AUREA_DATA = {
       "id": 110,
       "part": "empirical",
       "latin": "Filius boni regis aquam frigida manu bibit.",
-      "aurea_v7_ga": "Filius bonis regis cum manum frigidum aquam bibit.",
-      "aurea_v8_ga": "Filius bonis regis cum manum frigidum aquam bibit.",
+      "aurea_v7_ga": "Bonis regis filius cum manum frigidum aquam bibit.",
+      "aurea_v8_ga": "Bonis regis filius cum manum frigidum aquam bibit.",
       "gloss": "善良な王の息子は冷たい手で水を飲む",
       "tag": "ロマンス安定コア語＋案A4格総合(Uban2026)"
     }
@@ -3762,6 +3824,15 @@ const LEXICON = {
   "quem":{"pos":"PRON","lemma":"qui","stem":"qem","case":"acc","rel_wh":true,"animate":true},
   "cuis":{"pos":"PRON","lemma":"qui","stem":"cuis","case":"gen","rel_wh":true},
   "cui":{"pos":"PRON","lemma":"qui","stem":"cui","case":"dat","rel_wh":true},
+  "quale":{"pos":"ADJ","lemma":"quale","stem":"qual","case":"nom","gender":"m","number":"sg","b_class":true,"rel_wh":true},
+  "qualem":{"pos":"ADJ","lemma":"quale","stem":"qual","case":"acc","gender":"m","number":"sg","b_class":true,"rel_wh":true},
+  "qualis":{"pos":"ADJ","lemma":"quale","stem":"qual","case":"gen","gender":"m","number":"sg","b_class":true,"rel_wh":true},
+  "qualei":{"pos":"ADJ","lemma":"quale","stem":"qual","case":"dat","gender":"m","number":"sg","b_class":true,"rel_wh":true},
+  "quali":{"pos":"ADJ","lemma":"quale","stem":"qual","case":"nom","gender":"m","number":"pl","b_class":true,"rel_wh":true},
+  "quales":{"pos":"ADJ","lemma":"quale","stem":"qual","case":"acc","gender":"m","number":"pl","b_class":true,"rel_wh":true},
+  "qualum":{"pos":"ADJ","lemma":"quale","stem":"qual","case":"gen","gender":"m","number":"pl","b_class":true,"rel_wh":true},
+  "qualibus":{"pos":"ADJ","lemma":"quale","stem":"qual","case":"dat","gender":"m","number":"pl","b_class":true,"rel_wh":true},
+  "statu":{"pos":"V","lemma":"esse","stem":"stat","person":0,"number":"sg","tense":"pp","mood":"ind","voice":"pass_part","pp":"statu","inf":"esse"},
   "quid":{"pos":"PRON","lemma":"quid","stem":"qid","case":"acc","rel_wh":true},
   "nemo":{"pos":"PRON","lemma":"nemo","stem":"nem","case":"nom","person":3,"number":"sg","animate":true,"neg_pron":true},
   "nihil":{"pos":"PRON","lemma":"nihil","stem":"nil","case":"acc","person":3,"number":"sg","animate":false,"neg_pron":true},
@@ -3789,7 +3860,10 @@ const LEXICON = {
   "de":{"pos":"PREP","lemma":"de","stem":"de"},
   "contra":{"pos":"PREP","lemma":"contra","stem":"contr"},
   "pe":{"pos":"PREP","lemma":"pe","stem":"pe"},
+  "conforme":{"pos":"PREP","lemma":"conforme","stem":"conform"},
   "et":{"pos":"CONJ","lemma":"et","stem":"et"},
+  "aut":{"pos":"CONJ","lemma":"aut","stem":"aut"},
+  "quasi":{"pos":"CONJ","lemma":"quasi","stem":"quasi"},
   "si":{"pos":"CONJ","lemma":"si","stem":"si","conditional":true},
   "sed":{"pos":"CONJ","lemma":"sed","stem":"sed"},
   "que":{"pos":"CONJ","lemma":"que","stem":"que"},
@@ -3850,6 +3924,10 @@ const LEXICON = {
   "kenji":{"pos":"N","lemma":"kenji","stem":"kenji","case":"acc","gender":"m","number":"sg","animate":true,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
   "tokyo":{"pos":"N","lemma":"tokyo","stem":"tokyo","case":"obl","gender":"m","number":"sg","animate":false,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
   "shinjuku":{"pos":"N","lemma":"shinjuku","stem":"shinjuku","case":"obl","gender":"m","number":"sg","animate":false,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
+  "suzuki":{"pos":"N","lemma":"suzuki","stem":"suzuki","case":"obl","gender":"m","number":"sg","animate":true,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
+  "claude":{"pos":"N","lemma":"claude","stem":"claude","case":"obl","gender":"m","number":"sg","animate":true,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
+  "kobe":{"pos":"N","lemma":"kobe","stem":"kobe","case":"obl","gender":"m","number":"sg","animate":false,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
+  "kyushu":{"pos":"N","lemma":"kyushu","stem":"kyushu","case":"obl","gender":"m","number":"sg","animate":false,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
   "python":{"pos":"N","lemma":"python","stem":"python","case":"acc","gender":"m","number":"sg","animate":false,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
   "iphone":{"pos":"N","lemma":"iphone","stem":"iphone","case":"acc","gender":"m","number":"sg","animate":false,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
   "visa":{"pos":"N","lemma":"visa","stem":"visa","case":"obl","gender":"f","number":"sg","animate":false,"mass":false,"loanword":true,"bypass_phonology":true,"lex_tier":"T1"},
@@ -4140,6 +4218,10 @@ const LEXICON = {
   "operi":{"pos":"N","lemma":"opus","stem":"op","case":"dat","gender":"m","number":"sg","animate":false,"mass":false},
   "completu":{"pos":"V","lemma":"complere","stem":"complet","person":0,"number":"sg","tense":"pp","mood":"ind","voice":"pass_part","pp":"completu","inf":"complere"},
   "civis":{"pos":"N","lemma":"civis","stem":"civ","case":"nom","gender":"m","number":"sg","animate":true,"mass":false},
+  "cive":{"pos":"N","lemma":"civis","stem":"civ","case":"nom","gender":"m","number":"sg","animate":true},
+  "cane":{"pos":"N","lemma":"canis","stem":"can","case":"nom","gender":"m","number":"sg","animate":true},
+  "pane":{"pos":"N","lemma":"panis","stem":"pan","case":"nom","gender":"m","number":"sg"},
+  "hoste":{"pos":"N","lemma":"hostis","stem":"host","case":"nom","gender":"m","number":"sg","animate":true},
   "observat":{"pos":"V","lemma":"observare","stem":"observ","person":3,"number":"sg","tense":"pres","mood":"ind","voice":"act","pp":"observatu","inf":"observare"},
   "pax":{"pos":"N","lemma":"pax","stem":"pac","case":"nom","gender":"f","number":"sg","animate":false,"mass":false},
   "stat":{"pos":"V","lemma":"stare","stem":"st","person":3,"number":"sg","tense":"pres","mood":"ind","voice":"act","pp":"statu","inf":"stare"},
@@ -5723,7 +5805,7 @@ function splitAureaClauses(tokens) {
   const clauses = [];
   let current = [];
   for (const tok of tokens) {
-    if (tok.pos === "CONJ" && (tok.lemma === "et" || tok.lemma === "sed" || tok.lemma === "que")) {
+    if (tok.pos === "CONJ" && (tok.lemma === "et" || tok.lemma === "sed" || tok.lemma === "que" || tok.lemma === "quasi" || tok.lemma === "aut")) {
       clauses.push([current, tok]);
       current = [];
     } else {
@@ -6500,16 +6582,19 @@ function _aureaNounToDat(t) {
   if (lemma === "nox") return "noctei";
   if (lemma === "administrator") return "administratorei";
   if (lemma === "rex") return "regei";
-  if (lo.endsWith("ei") && lo.length > 3) return lo;
+  if ((lo.endsWith("ei") && lo.length > 3) || lo === "rei") return lo;
   if (t.gender === "f") return stem + "ei";
   if (
     t.decl === 3 ||
     lemma.endsWith("io") || lemma.endsWith("tas") || lemma.endsWith("tudo") ||
     lemma.endsWith("tor") || lemma.endsWith("x") || lemma.endsWith("or") ||
     lemma.endsWith("is") || lemma.endsWith("es") ||
-    (lo.endsWith("e") && !lo.endsWith("ae") && t.case === "abl") ||
+    (lo.endsWith("e") && !lo.endsWith("ae") && (t.case === "abl" || t.case === "nom" || t.is_unknown)) ||
     (lo.endsWith("i") && t.case === "dat" && !AUREA_DECL2_M_LEMMAS.has(lemma))
-  ) return stem + "ei";
+  ) {
+    if (lo.endsWith("e") && stem === lo && lo.length >= 2) return lo.slice(0, -1) + "ei";
+    return stem + "ei";
+  }
   return stem + "o";
 }
 
@@ -6542,7 +6627,7 @@ function _aureaIsAcronymOrMixed(surface) {
 function _aureaInflectProper(surface, targetCase) {
   const base = surface.replace(/-(em|is|ei)$/, "");
   if (targetCase === "nom") return [base, base, ""];
-  if (_aureaIsAcronymOrMixed(base)) {
+  if (_aureaIsAcronymOrMixed(base) || (/[ieu]$/.test(base.toLowerCase()) && base.length >= 2)) {
     const suf = { acc: "-em", gen: "-is", dat: "-ei" }[targetCase];
     return [base + suf, base, suf];
   }
@@ -6558,6 +6643,90 @@ function _aureaInflectProper(surface, targetCase) {
   }
   const suf = { acc: "em", gen: "is", dat: "ei" }[targetCase];
   return [base + suf, base, suf];
+}
+
+const AUREA_DECL3_E_NOM_MAP = {
+  civis: "cive",
+  panis: "pane",
+  canis: "cane",
+  hostis: "hoste",
+  dies: "die",
+  res: "re",
+  species: "specie",
+  facies: "facie",
+  interfacies: "interfacie",
+  series: "serie",
+  fides: "fide"
+};
+
+const _CL_PERF2_IRREG = {
+  vid: ["videre", "vid"], vic: ["vincere", "vinc"], fec: ["facere", "fac"],
+  dix: ["dicere", "dic"], ded: ["dare", "d"], fu: ["esse", "es"],
+  habu: ["habere", "hab"], stet: ["stare", "st"], tul: ["ferre", "fer"],
+  volu: ["volere", "vol"]
+};
+
+const _CL_PERF2_STEM_MAP = {
+  scrips: ["scribere", "scrib"], descrips: ["describere", "describ"],
+  inscrips: ["inscribere", "inscrib"], transcrips: ["transcribere", "transcrib"],
+  mis: ["mittere", "mitt"], permis: ["permittere", "permitt"],
+  admis: ["admittere", "admitt"], promis: ["promittere", "promitt"],
+  transmis: ["transmittere", "transmitt"], cep: ["capere", "cap"],
+  accep: ["accipere", "accip"], recep: ["recipere", "recip"],
+  dux: ["ducere", "duc"], trax: ["trahere", "trah"], rex: ["regere", "reg"],
+  posu: ["ponere", "pon"], cucurr: ["currere", "curr"],
+  ven: ["venire", "ven"], inven: ["invenire", "inven"], perven: ["pervenire", "perven"],
+  sens: ["sentire", "sent"], claus: ["claudere", "claud"], aperu: ["aperire", "aper"],
+  mans: ["manere", "man"], press: ["premere", "prem"], flux: ["fluere", "flu"],
+  strux: ["struere", "stru"], rup: ["rumpere", "rump"], eg: ["agere", "ag"],
+  freg: ["frangere", "frang"], cecid: ["cadere", "cad"],
+  intellex: ["intellegere", "intelleg"], colleg: ["colligere", "collig"], eleg: ["eligere", "elig"]
+};
+
+const _IRREG2_PERF_RE = /^(vid|vic|fec|dix|ded|fu|habu|stet|tul|volu)(is|ites)$/;
+const _CL_PERF2_RE = /^([a-z]{2,})isti(s?)$/;
+
+function _aureaOovPerf2(t) {
+  if (!t.is_unknown) return null;
+  const lo = t.raw;
+  const mIr = _IRREG2_PERF_RE.exec(lo);
+  if (mIr) {
+    const base = mIr[1], suf = mIr[2];
+    const [lem, pStem] = _CL_PERF2_IRREG[base];
+    return Object.assign({}, t, {
+      pos: "V", lemma: lem, inf: lem, stem: pStem,
+      tense: "perf", mood: "ind", voice: "act",
+      person: 2, number: suf === "ites" ? "pl" : "sg",
+      case: "none", already_reg_perf: true
+    });
+  }
+  const mCl = _CL_PERF2_RE.exec(lo);
+  if (!mCl) return null;
+  const base = mCl[1];
+  const num = mCl[2] === "s" ? "pl" : "sg";
+  let lem, pStem;
+  if (Object.prototype.hasOwnProperty.call(_CL_PERF2_IRREG, base)) {
+    [lem, pStem] = _CL_PERF2_IRREG[base];
+  } else if (base.endsWith("av") && base.length >= 3) {
+    pStem = base.slice(0, -2);
+    lem = pStem + "are";
+  } else if (base.endsWith("iv") && base.length >= 3) {
+    pStem = base.slice(0, -2);
+    lem = pStem + "ire";
+  } else if (Object.prototype.hasOwnProperty.call(_CL_PERF2_STEM_MAP, base)) {
+    [lem, pStem] = _CL_PERF2_STEM_MAP[base];
+  } else if (base.endsWith("u") && base.length >= 3) {
+    pStem = base.slice(0, -1);
+    lem = pStem + "ere";
+  } else {
+    pStem = base;
+    lem = base + "ere";
+  }
+  return Object.assign({}, t, {
+    pos: "V", lemma: lem, inf: lem, stem: pStem,
+    tense: "perf", mood: "ind", voice: "act",
+    person: 2, number: num, case: "none"
+  });
 }
 
 function _aureaNounToAcc(t) {
@@ -6793,6 +6962,58 @@ function apply_a01(tokens) {
       norm.push(Object.assign({}, t, { text: "serveri", lemma: "serverus", stem: "server", lex_tier: "T3" }));
       changed = true; i += 1; continue;
     }
+    if (lo === "secundum" && t.pos === "PREP") {
+      norm.push(Object.assign({}, t, { text: "conforme", lemma: "conforme", stem: "conform" }));
+      changed = true; notes.push("前置詞更新: secundum -> conforme"); i += 1; continue;
+    }
+    if (lo === "da" && t.pos === "PREP") {
+      let isImpDa = false;
+      if (t.punct || i + 1 >= work.length || ["N", "PRON", "DET", "ADJ", "NUM"].indexOf(work[i + 1].pos) === -1) {
+        isImpDa = true;
+      } else {
+        const nxtDa = work[i + 1];
+        let hasClVerb = false;
+        for (let kDa = i + 1; kDa < work.length; kDa++) {
+          const wk = work[kDa];
+          if (wk.pos === "V" || wk.pos === "AUX" || _aureaOovPerf2(wk) !== null) {
+            hasClVerb = true;
+            break;
+          }
+          if (wk.pos === "CONJ" && [
+            "et", "sed", "aut", "nec", "neque", "sive",
+            "que", "quod", "ut", "si", "quia", "quando", "dum", "etsi", "dummodo", "quasi"
+          ].indexOf(wk.lemma) !== -1) {
+            break;
+          }
+          if ([".", "!", "?", ";", ","].indexOf(wk.punct || "") !== -1) {
+            break;
+          }
+        }
+        isImpDa = (
+          (nxtDa.pos === "PRON" && nxtDa.case === "dat") ||
+          (
+            !hasClVerb &&
+            !(nxtDa.orig_cap && (nxtDa.is_unknown || nxtDa.loanword) && nxtDa.case !== "dat")
+          )
+        );
+      }
+      if (isImpDa) {
+        norm.push(Object.assign({}, t, {
+          pos: "V", lemma: "dare", stem: "d",
+          person: 2, number: "sg", tense: "pres", mood: "imp",
+          voice: "act", pp: "datu", inf: "dare", case: "none"
+        }));
+      } else {
+        norm.push(Object.assign({}, t, { text: "ab", lemma: "ab", stem: "ab", agentive: false }));
+        changed = true; notes.push("前置詞更新: da -> ab");
+      }
+      i += 1; continue;
+    }
+    const oovP2 = _aureaOovPerf2(t);
+    if (oovP2 !== null) {
+      norm.push(oovP2);
+      i += 1; continue;
+    }
     if (lo === "pe" && t.pos === "PREP") {
       changed = true; notes.push("有生対格pe廃止"); i += 1; continue;
     }
@@ -6874,6 +7095,9 @@ function apply_a02(tokens) {
     const [cl, sep] = clauses[clIdx];
     const hasMotion = cl.some(x => x.pos === "V" && AUREA_MOTION_VERBS.has(x.lemma));
     const finVerbs = cl.filter(x => x.pos === "V" && x.tense !== "inf" && x.tense !== "pp" && x.tense !== "ger");
+    const hasCopulaClause = cl.some(
+      x => x.copula || ((x.pos === "V" || x.pos === "AUX") && (x.lemma === "esse" || x.lemma === "stare"))
+    ) && !cl.some(x => x.state_pass || (x.pos === "V" && (x.voice === "pass" || x.voice === "pass_part")) || x.prog_trig);
     let prevClEtHasSubj = false;
     if (clIdx > 0) {
       const [prevCl, prevSep] = clauses[clIdx - 1];
@@ -6898,7 +7122,7 @@ function apply_a02(tokens) {
       const origT = cl[idx];
       let t = origT;
       const origSChk = t.orig_surface || t.text;
-      if (t.is_unknown && (_aureaIsAcronymOrMixed(origSChk) || (t.orig_cap && idx > 0 && t.pos === "N"))) {
+      if (t.is_unknown && (_aureaIsAcronymOrMixed(origSChk) || (t.orig_cap && t.pos === "N" && idx > 0))) {
         t = Object.assign({}, t, {
           text: origSChk,
           lemma: t.raw, stem: t.raw, pos: "N",
@@ -6907,8 +7131,10 @@ function apply_a02(tokens) {
       }
       if (t.loanword || t.bypass_phonology) {
         const origSurf = t.orig_surface || t.text;
-        if (t.proper_inflected || /^.+-(em|is|ei)$/.test(origSurf)) {
-          t = Object.assign({}, t, { text: origSurf, bypass_phonology: true, bypass_orthography: true, lex_tier: "T1" });
+        const mHyph = /^(.+)-(em|is|ei)$/.exec(origSurf);
+        if (t.proper_inflected || mHyph) {
+          const extraProp = (mHyph && !t.proper_base) ? { proper_base: mHyph[1], proper_suffix: "-" + mHyph[2], proper_inflected: true } : {};
+          t = Object.assign({}, t, { text: origSurf, bypass_phonology: true, bypass_orthography: true, lex_tier: "T1" }, extraProp);
           if (t.case === "nom") seenProperNom = true;
           notes.push(`固有名屈折維持(${origSurf})`);
           newCl.push(t);
@@ -6922,7 +7148,12 @@ function apply_a02(tokens) {
           targetCase = "acc";
         } else {
           const has12OrImp = finVerbs.some(v => v.person === 1 || v.person === 2 || v.mood === "imp");
-          if (hasExplicitNonproperNom || seenProperNom || has12OrImp) {
+          const hasPriorNom = newCl.some(x => (x.pos === "N" || x.pos === "PRON") && x.case === "nom");
+          if (
+            (hasExplicitNonproperNom && !(hasCopulaClause && !hasPriorNom && !seenProperNom && !has12OrImp)) ||
+            seenProperNom ||
+            has12OrImp
+          ) {
             targetCase = "acc";
           } else {
             targetCase = "nom";
@@ -7042,6 +7273,8 @@ function apply_a03(tokens) {
       causeeTarget = accNouns.find(x => x.animate) || accNouns[0];
     }
 
+    const hasPassiveInCl = cl.some(x => x.state_pass || x.gerundive || (x.pos === "V" && (x.voice === "pass" || x.voice === "pass_part")));
+
     const newCl = [];
     let i = 0;
     while (i < cl.length) {
@@ -7059,7 +7292,7 @@ function apply_a03(tokens) {
         hasAgentPrep = true;
         changed = true; notes.push(`外的Force受動(Ongenae2026): ${t.text} -> per ${accTxt}`); i += 1; continue;
       }
-      if (t.pos === "PREP" && (t.agentive || t.lemma === "ab")) {
+      if (t.pos === "PREP" && ((t.agentive || t.lemma === "ab") && hasPassiveInCl)) {
         newCl.push(Object.assign({}, t, { text: "per", lemma: "per", stem: "per", agentive: true }));
         changed = true; notes.push(`受動動作主: ${t.text} -> per`); i += 1; continue;
       }
@@ -7135,8 +7368,9 @@ function apply_a04(tokens) {
   for (const [cl, sep] of clauses) {
     if (!cl.length) { outClauses.push([cl, sep]); continue; }
     const hasMotion = cl.some(x => x.pos === "V" && AUREA_MOTION_VERBS.has(x.lemma));
-    const hasPlVerb = cl.some(x => x.pos === "V" && x.number === "pl" && x.tense !== "inf" && x.tense !== "pp" && x.tense !== "ger");
+    const hasPlVerb = cl.some(x => (x.pos === "V" || x.pos === "AUX") && x.number === "pl" && x.tense !== "inf" && x.tense !== "pp" && x.tense !== "ger");
     const hasDitransVerb = cl.some(x => x.pos === "V" && ["dare", "dicere", "mittere", "offerre", "tradere", "promittere", "scribere", "reddere"].indexOf(x.lemma) !== -1);
+    const hasImpVerb = cl.some(x => x.pos === "V" && x.mood === "imp" && x.tense !== "inf" && x.tense !== "pp" && x.tense !== "ger");
     let hasExplicitNomSubj = cl.some(x => (x.pos === "N" || x.pos === "PRON") && x.case === "nom");
     const newCl = [];
     let prevPrep = null;
@@ -7230,7 +7464,7 @@ function apply_a04(tokens) {
         newCl.push(Object.assign({}, t, { text: "salem", case: "acc" }));
         changed = true; notes.push("部分属格廃止: salis -> paucum salem"); i += 1; continue;
       }
-      if (lo === "panis" && t.case === "gen") { newCl.push(Object.assign({}, t, { text: "panem", case: "acc" })); changed = true; i += 1; continue; }
+      if (lo === "panis" && t.case === "gen" && cl.some(x => x.lemma === "habere")) { newCl.push(Object.assign({}, t, { text: "panem", case: "acc" })); changed = true; i += 1; continue; }
       if (lo === "domum" && prevPrep === null && cl.some(x => x.lemma === "redire")) {
         newCl.push(makeToken("ad", { pos: "PREP", lemma: "ad", stem: "ad" }));
         newCl.push(t);
@@ -7306,12 +7540,37 @@ function apply_a04(tokens) {
         } else if (lo === "flumen" && t.case === "acc") {
           t = Object.assign({}, t, { text: "fluminem", gender: "m", case: "acc" });
           changed = true; notes.push("案A第3単数対格(-em): flumen -> fluminem");
+        } else if (
+          (lo === "civis" || lo === "canis") && t.case === "nom" && t.number === "sg" && (
+            (newCl.length > 0 && newCl[newCl.length - 1].case === "gen") ||
+            (
+              !(newCl.length > 0 && newCl[newCl.length - 1].text.toLowerCase() === "como") &&
+              !cl.some(x => x.copula || ((x.pos === "V" || x.pos === "AUX") && (x.lemma === "esse" || x.lemma === "stare"))) &&
+              (
+                newCl.some(x => (x.pos === "N" || x.pos === "PRON") && x.case === "nom") ||
+                (nxt !== null && nxt.pos === "N" && cl.some(x => x !== t && (x.pos === "N" || x.pos === "PRON") && x.case === "nom"))
+              )
+            )
+          )
+        ) {
+          t = Object.assign({}, t, { case: "gen" });
+        } else if (
+          Object.prototype.hasOwnProperty.call(AUREA_DECL3_E_NOM_MAP, lo) && (
+            (t.case === "nom" && t.number === "sg") ||
+            (["dies", "species", "facies", "interfacies", "series", "fides"].indexOf(lo) !== -1 && t.case === "nom" && !hasPlVerb) ||
+            (lo === "hostis" && t.case === "gen" && !hasExplicitNomSubj && (i === 0 || (newCl.length > 0 && newCl[newCl.length - 1].text.toLowerCase() === "como"))) ||
+            (lo === "panis" && t.case === "gen" && !cl.some(x => x.lemma === "habere") && !(nxt !== null && nxt.pos === "N") && !(newCl.length > 0 && newCl[newCl.length - 1].pos === "N"))
+          )
+        ) {
+          const eTxt = AUREA_DECL3_E_NOM_MAP[lo];
+          t = Object.assign({}, t, { text: eTxt, case: "nom", number: "sg", decl: 3 });
+          changed = true; notes.push(`案A第3単主格(-e): ${lo} -> ${eTxt}`);
         } else if (t.case === "voc") {
           const nomTxt = (t.gender === "m" && t.number === "sg") ? (t.stem + "us") : t.text;
           t = Object.assign({}, t, { text: nomTxt, case: "nom" });
           changed = true; notes.push(`呼格廃止→NOM: ${lo} -> ${nomTxt}`);
         } else if (t.case === "gen" && t.number === "sg" && !lo.endsWith("is")) {
-          if (lo === "puellae" && hasDitransVerb && hasExplicitNomSubj) {
+          if (lo === "puellae" && hasDitransVerb && (hasExplicitNomSubj || hasImpVerb)) {
             const datSgTxt = _aureaNounToDat(t);
             t = Object.assign({}, t, { text: datSgTxt, case: "dat" });
             changed = true; notes.push(`案A単数与格(-ei): ${lo} -> ${datSgTxt}`);
@@ -7321,6 +7580,29 @@ function apply_a04(tokens) {
           } else if (lo === "servi" && hasPlVerb && newCl.some(x => x.case === "gen" && x.text.toLowerCase().endsWith("is"))) {
             t = Object.assign({}, t, { case: "nom", number: "pl" });
             hasExplicitNomSubj = true;
+          } else if (
+            t.is_unknown &&
+            lo.endsWith("i") &&
+            !lo.endsWith("ei") &&
+            hasPlVerb &&
+            !hasExplicitNomSubj &&
+            !newCl.some(x => x.pos === "N" && x.case === "nom") &&
+            (nxt === null || nxt.case !== "nom" || (nxt.pos === "ADJ" && nxt.number === "pl"))
+          ) {
+            t = Object.assign({}, t, { case: "nom", number: "pl" });
+            hasExplicitNomSubj = true;
+          } else if (
+            t.is_unknown &&
+            lo.endsWith("i") &&
+            !lo.endsWith("ei") &&
+            hasPlVerb &&
+            newCl.length >= 1 &&
+            newCl[newCl.length - 1].pos === "N" &&
+            newCl[newCl.length - 1].case === "nom" &&
+            newCl[newCl.length - 1].number === "pl" &&
+            (nxt === null || (nxt.pos !== "N" && nxt.pos !== "ADJ"))
+          ) {
+            t = Object.assign({}, t, { pos: "ADJ", case: "nom", number: "pl" });
           } else {
             const genTxt = _aureaNounToGen(t);
             t = Object.assign({}, t, { text: genTxt, case: "gen" });
@@ -7341,7 +7623,18 @@ function apply_a04(tokens) {
             changed = true; notes.push(`案A単数与格(-ei): ${lo} -> ${datSgTxt}`);
           }
         } else if (t.case === "nom" && t.number === "pl" && lo.endsWith("es")) {
-          if (newCl.some(x => (x.pos === "N" || x.pos === "PRON") && x.case === "nom" && x.number === "pl")) {
+          if (
+            newCl.length >= 1 &&
+            newCl[newCl.length - 1].pos === "N" &&
+            newCl[newCl.length - 1].case === "nom" &&
+            newCl[newCl.length - 1].number === "pl" &&
+            !newCl.slice(0, -1).some(x => (x.pos === "N" || x.pos === "PRON") && x.case === "nom" && x.number === "pl") &&
+            (nxt === null || (nxt.pos !== "N" && nxt.pos !== "ADJ"))
+          ) {
+            const adjPlTxt = t.stem + "i";
+            t = Object.assign({}, t, { text: adjPlTxt, pos: "ADJ", case: "nom", number: "pl" });
+            changed = true; notes.push(`案A B類複数主格(-i): ${lo} -> ${adjPlTxt}`);
+          } else if (newCl.some(x => (x.pos === "N" || x.pos === "PRON") && x.case === "nom" && x.number === "pl")) {
             t = Object.assign({}, t, { case: "acc" });
           } else {
             const nomPlTxt = _aureaNounToNomPl(t);
@@ -7419,11 +7712,22 @@ function apply_a05(tokens) {
         changed = true; notes.push(`-mente副詞: ${lo} -> ${mTxt}`); continue;
       }
 
+      const hasExclEnd = Boolean(cl.length && cl[cl.length - 1].punct === "!");
+      if (t.pos === "AUX" && lo === "sta" && hasExclEnd && !hasNomSubj && !hasInPp && !hasStateAdj && !hasExplicitPp && !hasProg && cl.length <= 2) {
+        newCl.push(Object.assign({}, t, { text: "mane", pos: "V", lemma: "manere", stem: "man", mood: "imp", tense: "pres", person: 2, number: "sg" }));
+        changed = true; notes.push("命令形衝突回避: sta(imp) -> mane"); continue;
+      }
+
       if (t.pos === "V") {
         const p = t.person, num = t.number;
         const key = `${p}_${num}`;
         const infForm = t.inf || (t.stem + "are");
         const ppForm = regularizeAureaPp(t);
+
+        if (t.lemma === "stare" && t.mood === "imp" && p === 2 && num === "sg") {
+          newCl.push(Object.assign({}, t, { text: "mane", lemma: "manere", stem: "man", mood: "imp", tense: "pres" }));
+          changed = true; notes.push("命令形衝突回避: sta(imp) -> mane"); continue;
+        }
 
         if (isAfterNonEstQue && t.mood === "subj" && lo === "timeam") {
           newCl.push(Object.assign({}, t, { text: "timeo", mood: "ind", tense: "pres" }));
@@ -7542,7 +7846,7 @@ function apply_a05(tokens) {
           continue;
         }
         if (t.tense === "pres" && t.mood === "ind") {
-          if (p === 1 && num === "pl" && lo.endsWith("mus")) {
+          if (p === 1 && num === "pl" && lo.endsWith("mus") && lo !== "domus") {
             const newTxt = (lo.endsWith("imus") && infForm.endsWith("ere")) ? (lo.slice(0, -4) + "emos") : (lo.slice(0, -3) + "mos");
             newCl.push(Object.assign({}, t, { text: newTxt }));
             changed = true; notes.push(`1複-mos統一: ${lo} -> ${newTxt}`); continue;
@@ -7612,13 +7916,46 @@ function apply_a06(tokens) {
 
     const hasFinOrNonfin = cl.some(x => x.pos === "V" || x.pos === "AUX");
     if (!hasFinOrNonfin) {
-      outClauses.push([vamosPrefix ? [vamosPrefix, ...cl] : cl, sep]);
+      const genCl = [];
+      let gk = 0;
+      while (gk < cl.length) {
+        const gt = cl[gk];
+        if (
+          (gt.pos === "N" || gt.pos === "PRON") &&
+          (gt.case === "nom" || gt.case === "acc" || gt.case === "dat") &&
+          gk + 2 < cl.length &&
+          (cl[gk + 1].pos === "ADJ" || cl[gk + 1].pos === "DET" || cl[gk + 1].pos === "N") &&
+          cl[gk + 1].case === "gen" &&
+          cl[gk + 2].pos === "N" &&
+          cl[gk + 2].case === "gen" &&
+          !(
+            gk + 3 < cl.length &&
+            (cl[gk + 3].pos === "N" || cl[gk + 3].pos === "PRON") &&
+            (cl[gk + 3].case === "nom" || cl[gk + 3].case === "acc" || cl[gk + 3].case === "dat") &&
+            cl[gk + 1].text.toLowerCase().endsWith("is") &&
+            cl[gk + 1].raw.endsWith("is")
+          )
+        ) {
+          const gpEnd = cl[gk + 2].punct || "";
+          genCl.push(
+            Object.assign({}, cl[gk + 1], { punct: "" }),
+            Object.assign({}, cl[gk + 2], { punct: "" }),
+            Object.assign({}, gt, { punct: gpEnd })
+          );
+          changed = true; notes.push("2語属格前置: [Adj_GEN N_GEN Head]");
+          gk += 3; continue;
+        }
+        genCl.push(gt);
+        gk += 1;
+      }
+      outClauses.push([vamosPrefix ? [vamosPrefix, ...genCl] : genCl, sep]);
       continue;
     }
 
+    const isInitialImp = Boolean(cl.length && cl[0].pos === "V" && cl[0].mood === "imp" && cl[0].lemma === "dare");
     let hasSpecialOrder = cl.some(x => x.rel_wh || x.cmp_std || x.pos === "NUM" || x.polite || x.discourse || ["como", "salvo", "ergo"].indexOf(x.text.toLowerCase()) !== -1 || x.raw === "un" || x.clause_example_list || x.clause_is_non_est);
     if (cl.some(x => x.restrictive_solum)) hasSpecialOrder = false;
-    if (hasSpecialOrder || isQueSubclause) {
+    if (hasSpecialOrder || isQueSubclause || isInitialImp) {
       if (hasFromNisi && !cl.some(x => x.pos === "NEG")) {
         let vIdx = cl.findIndex(x => (x.pos === "V" || x.pos === "AUX") && x.tense !== "inf");
         if (vIdx === -1) vIdx = cl.length - 1;
@@ -7729,6 +8066,17 @@ function apply_a06(tokens) {
           const head = cl[i + 1];
           const unit = [t, head];
           let j = i + 2;
+          if (head.case === "gen" && j < cl.length && cl[j].pos === "N") {
+            const head2 = cl[j];
+            unit.push(head2); j += 1;
+            if (j < cl.length && cl[j].pos === "ADJ" && cl[j].case === head2.case && !(head2.case === "nom" && hasCopulaFin)) {
+              unit.push(cl[j]); j += 1;
+            }
+            if (head2.case === "dat") iosPps.push(...unit);
+            else if (head2.case === "acc") dos.push(...unit);
+            else subjs.push(...unit);
+            i = j; continue;
+          }
           if (j < cl.length && cl[j].pos === "ADJ" && cl[j].case === head.case && !(head.case === "nom" && hasCopulaFin)) {
             unit.push(cl[j]); j += 1;
           }
@@ -7756,15 +8104,32 @@ function apply_a06(tokens) {
         if (j < cl.length && cl[j].pos === "ADJ" && cl[j].case === t.case && !(t.case === "nom" && hasCopulaFin)) {
           unit.push(cl[j]); j += 1;
         }
+        if (
+          (t.case === "nom" || t.case === "acc" || t.case === "dat") &&
+          j + 1 < cl.length &&
+          (cl[j].pos === "ADJ" || cl[j].pos === "DET" || cl[j].pos === "N") &&
+          cl[j].case === "gen" &&
+          cl[j + 1].pos === "N" &&
+          cl[j + 1].case === "gen" &&
+          !(
+            j + 2 < cl.length &&
+            (cl[j + 2].pos === "N" || cl[j + 2].pos === "PRON") &&
+            (cl[j + 2].case === "nom" || cl[j + 2].case === "acc" || cl[j + 2].case === "dat") &&
+            cl[j].text.toLowerCase().endsWith("is") &&
+            cl[j].raw.endsWith("is")
+          )
+        ) {
+          const targetSlot = t.case === "acc" ? dos : (t.case === "dat" ? iosPps : subjs);
+          targetSlot.push(cl[j], cl[j + 1], ...unit);
+          changed = true; notes.push("2語属格前置: [Adj_GEN N_GEN Head]");
+          i = j + 2; continue;
+        }
         if (t.case === "dat") iosPps.push(...unit);
         else if (t.case === "gen" && j < cl.length && cl[j].pos === "N") {
           const head = cl[j];
           if (head.case === "acc") dos.push(...unit, head);
           else subjs.push(...unit, head);
           i = j + 1; continue;
-        } else if (t.case === "nom" && j < cl.length && cl[j].case === "gen" && j + 1 < cl.length && cl[j + 1].case === "gen") {
-          subjs.push(...unit, cl[j], cl[j + 1]);
-          i = j + 2; continue;
         } else if (t.case === "acc") dos.push(...unit);
         else subjs.push(...unit);
         i = j;

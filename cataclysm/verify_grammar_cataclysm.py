@@ -4,8 +4,8 @@ Cataclysmic Latin & Aurea Romana v8.0 GA / Fusion — Automated Verification Sui
 ================================================================================
 Verifies:
   1. SSOT synchronization (aurea_spec_data.json == grammar_engine.py == HTML lab JS).
-  2. 100% Python vs HTML-embedded JS parity across all 181 inputs x 6 modes x 4 scripts
-     = 4,344 test cases (including full trace, IPA, outputs, and lex_tiers parity).
+  2. 100% Python vs HTML-embedded JS parity across all 212 inputs x 6 modes x 4 scripts
+     = 5,088 test cases (including full trace, IPA, outputs, and lex_tiers parity).
   3. All 110 benchmark sentences match AUREA_V6_BENCHMARK_90.md & SSOT 100% identically.
   4. 110/110 engine re-input idempotency: T(T(x)) == T(x) across all 110 benchmarks.
   5. All v7.0 & v8.0 GA invariants & syntactic regression suite:
@@ -121,6 +121,39 @@ EDGE_INPUTS: List[str] = [
     "Rex magnam urbem vidit.",
     "Non est que timeo, sed celeremente laboro.",
     "Solutio nova inventa esse potet; inventibile est.",
+    # v9.0 GA OOV Latin generalization & Plan-A clean refresh regressions (10)
+    "In urbe dormio.",
+    "In codice error est.",
+    "In monte domus est.",
+    "In nave dormit.",
+    "Tu librum legisti.",
+    "Tu epistulam scripsisti.",
+    "Vos libros legistis.",
+    "Milites fortes pugnant.",
+    "Cives fideles manent.",
+    "Heri Claude in Kyushu vidi.",
+    # v9.0 GA destructive-audit regressions: OOV -i / AUX pl / da imp / sta! / gen2 / statu / quale / quasi / aut (21)
+    "Cives fortes pugnant.",
+    "Dies longi sunt.",
+    "Hodie homines felices sunt.",
+    "Hodie homines felices stan.",
+    "Dies longi han.",
+    "Da librum mihi.",
+    "Da puellae rosam.",
+    "Da librum puellae.",
+    "Da servus aquam.",
+    "Da regei librum.",
+    "Da amico librum.",
+    "Sta hic!",
+    "Librum boni regis lego.",
+    "Amico boni regis librum do.",
+    "Filius boni regis et mater boni regis veniunt.",
+    "Rex librum boni regis legit.",
+    "Epistula scripta statu ha.",
+    "Puer ambulat quasi rex est.",
+    "Puer dicit qualem librum sciriat.",
+    "Nescio qualem librum puer sciriat.",
+    "Puer aut puella venit.",
 ]
 
 
@@ -166,7 +199,7 @@ def main() -> int:
     # 0. Verify SSOT sync
     subprocess.run([sys.executable, str(SYNC_PY), "--check"], check=True)
 
-    # 1. Parity across 181 inputs x 6 modes x 4 scripts = 4,344 cases
+    # 1. Parity across 212 inputs x 6 modes x 4 scripts = 5,088 cases
     assert len(ge.BENCHMARK_SENTENCES) == 30
     assert len(ge.DAILY_BENCHMARKS) == 20
     assert len(ge.ADVANCED_BENCHMARKS) == 20
@@ -175,7 +208,7 @@ def main() -> int:
     assert len(ge.EMPIRICAL_V8_BENCHMARKS) == 20
     assert len(ge.ALL_BENCHMARKS) == 110
     sentences = [b["latin"] for b in ge.ALL_BENCHMARKS] + EDGE_INPUTS
-    assert len(sentences) == 181
+    assert len(sentences) == 212
 
     cases: List[Dict[str, str]] = [
         {"sentence": s, "level": m, "script": sc}
@@ -183,7 +216,7 @@ def main() -> int:
         for m in MODES
         for sc in SCRIPTS
     ]
-    assert len(cases) == 4344
+    assert len(cases) == 5088
 
     js_code = extract_js_engine(LAB_HTML)
     js_results = run_js_batch(js_code, cases)
@@ -243,9 +276,9 @@ def main() -> int:
     assert not idem_fails, f"Idempotency failures ({len(idem_fails)}): {idem_fails}"
     print("[PASS] All 110/110 benchmarks match SSOT & AUREA_V6_BENCHMARK_90.md + 110/110 idempotency T(T(x))==T(x) verified.")
 
-    # 3. v8.0 GA SSOT & Behavioral Invariants
+    # 3. v9.0 GA SSOT & Behavioral Invariants
     ssot = ge.SSOT_AUREA_DATA
-    assert ssot["version"] == "8.0.0-GA-EmpiricalFoundations"
+    assert ssot["version"] == "9.0.0-GA-PanRomanceDialectica"
     assert len(ssot["core_irreg_perf_10"]) == 10
     assert "venire" not in ssot["core_irreg_perf_10"] and "bibere" not in ssot["core_irreg_perf_10"]
     assert len(ssot["unified_s_stems_30"]["core_17"]) == 17
@@ -255,6 +288,10 @@ def main() -> int:
     assert len(ssot["prepositions_21"]["acc_18"]) == 18
     assert len(ssot["prepositions_21"]["all_21"]) == 21
     assert "salvo" in ssot["prepositions_21"]["acc_18"]
+    assert "conforme" in ssot["prepositions_21"]["acc_18"]
+    assert "ab" in ssot["prepositions_21"]["acc_18"]
+    assert "da" not in ssot["prepositions_21"]["acc_18"]
+    assert "secundum" not in ssot["prepositions_21"]["acc_18"]
     assert ssot["prepositions_21"]["role_coordinator"] == "como"
     assert len(ssot["subordinators_7"]) == 7 and "dummodo" in ssot["subordinators_7"]
     assert len(ssot["discourse_markers_12"]) == 12
@@ -367,7 +404,58 @@ def main() -> int:
     )
     r104_fast = ge.transform("Flumen transitibile celeriter transivimus.", "AUREA", include_trace=False, all_scripts=False)
     assert r104_fast["output"] == r104["output"] and r104_fast["ipa"] == r104["ipa"] and r104_fast["divergence"] == r104["divergence"]
-    print("[PASS] All v7.0 & v8.0 GA invariants (Plan A, proper 4-case, Anticausative 3-way, PREMOVE -bile, Domain Integrity, ei/Cyrillic) passed.")
+
+    # v9.0 GA Plan-A clean refresh & 10 unseen OOV Latin generalization regressions (+ idempotency)
+    oov_regressions = [
+        ("In urbe dormio.", "In urbei dormio."),
+        ("In codice error est.", "In codicei error sta."),
+        ("In monte domus est.", "In montei domus sta."),
+        ("In nave dormit.", "In navei dormit."),
+        ("Tu librum legisti.", "Librum legevis."),
+        ("Tu epistulam scripsisti.", "Epistulam scribevis."),
+        ("Vos libros legistis.", "Libros legevites."),
+        ("Milites fortes pugnant.", "Militi forti pugnant."),
+        ("Cives fideles manent.", "Civi fideli manent."),
+        ("Heri Claude in Kyushu vidi.", "Heri in Kyushu-ei Claude-em vidi."),
+    ]
+    for src_oov, exp_oov in oov_regressions:
+        out_oov = ge.transform(src_oov, "AUREA")["output"]
+        assert out_oov == exp_oov, f"OOV regression mismatch: {src_oov!r} -> {out_oov!r} (exp {exp_oov!r})"
+        out_oov2 = ge.transform(out_oov, "AUREA")["output"]
+        assert out_oov2 == out_oov, f"OOV idempotency mismatch: {out_oov!r} -> {out_oov2!r}"
+    assert ge.transform("Da Roma ad Kyushu venisti.", "AUREA")["output"] == "Ab Romam ad Kyushu-em venivis."
+    assert ge.transform("Hostis urbem videt.", "AUREA")["output"] == "Hoste urbem videt."
+
+    # v9.0 GA destructive-audit regressions (OOV -i/AUX pl, da imp vs ab, sta!, gen2, statu/quale/quasi/aut)
+    destructive_regressions = [
+        ("Cives fortes pugnant.", "Civi forti pugnant."),
+        ("Dies longi sunt.", "Dii longi son."),
+        ("Hodie homines felices sunt.", "Hodie homini felici son."),
+        ("Hodie homines felices stan.", "Hodie homini felici stan."),
+        ("Dies longi han.", "Dii longi han."),
+        ("Da librum mihi.", "Da librum mihi."),
+        ("Da puellae rosam.", "Da puellei rosam."),
+        ("Da librum puellae.", "Da librum puellei."),
+        ("Da servus aquam.", "Da servus aquam."),
+        ("Da regei librum.", "Da regei librum."),
+        ("Da amico librum.", "Da amico librum."),
+        ("Sta hic!", "Hic mane!"),
+        ("Librum boni regis lego.", "Bonis regis librum lego."),
+        ("Amico boni regis librum do.", "Bonis regis amico librum do."),
+        ("Filius boni regis et mater boni regis veniunt.", "Bonis regis filius et bonis regis mater veniunt."),
+        ("Rex librum boni regis legit.", "Rex bonis regis librum legit."),
+        ("Epistula scripta statu ha.", "Epistula scripta statu ha."),
+        ("Puer ambulat quasi rex est.", "Puer ambulat quasi rex est."),
+        ("Puer dicit qualem librum sciriat.", "Puer dicit qualem librum sciriat."),
+        ("Nescio qualem librum puer sciriat.", "Nescio qualem librum puer sciriat."),
+        ("Puer aut puella venit.", "Puer aut puella venit."),
+    ]
+    for src_d, exp_d in destructive_regressions:
+        out_d = ge.transform(src_d, "AUREA")["output"]
+        assert out_d == exp_d, f"Destructive regression mismatch: {src_d!r} -> {out_d!r} (exp {exp_d!r})"
+        out_d2 = ge.transform(out_d, "AUREA")["output"]
+        assert out_d2 == out_d, f"Destructive idempotency mismatch: {out_d!r} -> {out_d2!r}"
+    print("[PASS] All v7.0, v8.0 & v9.0 GA invariants (Plan A, proper 4-case, OOV Latin, Anticausative 3-way, PREMOVE -bile, Domain Integrity, ei/Cyrillic) passed.")
 
     # 4. Non-destructive L1-L4 & FUSION regression checks
     assert ge.transform("Rex filio gladium dedit.", "FUSION", "khimera")["output"] == "reg fîl glàd dát=vi."

@@ -1,0 +1,182 @@
+(* ============================================================================
+   Aurea Romana v9.0 GA (9.0.0-GA-PanRomanceDialectica, Plan A Clean Refresh)
+   Formal ISO-14977-style EBNF Grammar Specification
+   Pure ASCII 23-letter orthography (+ k/w/y passthrough in proper-noun stems)
+   ============================================================================ *)
+
+(* --- 1. Document, Sentence & Clause Structure --- *)
+
+document        = sentence , { sentence } ;
+
+sentence        = [ topic_frame ] ,
+                  [ hortative_prefix ] ,
+                  clause_chain ,
+                  [ coord_conj , clause_chain ] ,
+                  punct_end
+                | direct_speech ;
+
+direct_speech   = [ subject_np ] , speech_verb , ":" , '"' , sentence , '"' ;
+
+clause_chain    = clause , { ( "," , coord_conj | ";" , [ discourse_adv ] ) , clause }
+                | clause , { "," , subord_clause } ;
+
+topic_frame     = "de" , ( np_acc | v_inf ) , "," ;
+
+hortative_prefix = "Vamos" , "," ;
+
+(* Flexible SOV skeleton with strict Domain Integrity (no hyperbaton):
+   S (DAT) O [V_complex] + right-extraposed heavy PP / que-clause / relative *)
+clause          = [ wh_front ] ,
+                  [ subject_np ] ,
+                  { pp | adv | como_phrase } ,
+                  [ indirect_obj_dat ] ,
+                  [ object_np ] ,
+                  [ como_phrase ] ,
+                  [ copula_pred ] ,
+                  [ neg_particle ] ,
+                  vp_complex ,
+                  { right_extraposed } ;
+
+right_extraposed = subord_clause
+                 | indirect_question
+                 | prep_inf_phrase
+                 | prep_que_clause
+                 | rel_clause ;
+
+punct_end       = "." | "?" | "!" ;
+
+(* --- 2. Conjunctions, Subordinators, Quasi & Indirect Questions --- *)
+
+(* Supplement (1): Closed set of 6 coordinating conjunctions *)
+coord_conj      = "et" | "sed" | "aut" | "nec" | "neque" | "sive" ;
+
+(* Core subordinators_7 (que, si, quia, quando, dum, etsi, dummodo)
+   + Supplement (3): dedicated hypothetical-manner connector "quasi" *)
+subord_conj_7   = "que" | "si" | "quia" | "quando" | "dum"
+                | "etsi" | "dummodo" ;
+
+subord_clause   = ( subord_conj_7 | "quasi" ) , clause ;
+
+(* Supplement (7): Indirect questions with WH-fronting;
+   "quale" inflects as Class-B 4-case adjective (quale/qualem/qualis/qualei) *)
+indirect_question = wh_word , clause ;
+
+wh_word         = "qui" | "quem" | "cuius" | "cui"
+                | "quid" | "ubi" | "quando" | "como" | "cur" | "quante"
+                | quale_form ;
+
+wh_front        = wh_word ;
+
+quale_form      = "quale" | "qualem" | "qualis" | "qualei"
+                | "quali" | "quales" | "qualum" | "qualibus" ;
+
+(* --- 3. Noun Phrase (NP), Preposed Genitive, Relatives & PP --- *)
+
+(* Domain Integrity constraint: NP constituents must be contiguous.
+   Plan A v9.0 fixes 2-word genitive (Adj.GEN + N.GEN) to strictly PREPOSED. *)
+np              = [ det_pre ] ,
+                  [ preposed_gen ] ,
+                  [ adj_eval ] ,
+                  head_nominal ,
+                  [ adj_class ] ,
+                  [ postposed_de_pp ] ,
+                  [ rel_clause ] ;
+
+np_nom          = np ;   (* Case = NOM *)
+np_acc          = np ;   (* Case = ACC *)
+np_gen          = np ;   (* Case = GEN *)
+np_dat          = np ;   (* Case = DAT *)
+
+subject_np      = np_nom ;
+indirect_obj_dat = np_dat ;
+object_np       = np_acc ;
+
+det_pre         = "ist" | "ill" | "istun" | "illun" | numeral | quantifier ;
+
+preposed_gen    = n_gen
+                | adj_gen , n_gen ;
+
+postposed_de_pp = "de" , np_acc ;
+
+(* Supplement (4): Gender- & animacy-neutral relative pronouns
+   (covers both animate and inanimate antecedents, e.g., "vocem, quem ...") *)
+rel_clause      = "," , [ rel_prep ] , rel_pron , clause , [ "," ] ;
+rel_pron        = "qui" | "quem" | "cuius" | "cui" ;
+rel_prep        = spatial_dual_3   (* + DAT "cui" for static location/time *)
+                | acc_18 ;         (* + ACC "quem" *)
+
+(* Prepositions: strict 21-word closed set (Plan A v9.0: da->ab, secundum->conforme) *)
+spatial_dual_3  = "in" | "sub" | "super" ;
+acc_18          = "ex" | "ad" | "ab" | "juxta" | "inter" | "ante" | "post"
+                | "per" | "durante" | "usque" | "intra" | "cum" | "sine"
+                | "pro" | "de" | "contra" | "conforme" | "salvo" ;
+
+pp              = spatial_dual_3 , ( np_dat | np_acc )
+                | acc_18 , np_acc ;
+
+(* --- AMBIGUITY BOUNDARY 1: Prep + NP_ACC + Inf vs "pro que" + Clause ---
+   Only 5 prepositions (pro, ad, ante, post, sine) govern V_inf complements,
+   and only 4 (pro, ante, post, sine) govern finite "que" clauses.
+   In [Prep NP_ACC V_inf], NP_ACC belongs to the embedded infinitive's object
+   within a single non-finite boundary; "pro que + Clause" introduces a finite
+   clause with an explicit subject/mood boundary.
+   --- AMBIGUITY BOUNDARY 2: PP[ACC] + O[ACC] NP Closure ---
+   A comma or the completion of [Prep + Head_N(+Post_Adj)] immediately closes
+   the PP domain; the next independent NP_ACC token is resolved as clause O[ACC]
+   (e.g., "Cum manum frigidum aquam bibit" -> PP[cum manum frigidum] + O[aquam]). *)
+
+prep_inf_phrase = ( "pro" | "ad" | "ante" | "post" | "sine" ) , [ object_np ] , v_inf ;
+prep_que_clause = ( "pro" | "ante" | "post" | "sine" ) , "que" , clause ;
+
+(* Case-transparent role coordinator "como" (outside the 21 prepositions) *)
+como_phrase     = "como" , ( np_nom | np_acc | np_gen | np_dat ) ;
+
+(* --- 4. Verb Phrase (VP Complex), Negation Scope & Supplements --- *)
+
+neg_particle    = "non" ;
+
+(* Pure TMA = max 2 words; Modal / Causative / Present Perfect Passive
+   ("PP_A statu ha") exempted up to 3 words. *)
+vp_complex      = active_vp
+                | passive_vp
+                | modal_vp
+                | causative_vp
+                | copula_vp ;
+
+active_vp       = v_fin
+                | polite_cond_v
+                | pp_u , aux_ha               (* Active perfect / pluperfect / past cond *)
+                | gerund_ndo , aux_sta        (* Progressive *)
+                | v_inf , aux_va              (* Supplement (5): unified near & general future *)
+                | "permisu" , verb_habere ;   (* Supplement (8): legal/technical permission *)
+
+(* Supplement (2): Polite / Hedged Conditional *)
+polite_cond_v   = "proponeria" | "desideraria" | "poteria" | "diceria" ;
+
+(* Passive 8-cell (PP_A + esse), State Passive (PP_A + sta),
+   & Supplement (5): Present Perfect Passive (PP_A + "statu" + ha) *)
+passive_vp      = pp_a , copula_esse
+                | pp_a , aux_sta
+                | pp_a , "statu" , aux_ha ;
+
+(* --- AMBIGUITY BOUNDARY 3: Modal Negation Scope (SOV Pre-Verbal Position) ---
+   Outer negation (¬Modal(P)): [V_inf] "non" [Modal_fin]  ("dormire non potes")
+   Inner negation (Modal(¬P)): "non" [V_inf] [Modal_fin]  ("non dormire potes") *)
+modal_vp        = [ neg_particle ] , v_inf , [ neg_particle ] , modal_fin ;
+
+causative_vp    = v_inf , causative_fin ;
+copula_vp       = ( copula_esse | aux_sta | devenire_fin ) ;
+
+(* --- 5. Proper-Noun 4-Case Hybrid Morphology (Incl. Vowel-Final DOOM3) --- *)
+
+head_nominal    = noun_24_form | proper_noun_form | pronoun_form ;
+
+proper_noun_form = proper_a_stem      (* -a / -am / -is / -ei *)
+                 | proper_cons_stem   (* -∅ / -em / -is / -ei *)
+                 | proper_o_stem      (* -o / -onem / -onis / -onei *)
+                 | proper_doom3_hyph ;
+
+(* Supplement (6): Acronyms, mixed-case, symbol-containing, AND vowel-final
+   (-i / -e / -u) proper nouns (Suzuki, Claude, Kobe, Kyushu) take DOOM3 hyphens *)
+proper_doom3_hyph = proper_base , [ "-" , ( "em" | "is" | "ei" ) ] ;
+proper_base       = acronym | mixed_case_name | symbol_name | vowel_final_ieu ;

@@ -39,6 +39,11 @@ T1_PASSTHROUGH_WORDS = {
     "API", "API-em", "PDF", "PDF-em", "CPU",
     "JSON", "JSON-em", "CSV", "CSV-em", "SQL", "SQL-em",
     "Wi-Fi", "Wi-Fi-em", "Euro", "Shinjuku", "Osaka",
+    "Suzuki", "Suzuki-em", "Suzuki-is", "Suzuki-ei",
+    "Claude", "Claude-em", "Claude-is", "Claude-ei",
+    "Kobe", "Kobe-em", "Kobe-is", "Kobe-ei",
+    "Kyushu", "Kyushu-em", "Kyushu-is", "Kyushu-ei",
+    "Washington", "Washingtonem", "Washingtonis", "Washingtonei",
 }
 
 
@@ -283,7 +288,8 @@ LR1_LEX = {
     "amico":    {"pos": "N", "cases": ["DAT.SG"]},
     "elum":     {"pos": "PRON", "cases": ["ACC.SG"]},
     "como":     {"pos": "COMO"},
-    "civis":    {"pos": "N", "cases": ["NOM.SG"]},
+    "cive":     {"pos": "N", "cases": ["NOM.SG"]},
+    "civis":    {"pos": "N", "cases": ["GEN.SG"]},
     "civem":    {"pos": "N", "cases": ["ACC.SG"]},
     "vidi":     {"pos": "V", "valency": "trans", "num": "SG"},
 }
@@ -408,6 +414,10 @@ def verify_lr1_disambiguation() -> None:
         ("AI",     ["AI", "AI-em", "AI-is", "AI-ei"]),
         ("iPhone", ["iPhone", "iPhone-em", "iPhone-is", "iPhone-ei"]),
         ("Wi-Fi",  ["Wi-Fi", "Wi-Fi-em", "Wi-Fi-is", "Wi-Fi-ei"]),
+        ("Suzuki", ["Suzuki", "Suzuki-em", "Suzuki-is", "Suzuki-ei"]),
+        ("Claude", ["Claude", "Claude-em", "Claude-is", "Claude-ei"]),
+        ("Kobe",   ["Kobe", "Kobe-em", "Kobe-is", "Kobe-ei"]),
+        ("Kyushu", ["Kyushu", "Kyushu-em", "Kyushu-is", "Kyushu-ei"]),
     ]
     for base, expected_4 in proper_cases:
         got_4 = [ge._aurea_inflect_proper(base, c)[0] for c in ("nom", "acc", "gen", "dat")]
@@ -452,8 +462,8 @@ def verify_lr1_disambiguation() -> None:
             [("Ille", "NOM.SG"), ("tuo", "POSS"), ("amico", "DAT.SG"), ("librum", "ACC.SG"), ("dedit", "V")],
         ),
         (
-            "Elum como civis vidi.",
-            [("Elum", "ACC.SG"), ("como", "COMO->SUBJ"), ("civis", "NOM.SG"), ("vidi", "V")],
+            "Elum como cive vidi.",
+            [("Elum", "ACC.SG"), ("como", "COMO->SUBJ"), ("cive", "NOM.SG"), ("vidi", "V")],
         ),
         (
             "Elum como civem vidi.",
@@ -557,7 +567,7 @@ def verify_ssot_and_zero_zombies() -> None:
 
     # Verify SSOT JSON closed-set counts match spec & verb_factory
     ssot = json.loads((CATACLYSM_DIR / "aurea_spec_data.json").read_text(encoding="utf-8"))
-    assert ssot["version"] == "8.0.0-GA-EmpiricalFoundations"
+    assert ssot["version"] == "9.0.0-GA-PanRomanceDialectica"
     assert ssot["core_irreg_perf_10"] == vf.CORE_IRREG_PERF_10
     assert ssot["unified_s_stems_30"]["core_17"] == vf.CORE_IRREG_S_STEMS_17
     assert ssot["unified_s_stems_30"]["extended_13"] == vf.EXTENDED_IRREG_S_STEMS

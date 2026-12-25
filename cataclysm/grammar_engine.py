@@ -53,8 +53,8 @@ FRENCH_BENCHMARK: int = 90
 # === SSOT_AUREA_DATA_START ===
 SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
 {
-  "version": "8.0.0-GA-EmpiricalFoundations",
-  "description": "Single Source of Truth (SSOT) for Aurea Romana v8.0 GA (Empirical Foundations: Plan-A Zero-Collision 24-cell, Proper-Noun 4-Case Hybrid Inflection, Ongenae-2026 Anticausative 3-Way Split & Mateu-2026 No Dative-of-Agent, Kodner-2022 Tolerance Principle & Pellegrini-2026 0.0-bit Derivational Entropy, PREMOVE 3D Prefix Metadata & Transitivized -bile Whitelist, Danckaert-Schaden-2026 Zero-Article Perfect Contrast, Etsi Concessive 2-Mood Rule, Spevak/Laurs-2026 Domain Integrity & 750-Core Readability, Uban-2026 Romance Stability, GF/Backoff Morphological Analyzer, 110/110 Idempotency)",
+  "version": "9.0.0-GA-PanRomanceDialectica",
+  "description": "Single Source of Truth (SSOT) for Aurea Romana v9.0 GA (Pan-Romance Dialectica, Plan-A Clean Refresh: Zero Intra-Declension/Functional Collisions, 8 Expressive Supplements, Formal EBNF, Vowel-Final DOOM3 Proper Nouns, OOV Latin Generalization, 100% Py-JS Parity)",
   "core_irreg_perf_10": {
     "esse": "fui",
     "dare": "dedi",
@@ -151,7 +151,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
     "acc_18": [
       "ex",
       "ad",
-      "da",
+      "ab",
       "juxta",
       "inter",
       "ante",
@@ -165,7 +165,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "pro",
       "de",
       "contra",
-      "secundum",
+      "conforme",
       "salvo"
     ],
     "all_21": [
@@ -174,7 +174,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "super",
       "ex",
       "ad",
-      "da",
+      "ab",
       "juxta",
       "inter",
       "ante",
@@ -188,7 +188,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "pro",
       "de",
       "contra",
-      "secundum",
+      "conforme",
       "salvo"
     ],
     "inf_allowed_5": [
@@ -465,6 +465,35 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
           "Wi-Fi-em",
           "Wi-Fi-is",
           "Wi-Fi-ei"
+        ]
+      }
+    },
+    "vowel_iku_hyphen": {
+      "rule": "Romanian DOOM3 hyphenated decl3 for -i/-e/-u final proper nouns",
+      "examples": {
+        "Suzuki": [
+          "Suzuki",
+          "Suzuki-em",
+          "Suzuki-is",
+          "Suzuki-ei"
+        ],
+        "Claude": [
+          "Claude",
+          "Claude-em",
+          "Claude-is",
+          "Claude-ei"
+        ],
+        "Kobe": [
+          "Kobe",
+          "Kobe-em",
+          "Kobe-is",
+          "Kobe-ei"
+        ],
+        "Kyushu": [
+          "Kyushu",
+          "Kyushu-em",
+          "Kyushu-is",
+          "Kyushu-ei"
         ]
       }
     }
@@ -1128,7 +1157,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "settled": [
         "Propositus",
         "Approbatus",
-        "Reiectus",
+        "Rejectus",
         "Completus",
         "Obsolescente"
       ],
@@ -1201,7 +1230,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
     {
       "id": "secundum",
       "scene": "論理・基準",
-      "aurea": "Secundum normam novam laboramos.",
+      "aurea": "Conforme normam novam laboramos.",
       "gloss": "新しい基準に従って私たちは働く",
       "classical": "Secundum normam novam laboramus.",
       "cognates": {
@@ -1462,7 +1491,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "id": 22,
       "part": "classical",
       "latin": "Canis carnem edit.",
-      "aurea_v7_ga": "Canis carnem edit.",
+      "aurea_v7_ga": "Cane carnem edit.",
       "gloss": "犬は肉を食べる",
       "tag": "部分属格廃止→ACC"
     },
@@ -1934,7 +1963,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "id": 81,
       "part": "module",
       "latin": "Secundum normam novam nos laboramus.",
-      "aurea_v7_ga": "Secundum normam novam laboramos.",
+      "aurea_v7_ga": "Conforme normam novam laboramos.",
       "gloss": "新しい基準に従って私たちは働く",
       "tag": "前置詞21語・ゼロ主語・一致"
     },
@@ -1998,7 +2027,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "id": 89,
       "part": "module",
       "latin": "Homo tamquam civis legem observat; proinde pax manet.",
-      "aurea_v7_ga": "Homo como civis legem observat; ergo pax manet.",
+      "aurea_v7_ga": "Homo como cive legem observat; ergo pax manet.",
       "gloss": "人間は市民としての資格において法を守る；したがって平和が保たれる",
       "tag": "役割como一致・ergo一本化"
     },
@@ -2205,6 +2234,39 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
     },
     "inferential_negation": "non est que + indicative (Romance inferential construction, 2026-11-28)"
   },
+  "syntax_v9_dialectica": {
+    "coordinators_6": [
+      "et",
+      "sed",
+      "aut",
+      "nec",
+      "neque",
+      "sive"
+    ],
+    "manner_hypothetical": "quasi",
+    "polite_conditional_verbs": [
+      "proponeria",
+      "desideraria",
+      "poteria",
+      "diceria"
+    ],
+    "present_perfect_passive": "PP_A + statu ha",
+    "permission_light_verb": "permisu habere",
+    "decl3_e_normalized_nominatives": [
+      "cive",
+      "pane",
+      "cane",
+      "hoste",
+      "die",
+      "re",
+      "specie",
+      "facie",
+      "interfacie",
+      "serie",
+      "fide"
+    ],
+    "preposed_2word_genitive_fixed": true
+  },
   "technica_v8": {
     "appendix_file": "cataclysm/AUREA_TECHNICA_APPENDIX.md",
     "inference": [
@@ -2222,7 +2284,7 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "settled": [
         "Propositus",
         "Approbatus",
-        "Reiectus",
+        "Rejectus",
         "Completus",
         "Obsolescente"
       ],
@@ -2456,8 +2518,8 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "id": 110,
       "part": "empirical",
       "latin": "Filius boni regis aquam frigida manu bibit.",
-      "aurea_v7_ga": "Filius bonis regis cum manum frigidum aquam bibit.",
-      "aurea_v8_ga": "Filius bonis regis cum manum frigidum aquam bibit.",
+      "aurea_v7_ga": "Bonis regis filius cum manum frigidum aquam bibit.",
+      "aurea_v8_ga": "Bonis regis filius cum manum frigidum aquam bibit.",
       "gloss": "善良な王の息子は冷たい手で水を飲む",
       "tag": "ロマンス安定コア語＋案A4格総合(Uban2026)"
     }
@@ -2655,6 +2717,15 @@ LEXICON: Dict[str, Dict[str, Any]] = {
     "quem":      {"pos": "PRON", "lemma": "qui",  "stem": "qem",  "case": "acc", "rel_wh": True, "animate": True},
     "cuis":      {"pos": "PRON", "lemma": "qui",  "stem": "cuis", "case": "gen", "rel_wh": True},
     "cui":       {"pos": "PRON", "lemma": "qui",  "stem": "cui",  "case": "dat", "rel_wh": True},
+    "quale":     {"pos": "ADJ",  "lemma": "quale",   "stem": "qual", "case": "nom", "gender": "m", "number": "sg", "b_class": True, "rel_wh": True},
+    "qualem":    {"pos": "ADJ",  "lemma": "quale",   "stem": "qual", "case": "acc", "gender": "m", "number": "sg", "b_class": True, "rel_wh": True},
+    "qualis":    {"pos": "ADJ",  "lemma": "quale",   "stem": "qual", "case": "gen", "gender": "m", "number": "sg", "b_class": True, "rel_wh": True},
+    "qualei":    {"pos": "ADJ",  "lemma": "quale",   "stem": "qual", "case": "dat", "gender": "m", "number": "sg", "b_class": True, "rel_wh": True},
+    "quali":     {"pos": "ADJ",  "lemma": "quale",   "stem": "qual", "case": "nom", "gender": "m", "number": "pl", "b_class": True, "rel_wh": True},
+    "quales":    {"pos": "ADJ",  "lemma": "quale",   "stem": "qual", "case": "acc", "gender": "m", "number": "pl", "b_class": True, "rel_wh": True},
+    "qualum":    {"pos": "ADJ",  "lemma": "quale",   "stem": "qual", "case": "gen", "gender": "m", "number": "pl", "b_class": True, "rel_wh": True},
+    "qualibus":  {"pos": "ADJ",  "lemma": "quale",   "stem": "qual", "case": "dat", "gender": "m", "number": "pl", "b_class": True, "rel_wh": True},
+    "statu":     {"pos": "V",    "lemma": "esse",    "stem": "stat", "person": 0, "number": "sg", "tense": "pp", "mood": "ind", "voice": "pass_part", "pp": "statu", "inf": "esse"},
     "quid":      {"pos": "PRON", "lemma": "quid", "stem": "qid",  "case": "acc", "rel_wh": True},
     "nemo":      {"pos": "PRON", "lemma": "nemo", "stem": "nem",  "case": "nom", "person": 3, "number": "sg", "animate": True,  "neg_pron": True},
     "nihil":     {"pos": "PRON", "lemma": "nihil","stem": "nil",  "case": "acc", "person": 3, "number": "sg", "animate": False, "neg_pron": True},
@@ -2684,7 +2755,10 @@ LEXICON: Dict[str, Dict[str, Any]] = {
     "de":        {"pos": "PREP", "lemma": "de",      "stem": "de"},
     "contra":    {"pos": "PREP", "lemma": "contra",  "stem": "contr"},
     "pe":        {"pos": "PREP", "lemma": "pe",      "stem": "pe"},
+    "conforme":  {"pos": "PREP", "lemma": "conforme","stem": "conform"},
     "et":        {"pos": "CONJ", "lemma": "et",      "stem": "et"},
+    "aut":       {"pos": "CONJ", "lemma": "aut",     "stem": "aut"},
+    "quasi":     {"pos": "CONJ", "lemma": "quasi",   "stem": "quasi"},
     "si":        {"pos": "CONJ", "lemma": "si",      "stem": "si",      "conditional": True},
     "sed":       {"pos": "CONJ", "lemma": "sed",     "stem": "sed"},
     "que":       {"pos": "CONJ", "lemma": "que",     "stem": "que"},
@@ -2749,6 +2823,10 @@ LEXICON: Dict[str, Dict[str, Any]] = {
     "kenji":     {"pos": "N", "lemma": "kenji",     "stem": "kenji",    "case": "acc", "gender": "m", "number": "sg", "animate": True,  "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
     "tokyo":     {"pos": "N", "lemma": "tokyo",     "stem": "tokyo",    "case": "obl", "gender": "m", "number": "sg", "animate": False, "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
     "shinjuku":  {"pos": "N", "lemma": "shinjuku",  "stem": "shinjuku", "case": "obl", "gender": "m", "number": "sg", "animate": False, "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
+    "suzuki":    {"pos": "N", "lemma": "suzuki",    "stem": "suzuki",   "case": "obl", "gender": "m", "number": "sg", "animate": True,  "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
+    "claude":    {"pos": "N", "lemma": "claude",    "stem": "claude",   "case": "obl", "gender": "m", "number": "sg", "animate": True,  "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
+    "kobe":      {"pos": "N", "lemma": "kobe",      "stem": "kobe",     "case": "obl", "gender": "m", "number": "sg", "animate": False, "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
+    "kyushu":    {"pos": "N", "lemma": "kyushu",    "stem": "kyushu",   "case": "obl", "gender": "m", "number": "sg", "animate": False, "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
     "python":    {"pos": "N", "lemma": "python",    "stem": "python",   "case": "acc", "gender": "m", "number": "sg", "animate": False, "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
     "iphone":    {"pos": "N", "lemma": "iphone",    "stem": "iphone",   "case": "acc", "gender": "m", "number": "sg", "animate": False, "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
     "visa":      {"pos": "N", "lemma": "visa",      "stem": "visa",     "case": "obl", "gender": "f", "number": "sg", "animate": False, "mass": False, "loanword": True, "bypass_phonology": True, "lex_tier": "T1"},
@@ -3047,6 +3125,10 @@ LEXICON: Dict[str, Dict[str, Any]] = {
     "operi":         {"pos": "N",    "lemma": "opus",          "stem": "op",         "case": "dat", "gender": "m", "number": "sg", "animate": False, "mass": False},
     "completu":      {"pos": "V",    "lemma": "complere",      "stem": "complet",    "person": 0, "number": "sg", "tense": "pp",   "mood": "ind", "voice": "pass_part", "pp": "completu", "inf": "complere"},
     "civis":         {"pos": "N",    "lemma": "civis",         "stem": "civ",        "case": "nom", "gender": "m", "number": "sg", "animate": True,  "mass": False},
+    "cive":          {"pos": "N",    "lemma": "civis",         "stem": "civ",        "case": "nom", "gender": "m", "number": "sg", "animate": True},
+    "cane":          {"pos": "N",    "lemma": "canis",         "stem": "can",        "case": "nom", "gender": "m", "number": "sg", "animate": True},
+    "pane":          {"pos": "N",    "lemma": "panis",         "stem": "pan",        "case": "nom", "gender": "m", "number": "sg"},
+    "hoste":         {"pos": "N",    "lemma": "hostis",        "stem": "host",       "case": "nom", "gender": "m", "number": "sg", "animate": True},
     "observat":      {"pos": "V",    "lemma": "observare",     "stem": "observ",     "person": 3, "number": "sg", "tense": "pres", "mood": "ind", "voice": "act", "pp": "observatu","inf": "observare"},
     "pax":           {"pos": "N",    "lemma": "pax",           "stem": "pac",        "case": "nom", "gender": "f", "number": "sg", "animate": False, "mass": False},
     "stat":          {"pos": "V",    "lemma": "stare",         "stem": "st",         "person": 3, "number": "sg", "tense": "pres", "mood": "ind", "voice": "act", "pp": "statu",    "inf": "stare"},
@@ -4732,7 +4814,7 @@ def split_aurea_clauses(tokens: List[Token]) -> List[Tuple[List[Token], Optional
     clauses: List[Tuple[List[Token], Optional[Token]]] = []
     current: List[Token] = []
     for tok in tokens:
-        if tok["pos"] == "CONJ" and tok["lemma"] in ("et", "sed", "que"):
+        if tok["pos"] == "CONJ" and tok["lemma"] in ("et", "sed", "que", "quasi", "aut"):
             clauses.append((current, tok))
             current = []
         else:
@@ -5613,16 +5695,18 @@ def _aurea_noun_to_dat(t: Token) -> str:
         return "administratorei"
     if lemma == "rex":
         return "regei"
-    if lo.endswith("ei") and len(lo) > 3:
+    if (lo.endswith("ei") and len(lo) > 3) or lo == "rei":
         return lo
     if t["gender"] == "f":
         return stem + "ei"
     if (
         t.get("decl") == 3
         or lemma.endswith(("io", "tas", "tudo", "tor", "x", "or", "is", "es"))
-        or (lo.endswith("e") and not lo.endswith("ae") and t["case"] == "abl")
+        or (lo.endswith("e") and not lo.endswith("ae") and (t["case"] in ("abl", "nom") or t.get("is_unknown")))
         or (lo.endswith("i") and t["case"] == "dat" and lemma not in AUREA_DECL2_M_LEMMAS)
     ):
+        if lo.endswith("e") and stem == lo and len(lo) >= 2:
+            return lo[:-1] + "ei"
         return stem + "ei"
     return stem + "o"
 
@@ -5660,7 +5744,7 @@ def _aurea_inflect_proper(surface: str, target_case: str) -> Tuple[str, str, str
     base = _STRIP_HYPH_CASE_RE.sub("", surface)
     if target_case == "nom":
         return base, base, ""
-    if _aurea_is_acronym_or_mixed(base):
+    if _aurea_is_acronym_or_mixed(base) or (base.lower().endswith(("i", "e", "u")) and len(base) >= 2):
         suf = {"acc": "-em", "gen": "-is", "dat": "-ei"}[target_case]
         return base + suf, base, suf
     if base.endswith("a") and len(base) >= 2:
@@ -5674,6 +5758,90 @@ def _aurea_inflect_proper(surface: str, target_case: str) -> Tuple[str, str, str
         return base + suf, base, suf
     suf = {"acc": "em", "gen": "is", "dat": "ei"}[target_case]
     return base + suf, base, suf
+
+
+AUREA_DECL3_E_NOM_MAP: Dict[str, str] = {
+    "civis": "cive",
+    "panis": "pane",
+    "canis": "cane",
+    "hostis": "hoste",
+    "dies": "die",
+    "res": "re",
+    "species": "specie",
+    "facies": "facie",
+    "interfacies": "interfacie",
+    "series": "serie",
+    "fides": "fide",
+}
+
+_CL_PERF2_IRREG: Dict[str, Tuple[str, str]] = {
+    "vid": ("videre", "vid"), "vic": ("vincere", "vinc"), "fec": ("facere", "fac"),
+    "dix": ("dicere", "dic"), "ded": ("dare", "d"), "fu": ("esse", "es"),
+    "habu": ("habere", "hab"), "stet": ("stare", "st"), "tul": ("ferre", "fer"),
+    "volu": ("volere", "vol"),
+}
+
+_CL_PERF2_STEM_MAP: Dict[str, Tuple[str, str]] = {
+    "scrips": ("scribere", "scrib"), "descrips": ("describere", "describ"),
+    "inscrips": ("inscribere", "inscrib"), "transcrips": ("transcribere", "transcrib"),
+    "mis": ("mittere", "mitt"), "permis": ("permittere", "permitt"),
+    "admis": ("admittere", "admitt"), "promis": ("promittere", "promitt"),
+    "transmis": ("transmittere", "transmitt"), "cep": ("capere", "cap"),
+    "accep": ("accipere", "accip"), "recep": ("recipere", "recip"),
+    "dux": ("ducere", "duc"), "trax": ("trahere", "trah"), "rex": ("regere", "reg"),
+    "posu": ("ponere", "pon"), "cucurr": ("currere", "curr"),
+    "ven": ("venire", "ven"), "inven": ("invenire", "inven"), "perven": ("pervenire", "perven"),
+    "sens": ("sentire", "sent"), "claus": ("claudere", "claud"), "aperu": ("aperire", "aper"),
+    "mans": ("manere", "man"), "press": ("premere", "prem"), "flux": ("fluere", "flu"),
+    "strux": ("struere", "stru"), "rup": ("rumpere", "rump"), "eg": ("agere", "ag"),
+    "freg": ("frangere", "frang"), "cecid": ("cadere", "cad"),
+    "intellex": ("intellegere", "intelleg"), "colleg": ("colligere", "collig"), "eleg": ("eligere", "elig"),
+}
+
+_IRREG2_PERF_RE = re.compile(r"^(vid|vic|fec|dix|ded|fu|habu|stet|tul|volu)(is|ites)$")
+_CL_PERF2_RE = re.compile(r"^([a-z]{2,})isti(s?)$")
+
+
+def _aurea_oov_perf2(t: Token) -> Optional[Token]:
+    if not t.get("is_unknown"):
+        return None
+    lo = t["raw"]
+    m_ir = _IRREG2_PERF_RE.match(lo)
+    if m_ir:
+        base, suf = m_ir.group(1), m_ir.group(2)
+        lem, p_stem = _CL_PERF2_IRREG[base]
+        return clone_token(
+            t, pos="V", lemma=lem, inf=lem, stem=p_stem,
+            tense="perf", mood="ind", voice="act",
+            person=2, number=("pl" if suf == "ites" else "sg"),
+            case="none", already_reg_perf=True,
+        )
+    m_cl = _CL_PERF2_RE.match(lo)
+    if not m_cl:
+        return None
+    base = m_cl.group(1)
+    num = "pl" if m_cl.group(2) == "s" else "sg"
+    if base in _CL_PERF2_IRREG:
+        lem, p_stem = _CL_PERF2_IRREG[base]
+    elif base.endswith("av") and len(base) >= 3:
+        p_stem = base[:-2]
+        lem = p_stem + "are"
+    elif base.endswith("iv") and len(base) >= 3:
+        p_stem = base[:-2]
+        lem = p_stem + "ire"
+    elif base in _CL_PERF2_STEM_MAP:
+        lem, p_stem = _CL_PERF2_STEM_MAP[base]
+    elif base.endswith("u") and len(base) >= 3:
+        p_stem = base[:-1]
+        lem = p_stem + "ere"
+    else:
+        p_stem = base
+        lem = base + "ere"
+    return clone_token(
+        t, pos="V", lemma=lem, inf=lem, stem=p_stem,
+        tense="perf", mood="ind", voice="act",
+        person=2, number=num, case="none",
+    )
 
 
 def _aurea_noun_to_acc(t: Token) -> str:
@@ -5988,6 +6156,54 @@ def apply_a01(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
             changed = True
             i += 1
             continue
+        if lo == "secundum" and t["pos"] == "PREP":
+            norm.append(clone_token(t, text="conforme", lemma="conforme", stem="conform"))
+            changed = True
+            notes.append("前置詞更新: secundum -> conforme")
+            i += 1
+            continue
+        if lo == "da" and t["pos"] == "PREP":
+            if t.get("punct") or i + 1 >= len(work) or work[i + 1]["pos"] not in ("N", "PRON", "DET", "ADJ", "NUM"):
+                is_imp_da = True
+            else:
+                nxt_da = work[i + 1]
+                has_cl_verb = False
+                for k_da in range(i + 1, len(work)):
+                    wk = work[k_da]
+                    if wk["pos"] in ("V", "AUX") or _aurea_oov_perf2(wk) is not None:
+                        has_cl_verb = True
+                        break
+                    if wk["pos"] == "CONJ" and wk["lemma"] in (
+                        "et", "sed", "aut", "nec", "neque", "sive",
+                        "que", "quod", "ut", "si", "quia", "quando", "dum", "etsi", "dummodo", "quasi",
+                    ):
+                        break
+                    if wk.get("punct") in (".", "!", "?", ";", ","):
+                        break
+                is_imp_da = (
+                    (nxt_da["pos"] == "PRON" and nxt_da["case"] == "dat")
+                    or (
+                        not has_cl_verb
+                        and not (nxt_da.get("orig_cap") and (nxt_da.get("is_unknown") or nxt_da.get("loanword")) and nxt_da["case"] != "dat")
+                    )
+                )
+            if is_imp_da:
+                norm.append(clone_token(
+                    t, pos="V", lemma="dare", stem="d",
+                    person=2, number="sg", tense="pres", mood="imp",
+                    voice="act", pp="datu", inf="dare", case="none",
+                ))
+            else:
+                norm.append(clone_token(t, text="ab", lemma="ab", stem="ab", agentive=False))
+                changed = True
+                notes.append("前置詞更新: da -> ab")
+            i += 1
+            continue
+        oov_p2 = _aurea_oov_perf2(t)
+        if oov_p2 is not None:
+            norm.append(oov_p2)
+            i += 1
+            continue
         if lo == "pe" and t["pos"] == "PREP":
             changed = True
             notes.append("有生対格pe廃止")
@@ -6072,6 +6288,10 @@ def apply_a02(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
     for cl_idx, (cl, sep) in enumerate(clauses):
         has_motion = any(x["pos"] == "V" and x["lemma"] in AUREA_MOTION_VERBS for x in cl)
         fin_verbs = [x for x in cl if x["pos"] == "V" and x["tense"] not in ("inf", "pp", "ger")]
+        has_copula_clause = any(
+            x.get("copula") or (x["pos"] in ("V", "AUX") and x["lemma"] in ("esse", "stare"))
+            for x in cl
+        ) and not any(x.get("state_pass") or (x["pos"] == "V" and x["voice"] in ("pass", "pass_part")) or x.get("prog_trig") for x in cl)
         prev_cl_et_has_subj = False
         if cl_idx > 0:
             prev_cl, prev_sep = clauses[cl_idx - 1]
@@ -6114,8 +6334,12 @@ def apply_a02(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                 )
             if t.get("loanword") or t.get("bypass_phonology"):
                 orig_surf = t.get("orig_surface") or t["text"]
-                if t.get("proper_inflected") or _HYPH_CASE_SUF_RE.match(orig_surf):
-                    t = clone_token(t, text=orig_surf, bypass_phonology=True, bypass_orthography=True, lex_tier="T1")
+                m_hyph = _HYPH_CASE_SUF_RE.match(orig_surf)
+                if t.get("proper_inflected") or m_hyph:
+                    extra_prop: Dict[str, Any] = {}
+                    if m_hyph and not t.get("proper_base"):
+                        extra_prop = {"proper_base": m_hyph.group(1), "proper_suffix": "-" + m_hyph.group(2), "proper_inflected": True}
+                    t = clone_token(t, text=orig_surf, bypass_phonology=True, bypass_orthography=True, lex_tier="T1", **extra_prop)
                     if t["case"] == "nom":
                         seen_proper_nom = True
                     notes.append(f"固有名屈折維持({orig_surf})")
@@ -6128,7 +6352,11 @@ def apply_a02(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                     target_case = "acc"
                 else:
                     has_12_or_imp = any(v["person"] in (1, 2) or v["mood"] == "imp" for v in fin_verbs)
-                    if has_explicit_nonproper_nom or seen_proper_nom or has_12_or_imp:
+                    has_prior_nom = any(x["pos"] in ("N", "PRON") and x["case"] == "nom" for x in new_cl)
+                    if (
+                        has_explicit_nonproper_nom
+                        and not (has_copula_clause and not has_prior_nom and not seen_proper_nom and not has_12_or_imp)
+                    ) or seen_proper_nom or has_12_or_imp:
                         target_case = "acc"
                     else:
                         target_case = "nom"
@@ -6253,6 +6481,10 @@ def apply_a03(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
         if has_causative and has_inf and len(acc_nouns) >= 2:
             causee_target = next((x for x in acc_nouns if x.get("animate")), acc_nouns[0])
 
+        has_passive_in_cl = any(
+            x.get("state_pass") or x.get("gerundive") or (x["pos"] == "V" and x["voice"] in ("pass", "pass_part"))
+            for x in cl
+        )
         new_cl: List[Token] = []
         i = 0
         while i < len(cl):
@@ -6276,8 +6508,8 @@ def apply_a03(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                 notes.append(f"外的Force受動(Ongenae2026): {t['text']} -> per {acc_txt}")
                 i += 1
                 continue
-            # Agentive preposition a / ab / da -> per (+ ACC)
-            if t["pos"] == "PREP" and (t.get("agentive") or t["lemma"] == "ab"):
+            # Agentive preposition a / ab / da -> per (+ ACC) only in passive/gerundive clauses (origin ab stays ab in active!)
+            if t["pos"] == "PREP" and ((t.get("agentive") or t["lemma"] == "ab") and has_passive_in_cl):
                 new_cl.append(clone_token(t, text="per", lemma="per", stem="per", agentive=True))
                 changed = True
                 notes.append(f"受動動作主: {t['text']} -> per")
@@ -6387,11 +6619,12 @@ def apply_a04(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
             out_clauses.append((cl, sep))
             continue
         has_motion = any(x["pos"] == "V" and x["lemma"] in AUREA_MOTION_VERBS for x in cl)
-        has_pl_verb = any(x["pos"] == "V" and x["number"] == "pl" and x["tense"] not in ("inf", "pp", "ger") for x in cl)
+        has_pl_verb = any(x["pos"] in ("V", "AUX") and x["number"] == "pl" and x["tense"] not in ("inf", "pp", "ger") for x in cl)
         has_ditrans_verb = any(
             x["pos"] == "V" and x["lemma"] in ("dare", "dicere", "mittere", "offerre", "tradere", "promittere", "scribere", "reddere")
             for x in cl
         )
+        has_imp_verb = any(x["pos"] == "V" and x["mood"] == "imp" and x["tense"] not in ("inf", "pp", "ger") for x in cl)
         has_explicit_nom_subj = any(x["pos"] in ("N", "PRON") and x["case"] == "nom" for x in cl)
         new_cl: List[Token] = []
         prev_prep: Optional[str] = None
@@ -6555,7 +6788,7 @@ def apply_a04(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                 notes.append("部分属格廃止: salis -> paucum salem")
                 i += 1
                 continue
-            if lo == "panis" and t["case"] == "gen":
+            if lo == "panis" and t["case"] == "gen" and any(x["lemma"] == "habere" for x in cl):
                 new_cl.append(clone_token(t, text="panem", case="acc"))
                 changed = True
                 i += 1
@@ -6653,6 +6886,32 @@ def apply_a04(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                     t = clone_token(t, text="fluminem", gender="m", case="acc")
                     changed = True
                     notes.append("案A第3単数対格(-em): flumen -> fluminem")
+                elif lo in ("civis", "canis") and t["case"] == "nom" and t["number"] == "sg" and (
+                    (new_cl and new_cl[-1]["case"] == "gen")
+                    or (
+                        not (new_cl and new_cl[-1]["text"].lower() == "como")
+                        and not any(x.get("copula") or (x["pos"] in ("V", "AUX") and x["lemma"] in ("esse", "stare")) for x in cl)
+                        and (
+                            any(x["pos"] in ("N", "PRON") and x["case"] == "nom" for x in new_cl)
+                            or (
+                                nxt is not None
+                                and nxt["pos"] == "N"
+                                and any(x is not t and x["pos"] in ("N", "PRON") and x["case"] == "nom" for x in cl)
+                            )
+                        )
+                    )
+                ):
+                    t = clone_token(t, case="gen")
+                elif lo in AUREA_DECL3_E_NOM_MAP and (
+                    (t["case"] == "nom" and t["number"] == "sg")
+                    or (lo in ("dies", "species", "facies", "interfacies", "series", "fides") and t["case"] == "nom" and not has_pl_verb)
+                    or (lo == "hostis" and t["case"] == "gen" and not has_explicit_nom_subj and (i == 0 or (new_cl and new_cl[-1]["text"].lower() == "como")))
+                    or (lo == "panis" and t["case"] == "gen" and not any(x["lemma"] == "habere" for x in cl) and not (nxt is not None and nxt["pos"] == "N") and not (new_cl and new_cl[-1]["pos"] == "N"))
+                ):
+                    e_txt = AUREA_DECL3_E_NOM_MAP[lo]
+                    t = clone_token(t, text=e_txt, case="nom", number="sg", decl=3)
+                    changed = True
+                    notes.append(f"案A第3単主格(-e): {lo} -> {e_txt}")
                 elif t["case"] == "voc":
                     nom_txt = t["stem"] + "us" if t["gender"] == "m" and t["number"] == "sg" else t["text"]
                     t = clone_token(t, text=nom_txt, case="nom")
@@ -6661,7 +6920,7 @@ def apply_a04(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                 # Plan A (v7.0 Zero-Collision) noun case upgrades
                 elif t["case"] == "gen" and t["number"] == "sg" and not lo.endswith("is"):
                     # Disambiguate Latin homographic -ae (DAT.SG vs NOM.PL vs GEN.SG) and -i (NOM.PL vs GEN.SG)
-                    if lo == "puellae" and has_ditrans_verb and has_explicit_nom_subj:
+                    if lo == "puellae" and has_ditrans_verb and (has_explicit_nom_subj or has_imp_verb):
                         dat_sg_txt = _aurea_noun_to_dat(t)
                         t = clone_token(t, text=dat_sg_txt, case="dat")
                         changed = True
@@ -6672,6 +6931,29 @@ def apply_a04(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                     elif lo == "servi" and has_pl_verb and any(x["case"] == "gen" and x["text"].lower().endswith("is") for x in new_cl):
                         t = clone_token(t, case="nom", number="pl")
                         has_explicit_nom_subj = True
+                    elif (
+                        t.get("is_unknown")
+                        and lo.endswith("i")
+                        and not lo.endswith("ei")
+                        and has_pl_verb
+                        and not has_explicit_nom_subj
+                        and not any(x["pos"] == "N" and x["case"] == "nom" for x in new_cl)
+                        and (nxt is None or nxt["case"] != "nom" or (nxt["pos"] == "ADJ" and nxt["number"] == "pl"))
+                    ):
+                        t = clone_token(t, case="nom", number="pl")
+                        has_explicit_nom_subj = True
+                    elif (
+                        t.get("is_unknown")
+                        and lo.endswith("i")
+                        and not lo.endswith("ei")
+                        and has_pl_verb
+                        and len(new_cl) >= 1
+                        and new_cl[-1]["pos"] == "N"
+                        and new_cl[-1]["case"] == "nom"
+                        and new_cl[-1]["number"] == "pl"
+                        and (nxt is None or nxt["pos"] not in ("N", "ADJ"))
+                    ):
+                        t = clone_token(t, pos="ADJ", case="nom", number="pl")
                     else:
                         gen_txt = _aurea_noun_to_gen(t)
                         t = clone_token(t, text=gen_txt, case="gen")
@@ -6692,8 +6974,20 @@ def apply_a04(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                         changed = True
                         notes.append(f"案A単数与格(-ei): {lo} -> {dat_sg_txt}")
                 elif t["case"] == "nom" and t["number"] == "pl" and lo.endswith("es"):
-                    # Disambiguate 3rd-decl plural -es: if an explicit NOM.PL subject already appeared earlier, treat as ACC.PL (S < O)
-                    if any(x["pos"] in ("N", "PRON") and x["case"] == "nom" and x["number"] == "pl" for x in new_cl):
+                    # Disambiguate 3rd-decl plural -es: agreeing Class-B ADJ after first NOM.PL subject -> -i; second NP -> ACC.PL (S < O)
+                    if (
+                        len(new_cl) >= 1
+                        and new_cl[-1]["pos"] == "N"
+                        and new_cl[-1]["case"] == "nom"
+                        and new_cl[-1]["number"] == "pl"
+                        and not any(x["pos"] in ("N", "PRON") and x["case"] == "nom" and x["number"] == "pl" for x in new_cl[:-1])
+                        and (nxt is None or nxt["pos"] not in ("N", "ADJ"))
+                    ):
+                        adj_pl_txt = t["stem"] + "i"
+                        t = clone_token(t, text=adj_pl_txt, pos="ADJ", case="nom", number="pl")
+                        changed = True
+                        notes.append(f"案A B類複数主格(-i): {lo} -> {adj_pl_txt}")
+                    elif any(x["pos"] in ("N", "PRON") and x["case"] == "nom" and x["number"] == "pl" for x in new_cl):
                         t = clone_token(t, case="acc")
                     else:
                         nom_pl_txt = _aurea_noun_to_nom_pl(t)
@@ -6789,11 +7083,25 @@ def apply_a05(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                 notes.append(f"-mente副詞: {lo} -> {m_txt}")
                 continue
 
+            has_excl_end = bool(cl and cl[-1].get("punct") == "!")
+            if t["pos"] == "AUX" and lo == "sta" and has_excl_end and not has_nom_subj and not has_in_pp and not has_state_adj and not has_explicit_pp and not has_prog and len(cl) <= 2:
+                new_cl.append(clone_token(t, text="mane", pos="V", lemma="manere", stem="man", mood="imp", tense="pres", person=2, number="sg"))
+                changed = True
+                notes.append("命令形衝突回避: sta(imp) -> mane")
+                continue
+
             if t["pos"] == "V":
                 p, num = t["person"], t["number"]
                 key = f"{p}_{num}"
                 inf_form = t.get("inf") or (t["stem"] + "are")
                 pp_form = regularize_aurea_pp(t)
+
+                # Plan-A v9.0: 2sg imperative of stare ("sta") -> "mane"
+                if t["lemma"] == "stare" and t["mood"] == "imp" and p == 2 and num == "sg":
+                    new_cl.append(clone_token(t, text="mane", lemma="manere", stem="man", mood="imp", tense="pres"))
+                    changed = True
+                    notes.append("命令形衝突回避: sta(imp) -> mane")
+                    continue
 
                 # v8.0: Inferential "Non est que" takes indicative (timeam -> timeo)
                 if is_after_non_est_que and t["mood"] == "subj" and lo == "timeam":
@@ -6984,7 +7292,7 @@ def apply_a05(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
 
                 # 13. Present 1pl/2pl -mos / -tes unification
                 if t["tense"] == "pres" and t["mood"] == "ind":
-                    if p == 1 and num == "pl" and lo.endswith("mus"):
+                    if p == 1 and num == "pl" and lo.endswith("mus") and lo != "domus":
                         if lo.endswith("imus") and inf_form.endswith("ere"):
                             new_txt = lo[:-4] + "emos"
                         else:
@@ -7070,11 +7378,45 @@ def apply_a06(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
             notes.append("勧誘小辞文頭配置: Vamos, + SOV 1複")
 
         # 3. Contrastive verbless negation ("Non ist librum,") or complex comparative/relative/date/topic clauses: preserve structure
+        # (still prepose 2-word genitive [Head Adj.GEN N.GEN] -> [Adj.GEN N.GEN Head] per EBNF v9.0)
         has_fin_or_nonfin = any(x["pos"] in ("V", "AUX") for x in cl)
         if not has_fin_or_nonfin:
-            out_clauses.append(([vamos_prefix] + cl if vamos_prefix else cl, sep))
+            gen_cl: List[Token] = []
+            gk = 0
+            while gk < len(cl):
+                gt = cl[gk]
+                if (
+                    gt["pos"] in ("N", "PRON")
+                    and gt["case"] in ("nom", "acc", "dat")
+                    and gk + 2 < len(cl)
+                    and cl[gk + 1]["pos"] in ("ADJ", "DET", "N")
+                    and cl[gk + 1]["case"] == "gen"
+                    and cl[gk + 2]["pos"] == "N"
+                    and cl[gk + 2]["case"] == "gen"
+                    and not (
+                        gk + 3 < len(cl)
+                        and cl[gk + 3]["pos"] in ("N", "PRON")
+                        and cl[gk + 3]["case"] in ("nom", "acc", "dat")
+                        and cl[gk + 1]["text"].lower().endswith("is")
+                        and cl[gk + 1]["raw"].endswith("is")
+                    )
+                ):
+                    gp_end = cl[gk + 2].get("punct") or ""
+                    gen_cl.extend([
+                        clone_token(cl[gk + 1], punct=""),
+                        clone_token(cl[gk + 2], punct=""),
+                        clone_token(gt, punct=gp_end),
+                    ])
+                    changed = True
+                    notes.append("2語属格前置: [Adj_GEN N_GEN Head]")
+                    gk += 3
+                    continue
+                gen_cl.append(gt)
+                gk += 1
+            out_clauses.append(([vamos_prefix] + gen_cl if vamos_prefix else gen_cl, sep))
             continue
 
+        is_initial_imp = bool(cl and cl[0]["pos"] == "V" and cl[0]["mood"] == "imp" and cl[0]["lemma"] == "dare")
         has_special_order = any(
             x.get("rel_wh") or x.get("cmp_std") or x["pos"] == "NUM" or x.get("polite")
             or x.get("discourse") or x["text"].lower() in ("como", "salvo", "ergo")
@@ -7084,7 +7426,7 @@ def apply_a06(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
         # Exception: allow "Modo solum un librum legevi." to linearize with modo at clause start
         if any(x.get("restrictive_solum") for x in cl):
             has_special_order = False
-        if has_special_order or is_que_subclause:
+        if has_special_order or is_que_subclause or is_initial_imp:
             # Still ensure nisi->si...non inserts pre-verbal non if needed
             if has_from_nisi and not any(x["pos"] == "NEG" for x in cl):
                 v_idx = next((k for k, x in enumerate(cl) if x["pos"] in ("V", "AUX") and x["tense"] != "inf"), len(cl) - 1)
@@ -7240,6 +7582,21 @@ def apply_a06(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                     head = cl[i + 1]
                     unit = [t, head]
                     j = i + 2
+                    if head["case"] == "gen" and j < len(cl) and cl[j]["pos"] == "N":
+                        head2 = cl[j]
+                        unit.append(head2)
+                        j += 1
+                        if j < len(cl) and cl[j]["pos"] == "ADJ" and cl[j]["case"] == head2["case"] and not (head2["case"] == "nom" and has_copula_fin):
+                            unit.append(cl[j])
+                            j += 1
+                        if head2["case"] == "dat":
+                            ios_pps.extend(unit)
+                        elif head2["case"] == "acc":
+                            dos.extend(unit)
+                        else:
+                            subjs.extend(unit)
+                        i = j
+                        continue
                     if j < len(cl) and cl[j]["pos"] == "ADJ" and cl[j]["case"] == head["case"] and not (head["case"] == "nom" and has_copula_fin):
                         unit.append(cl[j])
                         j += 1
@@ -7282,6 +7639,28 @@ def apply_a06(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                 if j < len(cl) and cl[j]["pos"] == "ADJ" and cl[j]["case"] == t["case"] and not (t["case"] == "nom" and has_copula_fin):
                     unit.append(cl[j])
                     j += 1
+                if (
+                    t["case"] in ("nom", "acc", "dat")
+                    and j + 1 < len(cl)
+                    and cl[j]["pos"] in ("ADJ", "DET", "N")
+                    and cl[j]["case"] == "gen"
+                    and cl[j + 1]["pos"] == "N"
+                    and cl[j + 1]["case"] == "gen"
+                    and not (
+                        j + 2 < len(cl)
+                        and cl[j + 2]["pos"] in ("N", "PRON")
+                        and cl[j + 2]["case"] in ("nom", "acc", "dat")
+                        and cl[j]["text"].lower().endswith("is")
+                        and cl[j]["raw"].endswith("is")
+                    )
+                ):
+                    # Prepose 2-word genitive: [Head] [Adj_GEN] [N_GEN] -> [Adj_GEN] [N_GEN] [Head]
+                    target_slot = dos if t["case"] == "acc" else (ios_pps if t["case"] == "dat" else subjs)
+                    target_slot.extend([cl[j], cl[j + 1]] + unit)
+                    changed = True
+                    notes.append("2語属格前置: [Adj_GEN N_GEN Head]")
+                    i = j + 2
+                    continue
                 if t["case"] == "dat":
                     ios_pps.extend(unit)
                 elif t["case"] == "gen" and j < len(cl) and cl[j]["pos"] == "N":
@@ -7291,11 +7670,6 @@ def apply_a06(tokens: List[Token]) -> Tuple[List[Token], bool, str]:
                     else:
                         subjs.extend(unit + [head])
                     i = j + 1
-                    continue
-                elif t["case"] == "nom" and j < len(cl) and cl[j]["case"] == "gen" and j + 1 < len(cl) and cl[j + 1]["case"] == "gen":
-                    # Preserve "Filius bonis regis" (NOM head + GEN phrase) in subject slot
-                    subjs.extend(unit + [cl[j], cl[j + 1]])
-                    i = j + 2
                     continue
                 elif t["case"] == "acc":
                     dos.extend(unit)

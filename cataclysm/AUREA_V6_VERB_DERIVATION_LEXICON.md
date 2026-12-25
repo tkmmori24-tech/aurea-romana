@@ -1,6 +1,6 @@
-# Aurea Romana v8.0 GA 基本動詞 × 前置詞・接頭辞 語彙リファレンス（実証基盤・PREMOVE 対応版）
+# Aurea Romana v9.0 GA 基本動詞 × 前置詞・接頭辞 語彙リファレンス（Pan-Romance Dialectica・案A完全刷新版）
 
-本書は、[AUREA_SPECIFICATION.md](AUREA_SPECIFICATION.md)（v8.0 GA：純ASCII 23字・案Aゼロ衝突24枠・固有名4格屈折・空間/時間2格対立・統一2語幹・不規則合成過去10語・厳密30不規則S幹・PREMOVE 3次元接頭辞メタデータ＆他動詞化 `-bile` 解禁・Ramist古典復元音 `ei=[ei̯]`）に完全準拠した、**「基本動詞 × 前置詞・接頭辞」による合成動詞・連鎖派生語彙リファレンス**である。  
+本書は、[AUREA_SPECIFICATION.md](AUREA_SPECIFICATION.md)（v9.0 GA：純ASCII 23字・案A変化内8/8単射24枠・固有名4格屈折・空間/時間2格対立・統一2語幹・不規則合成過去10語・厳密30不規則S幹・PREMOVE 3次元接頭辞メタデータ＆他動詞化 `-bile` 解禁・Ramist古典復元音 `ei=[ei̯]`・起点 `ab`／準拠 `conforme`／`-e` 主格正規化）に完全準拠した、**「基本動詞 × 前置詞・接頭辞」による合成動詞・連鎖派生語彙リファレンス**である。  
 少数の基本動詞（20語）と前置詞・接頭辞（18種、および2段複合接頭辞）の掛け算により、日常会話・IT・ビジネス・学術の核となる **全462語（単一接頭辞162語＋複合接頭辞300語）** の動詞と、さらに **約2,310語の名詞・形容詞** を丸暗記ゼロで透明に生成・理解できる。
 
 ---
@@ -100,7 +100,7 @@
 | **`evenire`** | `ex + venire` | 起こる・発生する | `Quid evenit?` |
 | **`devenire`** | `de + venire` | 〜になる・至る | `Administrator devenit.` |
 | **`pervenire`** | `per + venire` | 到着する・到達する | `El forsan jam ad aeroportum perventu ha.` |
-| **`provenire`** | `pro + venire` | 由来する・生じる | `Error da sistemam provenit.` |
+| **`provenire`** | `pro + venire` | 由来する・生じる | `Error ab sistemam provenit.` |
 | **`convenire`** | `con + venire` | 集まる・合意する・適する | `Vamos, hic convenimos!` |
 | **`revenire`** | `re + venire` | 戻ってくる | `Statim revenire volo.` |
 | **`subvenire`** | `sub + venire` | 助ける・支援する | `Amico subvenivi.` |
@@ -112,10 +112,10 @@
 | **`excedere`** | `ex + cedere` | 超過する・上回る | `Limitem excedit.` |
 | **`procedere`** | `pro + cedere` | 進行する・手続きする | `Opus bene procedit.` |
 | **`concedere`** | `con + cedere` | 認める・許可する・譲る | `Tibi licentiam concedo.` |
-| **`recedere`** | `re + cedere` | 後退する・退く | `Hostis recedevit.` |
+| **`recedere`** | `re + cedere` | 後退する・退く | `Hoste recedevit.` |
 | **`succedere`** | `sub + cedere` | 成功する・後継となる | `Proiectus bene succedevit.` |
 | **`antecedere`** | `ante + cedere` | 先行する | `Causa effectum antecedit.` |
-| **`discedere`** | `dis + cedere` | 去る・出発する | `Da Tokyonem discedevit.` |
+| **`discedere`** | `dis + cedere` | 去る・出発する | `Ab Tokyonem discedevit.` |
 | **`occurrere`** | `ob + currere` | 発生する・思いつく | `Error raramente occurrit.` |
 | **`concurrere`** | `con + currere` | 競合する・同時に起きる | `Du processi concurrunt.` |
 | **`recurrere`** | `re + currere` | 再発する・頼る | `Bugus recurrit.` |
@@ -317,7 +317,7 @@
 | **`reextrahere`** | `re + ex + trahere` | 再抽出する | `Datos ex documentum reextrahemos.` |
 | **`reimmittere`** | `re + in + mittere` | 再投入する・再挿入する | `Datum in sistemam reimmittemos.` |
 | **`reimponere`** | `re + in + ponere` | 再設定する・再び課す | `Limitem reimponevit.` |
-| **`reincipere`** | `re + in + capere` | 再開する・やり直す | `Laborem da initium reincipemos.` |
+| **`reincipere`** | `re + in + capere` | 再開する・やり直す | `Laborem ab initium reincipemos.` |
 | **`reindicere`** | `re + in + dicere` | 再指定する・再布告する | `Videocolloquium reindicemos.` |
 | **`reinducere`** | `re + in + ducere` | 再導入する | `Antiquam regulam non reinducemos.` |
 | **`reinferre`** | `re + in + ferre` | 再推論する | `Regulam ex datos reinferemos.` |
@@ -354,7 +354,7 @@
 | **`deinscribere`** | `de + in + scribere` | 名簿から抹消する | `Nominem deinscribevit.` |
 | **`dereferre`** | `de + re + ferre` | 参照解除する（ポインタ等） | `Indicem cautamente dereferemos.` |
 | **`deretinere`** | `de + re + tenere` | 保留を解除する | `Nuntium deretinemos.` |
-| **`disaccedere`** | `dis + ad + cedere` | アクセスを断つ・切断する | `Da serverum disaccedevit.` |
+| **`disaccedere`** | `dis + ad + cedere` | アクセスを断つ・切断する | `Ab serverum disaccedevit.` |
 | **`disaccipere`** | `dis + ad + capere` | 受理を取り消す・不受理にする | `Petitionem disaccepevit.` |
 | **`disadmittere`** | `dis + ad + mittere` | 承認を取り消す・却下する | `Petitionem disadmittevit.` |
 | **`disapponere`** | `dis + ad + ponere` | 添付・配置を取り外す | `Notam disappono.` |
