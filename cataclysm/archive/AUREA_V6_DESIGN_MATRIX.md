@@ -160,7 +160,7 @@
 ### クラスタ 10：ベンチマーク #81–#90 ＆ 全体整合（91–100）
 | # | 項目要約 | 判定 | v6.0 B案（純正4格制）での確定仕様（全90文改訂案へ反映） |
 |---|---|---|---|
-| **91–100** | `#81`–`#90` の違反修正・スリム化 | **調整** | 監査案の SVO・無格化は B案（SOV・純正4格 NOM/ACC/GEN/DAT・復元音）へ再適合させつつ、全自己矛盾（`servitori`→`administratori`、`cafea`→`cafeus/cafeum`、`illum unum`→`ill un`、`completu est`→`completus non sta`、`factum`→`factu`、`quoad/qua/proinde/nisi`、冗長主語）を100%修正。普通外来名詞は `-a / -us` 4格同化、固有名のみ無屈折。全90文の Before/After は [AUREA_V6_BENCHMARK_90.md](AUREA_V6_BENCHMARK_90.md) に収録。 |
+| **91–100** | `#81`–`#90` の違反修正・スリム化 | **調整** | 監査案の SVO・無格化は B案（SOV・純正4格 NOM/ACC/GEN/DAT・復元音）へ再適合させつつ、全自己矛盾（`servitori`→`administratori`、`cafea`→`cafeus/cafeum`、`illum unum`→`ill un`、`completu est`→`completus non sta`、`factum`→`factu`、`quoad/qua/proinde/nisi`、冗長主語）を100%修正。普通外来名詞は `-a / -us` 4格同化、固有名のみ無屈折。全90文の Before/After は [AUREA_V6_BENCHMARK_90.md](../AUREA_V6_BENCHMARK_90.md) に収録。 |
 
 ---
 

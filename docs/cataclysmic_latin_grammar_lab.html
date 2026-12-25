@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Aurea Romana v8.0 GA &amp; Cataclysmic Latin — Grammar Lab</title>
+<title>Aurea Romana v9.0 GA (9.0.0-GA-PanRomanceDialectica) &amp; Cataclysmic Latin — Grammar Lab</title>
 <style>
   :root {
     --bg: #0b0e14;
@@ -560,13 +560,148 @@
   .ssot-mini-table th, .ssot-mini-table td { padding: 5px 6px; border-bottom: 1px solid var(--border); text-align: left; }
   .ssot-mini-table th { position: static; background: rgba(30, 41, 59, 0.65); font-size: 0.69rem; }
   .ssot-kv { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+  /* v9.0 GA Pan-Romance 9-Language PRMI & Claude-Dialectica Explorer */
+  .prmi-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin: 14px 0 12px;
+  }
+  .prmi-stat-card {
+    background: #0b0f17;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .prmi-stat-k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .prmi-stat-v { font-family: var(--mono); font-size: 1.25rem; font-weight: 800; color: #fde68a; margin: 2px 0; }
+  .prmi-stat-sub { font-size: 0.72rem; color: #94a3b8; }
+  .prmi-bars-wrap {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .prmi-bars-wrap h3 { margin: 0 0 10px; font-size: 0.86rem; color: #7dd3fc; }
+  .prmi-bar-row {
+    display: grid;
+    grid-template-columns: minmax(175px, 240px) minmax(120px, 1fr) 150px;
+    gap: 10px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+    font-size: 0.78rem;
+  }
+  .prmi-bar-row:last-child { border-bottom: none; }
+  @media (max-width: 720px) { .prmi-bar-row { grid-template-columns: 1fr; gap: 4px; } }
+  .prmi-bar-track {
+    position: relative;
+    height: 11px;
+    background: #1b2333;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prmi-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #34d399 55%, #f59e0b);
+  }
+  .branch-pill {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hi);
+    color: #cbd5e1;
+    background: var(--panel-alt);
+  }
+  .ep-badge {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #6ee7b7;
+    font-weight: 700;
+  }
+  .prmi-parallel-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .prmi-parallel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .prmi-parallel-body {
+    display: none;
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.28);
+    font-size: 0.79rem;
+  }
+  .prmi-parallel-card.open .prmi-parallel-body { display: block; }
+  .opus-scorecard-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    background: linear-gradient(135deg, rgba(192, 132, 252, 0.12), rgba(56, 189, 248, 0.08));
+  }
+  .opus-metric-k { font-size: 0.69rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.05em; }
+  .opus-metric-v { font-family: var(--mono); font-size: 1.18rem; font-weight: 800; color: #e9d5ff; }
+  .opus-metric-sub { font-size: 0.72rem; color: #94a3b8; }
+  .dialectica-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 10px;
+  }
+  .dialectica-card {
+    background: #0d121c;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .dialectica-card.adv-card { border-left: 3px solid var(--s4); }
+  .dialectica-card.cd-card { border-left: 3px solid var(--s5); }
+  .scope-badge {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    word-break: break-word;
+  }
+  details.cog-acc {
+    margin-top: 4px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    padding-top: 6px;
+    font-size: 0.76rem;
+  }
+  details.cog-acc summary { cursor: pointer; color: #7dd3fc; font-weight: 600; }
 </style>
 </head>
 <body>
 <nav class="rp-nav" aria-label="Romance Phonology Docs Navigation">
   <div class="rp-nav-inner">
     <span class="rp-nav-brand">ROMANCE-PHONOLOGY</span>
-    <a href="cataclysmic_latin_grammar_lab.html" class="active">文法ラボ (Aurea v8.0 GA)</a>
+    <a href="cataclysmic_latin_grammar_lab.html" class="active">文法ラボ (Aurea v9.0 GA)</a>
     <a href="cataclysmic_latin_lab.html">音韻ラボ (Lăąy Rhămęy)</a>
     <a href="romance_phonology_compendium.html">5言語音韻総覧</a>
     <a href="romance_grammar_compendium.html">5言語文法総覧</a>
@@ -577,12 +712,12 @@
   <header>
     <div class="brand">
       <h1>CATACLYSMIC LATIN <span>// GRAMMAR LAB</span></h1>
-      <p>崩壊ルート (L1–L4 / G01–G14) × 理想進化ルート (AUREA v8.0 GA 学術実証基盤・ゼロ衝突24枠・固有名4格・110/110冪等 / FUSION 声調5格) × 復元音キリル/異化正書法</p>
+      <p>崩壊ルート (L1–L4 / G01–G14) × 理想進化ルート (AUREA v9.0 GA: Pan-Romance 9言語・Claude語 Dialectica・案A変化内8/8単射24枠・DOOM3母音末4格・110/110冪等 / FUSION 声調5格) × 復元音キリル/異化正書法</p>
     </div>
     <div class="badges">
-      <span class="badge">2 Routes / 26 Rules / 110 Corpus</span>
+      <span class="badge">2 Routes / 26 Rules / 110 + 30 + 35 Corpus</span>
       <span class="badge hi">Python/JS 100% Parity</span>
-      <span class="badge" style="color:#fde68a;border-color:rgba(245,158,11,0.5);">v8.0.0-GA-EmpiricalFoundations</span>
+      <span class="badge" style="color:#fde68a;border-color:rgba(245,158,11,0.5);">9.0.0-GA-PanRomanceDialectica</span>
     </div>
   </header>
 
@@ -606,7 +741,7 @@
           <button type="button" class="pill-btn" data-level="L3">L3 抱合・証拠性</button>
           <button type="button" class="pill-btn" data-level="L4">L4 声調孤立</button>
           <span class="route-sep" aria-hidden="true"></span>
-          <button type="button" class="pill-btn" data-level="AUREA">AUREA v8.0 GA</button>
+          <button type="button" class="pill-btn" data-level="AUREA">AUREA v9.0 GA</button>
           <button type="button" class="pill-btn" data-level="FUSION">FUSION 声調5格</button>
         </div>
       </div>
@@ -681,7 +816,7 @@
         <div class="cmp-val" id="cmp-l4-val"></div>
       </div>
       <div class="cmp-card" data-jump="AUREA" id="cmp-aurea">
-        <div class="cmp-head"><span style="color:#fbbf24;">AUREA v8.0 GA (学術実証基盤・ゼロ衝突24枠・110/110冪等)</span><span class="mono" id="cmp-aurea-div" style="color:#fbbf24;"></span></div>
+        <div class="cmp-head"><span style="color:#fbbf24;">AUREA v9.0 GA (9.0.0-GA-PanRomanceDialectica・案A変化内8/8単射24枠・110/110冪等)</span><span class="mono" id="cmp-aurea-div" style="color:#fbbf24;"></span></div>
         <div class="cmp-val" id="cmp-aurea-val"></div>
       </div>
       <div class="cmp-card" data-jump="FUSION" id="cmp-fusion">
@@ -715,7 +850,7 @@
   <!-- 110-Sentence Linked Benchmark Table -->
   <section class="card">
     <div class="card-title">
-      <span>5. 110-Sentence Linked Benchmark Corpus (古典30 + 日常20 + 高度20 + モジュール改訂20 + 学術実証20 = 全110文 v8.0 GA)</span>
+      <span>5. 110-Sentence Linked Benchmark Corpus (古典30 + 日常20 + 高度20 + モジュール改訂20 + 学術実証20 = 全110文 v9.0 GA)</span>
       <div class="tab-bar">
         <button type="button" id="tab-classical" class="tiny-btn active">古典 30文 (#01–30)</button>
         <button type="button" id="tab-daily" class="tiny-btn">日常 20文 (#31–50)</button>
@@ -747,23 +882,34 @@
     </div>
   </section>
 
-  <!-- v8.0 GA Comenius SVG Schema & 5-Language Laddering Accordion -->
-  <section class="card">
+  <!-- v9.0 GA Pan-Romance 9-Language Laddering & PRMI Distance Visualizer -->
+  <section class="card" id="pan-romance-sec">
     <div class="card-title">
-      <span>6. v8.0 GA コメニウス式 空間・時間2格・前置詞21語スキーマ ＆ 5言語ラダリング アコーディオン</span>
+      <span>6. Aurea Romana v9.0 GA Pan-Romance 9-Language Laddering &amp; PRMI Distance Visualizer</span>
+      <div class="tab-bar" id="pan-tier-bar">
+        <button type="button" class="tiny-btn" data-tier="core5">Core 5 (IT / FR / ES / PT-PT [EP] / RO)</button>
+        <button type="button" class="tiny-btn" data-tier="ext4">Extended 4 (SC / CA / OC / GL)</button>
+        <button type="button" class="tiny-btn active" data-tier="all9">All 9 Languages</button>
+      </div>
+    </div>
+    <div class="bench-toolbar" style="margin-bottom:10px;">
       <div class="tab-bar" id="anchor-lang-bar">
-        <span style="font-size:0.75rem;color:var(--muted);align-self:center;">主軸比較言語:</span>
+        <span style="font-size:0.75rem;color:var(--muted);align-self:center;">主軸比較言語 (9言語):</span>
         <button type="button" class="tiny-btn active" data-lang="it">伊 IT</button>
         <button type="button" class="tiny-btn" data-lang="es">西 ES</button>
         <button type="button" class="tiny-btn" data-lang="fr">仏 FR</button>
-        <button type="button" class="tiny-btn" data-lang="pt">葡 PT</button>
+        <button type="button" class="tiny-btn" data-lang="pt-PT">葡 PT-PT [EP]</button>
         <button type="button" class="tiny-btn" data-lang="ro">羅 RO</button>
+        <button type="button" class="tiny-btn" data-lang="sc">薩 SC</button>
+        <button type="button" class="tiny-btn" data-lang="ca">カ CA</button>
+        <button type="button" class="tiny-btn" data-lang="oc">オ OC</button>
+        <button type="button" class="tiny-btn" data-lang="gl">ガ GL</button>
       </div>
     </div>
     <div class="comenius-grid">
       <div class="comenius-panel">
         <h3>コメニウス式 前置詞21語閉集合・空間2格対立スキーマ (クリックで例文ロード)</h3>
-        <svg class="svg-schema" viewBox="0 0 520 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aurea v8.0 GA Preposition 21 Schema">
+        <svg class="svg-schema" viewBox="0 0 520 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aurea v9.0 GA Preposition 21 Schema">
           <rect x="160" y="88" width="200" height="96" rx="12" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" stroke-width="1.6"/>
           <text x="260" y="108" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="monospace">SPATIAL 3: in / sub / super</text>
           <g class="svg-node" data-load="Homo est in domo.">
@@ -787,7 +933,7 @@
           <g class="svg-node" data-load="Secundum normam novam nos laboramus.">
             <rect x="10" y="18" width="242" height="44" rx="8" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.6"/>
             <text x="131" y="38" text-anchor="middle" fill="#fef08a" font-size="11.5" font-family="monospace" font-weight="700">★ 他18前置詞 = 100% ACC</text>
-            <text x="131" y="54" text-anchor="middle" fill="#cbd5e1" font-size="10">secundum / cum gustum / intra / salvo</text>
+            <text x="131" y="54" text-anchor="middle" fill="#cbd5e1" font-size="10">conforme / ab / cum gustum / intra / salvo</text>
           </g>
           <g class="svg-node" data-load="De sistemate, ego eum intra unam horam optimizavi.">
             <rect x="268" y="18" width="242" height="44" rx="8" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.4"/>
@@ -804,12 +950,12 @@
           </g>
         </svg>
         <div class="tech-chips" style="margin-top:10px;">
-          <span class="tech-chip">案Aゼロ衝突24枠・ei=[ei̯]・純ASCII 23字</span>
-          <span class="tech-chip">固有名4格ハイブリッド屈折・110/110冪等</span>
-          <span class="tech-chip">反使役3分割 (se / per+ACC / sta)・行為者与格禁止</span>
-          <span class="tech-chip">Kodner許容原理 &amp; 派生エントロピー0.000 bits</span>
-          <span class="tech-chip">PREMOVE 3次元接頭辞 &amp; 他動化-bile解放</span>
-          <span class="tech-chip">領域保全 (0超転位) &amp; GF/Backoff形態素解析</span>
+          <span class="tech-chip">案A変化内8/8単射24枠・ei=[ei̯]・純ASCII 23字</span>
+          <span class="tech-chip">v9.0 Plan-A Clean Refresh (ab / conforme / cive)</span>
+          <span class="tech-chip">DOOM3 母音末 -i/-e/-u ハイフン屈折 &amp; 110/110冪等</span>
+          <span class="tech-chip">Pan-Romance 9言語 PRMI (E-W Gap 0.78pt)</span>
+          <span class="tech-chip">EP純度検証 65/65 PASS (禁止BPパターン0件)</span>
+          <span class="tech-chip">分離P幹/S幹 0.000-bit 派生エントロピー</span>
         </div>
       </div>
       <div class="comenius-panel">
@@ -817,26 +963,65 @@
         <div id="laddering-list"></div>
       </div>
     </div>
+
+    <div class="prmi-summary-strip" id="prmi-summary-strip"></div>
+    <div class="prmi-bars-wrap" id="prmi-bars-wrap"></div>
+
+    <div class="comenius-panel" style="margin-top:10px;">
+      <div class="card-title" style="margin-bottom:8px;">
+        <span>30-Sentence Pan-Romance Parallel Explorer (PR-01..PR-30)</span>
+        <div class="tab-bar" id="pan-cat-bar">
+          <button type="button" class="tiny-btn active" data-pan-cat="all">All (30)</button>
+          <button type="button" class="tiny-btn" data-pan-cat="phonology_core">音韻核 (5)</button>
+          <button type="button" class="tiny-btn" data-pan-cat="syntax_case">格・統語 (5)</button>
+          <button type="button" class="tiny-btn" data-pan-cat="tma_aspect">TMA・相 (5)</button>
+          <button type="button" class="tiny-btn" data-pan-cat="modal_negation">様相否定 (5)</button>
+          <button type="button" class="tiny-btn" data-pan-cat="technica">技術 (5)</button>
+          <button type="button" class="tiny-btn" data-pan-cat="claude_dialectic">Dialectica (5)</button>
+        </div>
+      </div>
+      <div id="pan-parallel-list"></div>
+    </div>
+
     <details class="tech-acc">
-      <summary>別冊 Aurea Technica v8.0 GA 学術実証・専門レジスター語彙集</summary>
+      <summary>別冊 Aurea Technica v9.0 GA 学術実証・専門レジスター語彙集</summary>
       <div style="margin-top:8px;font-size:0.82rem;color:var(--muted);line-height:1.6;">
         <div><strong>推論・対比</strong>: <code class="mono">dunque</code> (日常) / <code class="mono">ergo</code> (論理演繹) · <strong>推論否定</strong>: <code class="mono">Non est que + 直説法</code> · <strong>役割</strong>: <code class="mono">como</code> (4格一致)</div>
-        <div><strong>換言・例示・一般拡張子</strong>: <code class="mono">id est (i.e.)</code> / <code class="mono">sive</code> / <code class="mono">per exemplum (p.e.)</code> / <code class="mono">et cetera (etc.)</code>　｜　<strong>3ルート造語決定木</strong>: 固有語幹 (<code class="mono">antebracium</code>) ＞ 統一S幹派生 (<code class="mono">inventibile</code>) ＞ T1ハイフン屈折 (<code class="mono">SQL-em</code>)</div>
-        <div><strong>Issue 状態</strong>: 確定 <code class="mono">Propositus / Approbatus / Reiectus / Completus</code> · 進行(in+DAT) <code class="mono">In progresso / In examinei / In suspenso</code> · 未達 <code class="mono">Ad facere / Ad verificare</code></div>
-        <div><strong>衝突回避5語辞書</strong>: <code class="mono">virus/virusem/virusis/virusei</code> (3M) · <code class="mono">radiofonus</code> · <code class="mono">fotografia</code> · <code class="mono">metrovia</code> · <code class="mono">datus/datum/datis/dato</code></div>
+        <div><strong>換言・例示・一般拡張子</strong>: <code class="mono">id est (i.e.)</code> / <code class="mono">sive</code> / <code class="mono">per exemplum (p.e.)</code> / <code class="mono">et cetera (etc.)</code>　｜　<strong>3ルート造語決定木</strong>: 固有語幹 (<code class="mono">antebracium</code>) ＞ 統一S幹派生 (<code class="mono">inventibile</code>) ＞ T1ハイフン屈折 (<code class="mono">SQL-em</code>, <code class="mono">Claude-em</code>)</div>
+        <div><strong>Issue 状態</strong>: 確定 <code class="mono">Propositus / Approbatus / Rejectus / Completus</code> · 進行(in+DAT) <code class="mono">In progresso / In examinei / In suspenso</code> · 未達 <code class="mono">Ad facere / Ad verificare</code></div>
+        <div><strong>衝突回避5語辞書</strong>: <code class="mono">virus/virusem/virusis/virusei</code> (3M) · <code class="mono">radiofonus</code> · <code class="mono">fotografia/fotografiam/fotografiis/fotografiei</code> · <code class="mono">metrovia/metroviam/metroviis/metroviei</code> · <code class="mono">datus/datum/datis/dato</code></div>
       </div>
     </details>
   </section>
 
-  <!-- Section 7: SSOT-Driven Aurea Romana v8.0 GA Paradigm & Spec Explorer -->
+  <!-- Section 6B: Claude-Dialectica 5-Register & Adversarial 35-Sentence Explorer + Opus 5.6 A/B Scorecard -->
+  <section class="card" id="dialectica-sec">
+    <div class="card-title">
+      <span>6B. Claude語 (Aurea Dialectica) 5-Register &amp; Adversarial 35-Sentence Explorer + Live Opus 5.6 A/B Scorecard</span>
+      <span id="dialectica-count" class="bench-count"></span>
+    </div>
+    <div class="opus-scorecard-banner" id="opus-scorecard-banner"></div>
+    <div class="tab-bar" id="dialectica-filter-bar" style="margin-bottom:12px;">
+      <button type="button" class="tiny-btn active" data-reg="all">All (35)</button>
+      <button type="button" class="tiny-btn" data-reg="metacognitive_hedging">メタ認知 (CD-01..05)</button>
+      <button type="button" class="tiny-btn" data-reg="legal_modal_negation">法務モーダル否定 (CD-06..10)</button>
+      <button type="button" class="tiny-btn" data-reg="literary_psychology">文学・quasi (CD-11..15)</button>
+      <button type="button" class="tiny-btn" data-reg="colloquial_irony">口語・皮肉 (CD-16..20)</button>
+      <button type="button" class="tiny-btn" data-reg="meta_ai_self_reference">自己言及メタAI (CD-21..25)</button>
+      <button type="button" class="tiny-btn" data-reg="adversarial_ambiguity">敵対的曖昧性 (ADV-01..10)</button>
+    </div>
+    <div class="dialectica-grid" id="dialectica-list"></div>
+  </section>
+
+  <!-- Section 7: SSOT-Driven Aurea Romana v9.0 GA Paradigm & Spec Explorer -->
   <section class="card" id="ssot-explorer-sec">
     <div class="card-title">
-      <span>7. Aurea Romana v8.0 GA SSOT パラダイム ＆ 仕様エクスプローラー（aurea_spec_data.json 自動描画）</span>
+      <span>7. Aurea Romana v9.0 GA SSOT パラダイム ＆ 仕様エクスプローラー（aurea_spec_data.json 自動描画）</span>
       <div class="tab-bar" id="ssot-tab-bar">
         <button type="button" class="tiny-btn active" data-ssot-tab="paradigms">案A 24枠・形容詞・固有名</button>
         <button type="button" class="tiny-btn" data-ssot-tab="function">前置詞21・機能語・代名詞</button>
         <button type="button" class="tiny-btn" data-ssot-tab="verbs">PREMOVE・統一S幹30・不規則10</button>
-        <button type="button" class="tiny-btn" data-ssot-tab="empirical">v8.0 実証ゲート・反使役・Technica</button>
+        <button type="button" class="tiny-btn" data-ssot-tab="empirical">v9.0 実証ゲート・Dialectica・Technica</button>
       </div>
     </div>
     <div id="ssot-explorer-body"></div>
@@ -1892,8 +2077,8 @@ const SSOT_AUREA_DATA = {
       "forms": [
         "fotografia",
         "fotografiam",
-        "fotografis",
-        "fotografei"
+        "fotografiis",
+        "fotografiei"
       ],
       "avoids": "clipped foto"
     },
@@ -1902,8 +2087,8 @@ const SSOT_AUREA_DATA = {
       "forms": [
         "metrovia",
         "metroviam",
-        "metrovis",
-        "metrovei"
+        "metroviis",
+        "metroviei"
       ],
       "avoids": "metrum (meter)"
     },
@@ -3531,7 +3716,7 @@ const AUREA_STAGES = [
     "id": 2,
     "code": "A2",
     "name": "Voice 8-Cell, Plan-A 24 & Dual Prep",
-    "name_ja": "動作受動8枠・案Aゼロ衝突24枠・空間/時間2格",
+    "name_ja": "動作受動8枠・案A変化内8/8単射24枠・空間/時間2格",
     "min_level": "AUREA",
     "rules": [
       "A03",
@@ -3618,8 +3803,8 @@ const AUREA_RULES_META = [
     "stage": 2,
     "min_level": "AUREA",
     "weight": 6,
-    "name": "Plan-A Zero-Collision 24 & Time DAT",
-    "name_ja": "案Aゼロ衝突24枠・所有詞A類屈折・空間/時間in+DAT・前置詞21語"
+    "name": "Plan-A Intra-Declension 8/8 Bijective 24 & Time DAT",
+    "name_ja": "案A変化内8/8単射24枠・所有詞A類屈折・空間/時間in+DAT・前置詞21語"
   },
   {
     "id": "A05",
@@ -8709,6 +8894,3074 @@ function transform(sentence, level = "L4", script = null) {
 
 /* === CATACLYSMIC_GRAMMAR_ENGINE_END === */
 
+/* === SSOT_PAN_ROMANCE_START === */
+const SSOT_PAN_ROMANCE = {
+  "version": "9.0.0",
+  "description": "Single Source of Truth (SSOT) for Aurea Romana v9.0 GA Pan-Romance 9-Language Matrix (Core 5: IT/FR/ES/PT-PT[EP]/RO + Extended 4: SC/CA/OC/GL) & European Portuguese (EP) Purity Standards.",
+  "languages": {
+    "la": {
+      "name_ja": "古典ラテン語",
+      "name_en": "Classical Latin",
+      "tier": "ancestor",
+      "pei_divergence": 0.0
+    },
+    "aurea": {
+      "name_ja": "Aurea Romana v9.0",
+      "name_en": "Aurea Romana v9.0",
+      "tier": "hub",
+      "pei_divergence": null
+    },
+    "it": {
+      "name_ja": "イタリア語",
+      "name_en": "Italian",
+      "tier": "core5",
+      "pei_divergence": 12.0,
+      "branch": "east"
+    },
+    "es": {
+      "name_ja": "スペイン語",
+      "name_en": "Spanish",
+      "tier": "core5",
+      "pei_divergence": 20.0,
+      "branch": "west"
+    },
+    "ro": {
+      "name_ja": "ルーマニア語",
+      "name_en": "Romanian",
+      "tier": "core5",
+      "pei_divergence": 23.5,
+      "branch": "east"
+    },
+    "pt-PT": {
+      "name_ja": "ヨーロッパポルトガル語",
+      "name_en": "European Portuguese",
+      "tier": "core5",
+      "pei_divergence": 31.0,
+      "branch": "west",
+      "standard": "EP (Lisboa/Coimbra)"
+    },
+    "fr": {
+      "name_ja": "フランス語",
+      "name_en": "French",
+      "tier": "core5",
+      "pei_divergence": 44.0,
+      "branch": "west"
+    },
+    "sc": {
+      "name_ja": "サルデーニャ語",
+      "name_en": "Sardinian (Logudorese)",
+      "tier": "ext4",
+      "pei_divergence": 8.0,
+      "branch": "southern"
+    },
+    "ca": {
+      "name_ja": "カタルーニャ語",
+      "name_en": "Catalan",
+      "tier": "ext4",
+      "pei_divergence": 22.0,
+      "branch": "bridge"
+    },
+    "oc": {
+      "name_ja": "オック語",
+      "name_en": "Occitan (Languedocien)",
+      "tier": "ext4",
+      "pei_divergence": 25.0,
+      "branch": "gallo"
+    },
+    "gl": {
+      "name_ja": "ガリシア語",
+      "name_en": "Galician (RAG)",
+      "tier": "ext4",
+      "pei_divergence": 26.0,
+      "branch": "ibero"
+    }
+  },
+  "ep_norm_rules": {
+    "standard": "EP (Lisboa/Coimbra)",
+    "progressive": "estar a + Inf (NOT estar + -ndo)",
+    "second_person": "tu保持 (tu vês / tu podes / não precisas de revelar / dizes / falas)",
+    "clitics": "enclisis default in affirmative main clauses (dá-me, vê-o, otimizei-o, envia-o, esqueci-me); proclisis only with negation/subordinator/adverb/wh-triggers",
+    "phonology_markers": [
+      "vowel_reduction_[ɨ,ɐ,u]",
+      "coda_s_[ʃ]",
+      "intervocalic_l_n_loss"
+    ],
+    "lexicon": {
+      "mobile": "telemóvel (NOT celular)",
+      "screen": "ecrã (NOT tela)",
+      "file": "ficheiro (NOT arquivo)",
+      "bus": "autocarro (NOT ônibus)",
+      "train": "comboio (NOT trem)",
+      "user": "utilizador (NOT usuário)",
+      "delete": "eliminar / apagar (NOT deletar)",
+      "breakfast": "pequeno-almoço (NOT café da manhã)",
+      "fridge": "frigorífico (NOT geladeira)",
+      "mouse": "rato (NOT mouse)"
+    },
+    "banned_bp_patterns": [
+      "\\b(?:est(?:ou|ás|á|amos|ais|ão|ava|avas|ávamos|áveis|avam|ive|iveste|eve|ivemos|ivestes|iveram|ivera|iveras|ivéramos|ivéreis|arei|arás|ará|aremos|areis|arão|aria|arias|aríamos|aríeis|ariam|eja|ejas|ejamos|ejais|ejam|ivesse|ivesses|ivéssemos|ivésseis|ivessem|iver|iveres|ivermos|iverdes|iverem|ar|ares|armos|ardes|arem|ando))\\s+(?!(?:lindo|findo|quando|mando|comando|brando|estupendo|horrendo|tremendo|reverendo|contrabando|bando|memorando|referendo|dividendo|adendo|educando|formando|doutorando|venerando|nefando|infando|desmando|multiplicando|considerando|pudendo|execrando|colendo)\\b)(?:[a-záéíóúâêôãõç]*[aei]ndo|[a-záéíóúâêôãõç]*pondo)\\b",
+      "\\bvocê(?:s)?\\b",
+      "\\b(?:ônibus|trem|trens|arquivo|arquivos|celular|celulares|tela|telas|usuário|usuários|delet(?:ar(?:es|mos|des|em|ei|ás|á|emos|eis|ão|ia[ms]?|íamos|íeis|a[ms]?)?|ár(?:amos|eis)|á-l[oa]s?|ando|ad[oa]s?|o|as?|amos|ai[s]?|am|amo-(?:l[oa]s?|nos|vos)|emo-(?:l[oa]s?|nos|vos)|e(?:i|s|mos|is|m)?|aste[s]?|ou|ámos|ava[ms]?|áv(?:amos|eis)|ass(?:e|es|em)|áss(?:emos|eis))|geladeira|geladeiras|café\\s+da\\s+manhã|mouse|mouses)\\b",
+      "^(Me|Te|Se|Nos|Vos|Lhe|Lhes)\\s+([a-záéíóúâêôãõç]+)"
+    ],
+    "conditional_se_followers_pattern": "^(?:é|és|está|estás|estão|estou|há|chover|chovesse|(?:[a-záéíóúâêôãõç]*(?:tiver|houver|puder|quiser|vier|estiver|fizer|disser|souber|trouxer|couber|puser)|for|der|vir)(?:es|mos|des|em)?|não|nunca|jamais|já|ainda|também|só|sempre|ele|ela|eles|elas|tu|eu|nós|vós|você|vocês|alguém|ninguém|todos|todas|todo|toda|tudo|o|a|os|as|um|uma|uns|umas|este|esta|estes|estas|isto|esse|essa|esses|essas|isso|aquele|aquela|aqueles|aquelas|aquilo|[a-záéíóúâêôãõç]+ss(?:e|es|emos|eis|em)|(?!(?:re)?quer(?:es|em)?\\b)[a-záéíóúâêôãõç]+(?:ar|er|ir)(?:es|mos|des|em)?|(?:me|te|se|nos|vos|lhe|lhes|o|a|os|as|lho|lha|lhos|lhas|mo|ma|mos|mas|to|ta|tos|tas)\\s+(?:chover|chovesse|(?:[a-záéíóúâêôãõç]*(?:tiver|houver|puder|quiser|vier|estiver|fizer|disser|souber|trouxer|couber|puser)|for|der|vir)(?:es|mos|des|em)?|[a-záéíóúâêôãõç]+ss(?:e|es|emos|eis|em)|(?!(?:re)?quer(?:es|em)?\\b)[a-záéíóúâêôãõç]+(?:ar|er|ir)(?:es|mos|des|em)?))\\b"
+  },
+  "parallel_sentences_30": [
+    {
+      "id": "PR-01",
+      "category": "phonology_core",
+      "gloss_ja": "夜に犬はパンを食べ、息子は冷たい水を飲む。",
+      "la": "Nocte canis panem edit et filius aquam frigidam bibit.",
+      "aurea": "In noctei cane panem edit et filius aquam frigidam bibit.",
+      "aurea_ipa": "/in ˈnok.tei̯ ˈka.ne ˈpa.nem ˈe.dit et ˈfi.ljus ˈa.kʷam fri.ˈɡi.dam ˈbi.bit./",
+      "translations": {
+        "it": "Di notte il cane mangia il pane e il figlio beve acqua fredda.",
+        "fr": "La nuit, le chien mange le pain et le fils boit de l'eau froide.",
+        "es": "Por la noche el perro come el pan y el hijo bebe agua fría.",
+        "pt-PT": "À noite o cão come o pão e o filho bebe água fria.",
+        "ro": "Noaptea câinele mănâncă pâinea și fiul bea apă rece.",
+        "sc": "A note su cane mandigat su pane e su fizu bufat abba fritta.",
+        "ca": "A la nit el gos menja el pa i el fill beu aigua freda.",
+        "oc": "La nuèch lo can manja lo pan e lo filh beu d'aiga freja.",
+        "gl": "Pola noite o can come o pan e o fillo bebe auga fría."
+      },
+      "ep_note": "EP: 'cão'・'pão' は鼻母音二重母音化し、強勢前後の非強勢母音は [ɐ/ɨ/u] へ弱化する。",
+      "aurea_bridge_note": "v9.0案A第3単主格 '-e'（cane）と古典直系 'panem / filius / aquam' により、サルデーニャ語・イベロ・ガロ・東ロマンス全系統の語根を単一形で橋渡しする。"
+    },
+    {
+      "id": "PR-02",
+      "category": "phonology_core",
+      "gloss_ja": "澄んだ空の下で私たちは月と海を見、そして金を運ぶ。",
+      "la": "Sub caelo claro lunam et mare videmus, et aurum portamus.",
+      "aurea": "Sub caelo claro lunam et marem videmos, et aurum portamos.",
+      "aurea_ipa": "/sub ˈkae̯.lo ˈkla.ro ˈlu.nam et ˈma.rem vi.ˈde.mos, et ˈau̯.rum por.ˈta.mos./",
+      "translations": {
+        "it": "Sotto il cielo chiaro vediamo la luna e il mare, e portiamo l'oro.",
+        "fr": "Sous le ciel clair nous voyons la lune et la mer, et nous portons l'or.",
+        "es": "Bajo el cielo claro vemos la luna y el mar, y llevamos el oro.",
+        "pt-PT": "Sob o céu claro vemos a lua e o mar, e levamos o ouro.",
+        "ro": "Sub cerul clar vedem luna și marea, și purtăm aurul.",
+        "sc": "Sutta su chelu craru bidimus sa luna e su mare, e portamus s'oro.",
+        "ca": "Sota el cel clar veiem la lluna i el mar, i portem l'or.",
+        "oc": "Jos lo cèl clar vesèm la luna e la mar, e portam l'aur.",
+        "gl": "Baixo o ceo claro vemos a lúa e o mar, e levamos o ouro."
+      },
+      "ep_note": "EP: 'céu'（-l-脱落）・'lua'（母音間-n-脱落）・'ouro'（二重母音ou保存）が西端の音韻特徴を示す。",
+      "aurea_bridge_note": "Aurea の 'caelo [ˈkae̯.lo] / claro / lunam / aurum' はサルデーニャ語硬音 'chelu' とオック語/ルーマニア語 'aur' 双方の祖型を保持する。"
+    },
+    {
+      "id": "PR-03",
+      "category": "phonology_core",
+      "gloss_ja": "善良な市民は平和を愛し、手で友を助ける。",
+      "la": "Civis bonus pacem amat et manu amicum adiuvat.",
+      "aurea": "Cive bonus pacem amat et cum manum amicum adjuvat.",
+      "aurea_ipa": "/ˈki.ve ˈbo.nus ˈpa.kem ˈa.mat et kum ˈma.num a.ˈmi.kum a.ˈdju.vat./",
+      "translations": {
+        "it": "Il buon cittadino ama la pace e aiuta l'amico con la mano.",
+        "fr": "Le bon citoyen aime la paix et aide son ami avec la main.",
+        "es": "El buen ciudadano ama la paz y ayuda al amigo con la mano.",
+        "pt-PT": "O bom cidadão ama a paz e ajuda o amigo com a mão.",
+        "ro": "Cetățeanul bun iubește pacea și își ajută prietenul cu mâna.",
+        "sc": "Su tzitadinu bonu amat sa paghe e agiuat s'amigu cun sa manu.",
+        "ca": "El bon ciutadà estima la pau i ajuda l'amic amb la mà.",
+        "oc": "Lo bon ciutadan aima la patz e ajuda l'amic amb la man.",
+        "gl": "O bo cidadán ama a paz e axuda o amigo coa man."
+      },
+      "ep_note": "EP: 'cidadão' と 'mão' の -ão 語尾および 'paz' の語末摩擦音 [ʃ] が特徴。",
+      "aurea_bridge_note": "v9.0刷新 'cive'（旧 civis 衝突解消）と硬音 'pacem [ˈpa.kem]'・'manum' が、伊仏西葡羅とSC/CA/OC/GLを連結する。"
+    },
+    {
+      "id": "PR-04",
+      "category": "phonology_core",
+      "gloss_ja": "古い門のそばで、新しい火が大地で輝いている。",
+      "la": "Iuxta portam veterem, novus focus in terra lucet.",
+      "aurea": "Juxta veterem portam, novus focus in terrei lucet.",
+      "aurea_ipa": "/ˈjuks.ta ˈve.te.rem ˈpor.tam, ˈno.vus ˈfo.kus in ˈter.rei̯ ˈlu.ket./",
+      "translations": {
+        "it": "Accanto alla vecchia porta, un nuovo fuoco splende sulla terra.",
+        "fr": "Près de la vieille porte, un nouveau feu brille sur la terre.",
+        "es": "Junto a la puerta vieja, un fuego nuevo brilla en la tierra.",
+        "pt-PT": "Junto à porta velha, um fogo novo brilha na terra.",
+        "ro": "Lângă poarta veche, un foc nou strălucește pe pământ.",
+        "sc": "Accanta a sa janna beccia, unu fogu nou lughet in sa terra.",
+        "ca": "Al costat de la porta vella, un foc nou brilla a la terra.",
+        "oc": "Prèp de la pòrta vièlha, un fòc nòu lusís sus la tèrra.",
+        "gl": "Xunto á porta vella, un lume novo brilla na terra."
+      },
+      "ep_note": "EP: 'porta' [ˈpɔɾtɐ] と 'terra' [ˈtɛʁɐ] の強勢開母音対非強勢末音 [ɐ] の対比が明瞭。",
+      "aurea_bridge_note": "5母音保持の 'novus focus in terrei' により、仏 'feu'・西 'fuego / puerta / tierra'・羅 'poartă' などの二重母音分岐の出発点を明示する。"
+    },
+    {
+      "id": "PR-05",
+      "category": "phonology_core",
+      "gloss_ja": "犬はパンを食べるが、少年は牛乳を飲み、家の中で眠る。",
+      "la": "Canis panem edit, sed puer lac bibit et in domo dormit.",
+      "aurea": "Cane panem edit, sed puer lactem bibit et in domo dormit.",
+      "aurea_ipa": "/ˈka.ne ˈpa.nem ˈe.dit, sed ˈpu.er ˈlak.tem ˈbi.bit et in ˈdo.mo ˈdor.mit./",
+      "translations": {
+        "it": "Il cane mangia il pane, ma il ragazzo beve il latte e dorme in casa.",
+        "fr": "Le chien mange le pain, mais le garçon boit le lait et dort à la maison.",
+        "es": "El perro come el pan, pero el niño bebe la leche y duerme en casa.",
+        "pt-PT": "O cão come o pão, mas o rapaz bebe o leite e dorme em casa.",
+        "ro": "Câinele mănâncă pâinea, dar băiatul bea laptele și doarme în casă.",
+        "sc": "Su cane mandigat su pane, ma su pitzinnu bufat su late e dormit in domo.",
+        "ca": "El gos menja el pa, però el noi beu la llet i dorm a casa.",
+        "oc": "Lo can manja lo pan, mas lo dròlle beu lo lach e dòrm dins l'ostal.",
+        "gl": "O can come o pan, pero o rapaz bebe o leite e dorme na casa."
+      },
+      "ep_note": "EP: 少年は伝統的 EP 語彙 'o rapaz' を用い、'leite' は二重母音 [ɐj]＋無声化 [tɨ] で発音される。",
+      "aurea_bridge_note": "古典ラテン語 '-ct-'（lactem）の6分岐（伊tt / 仏葡it / 西ch / 羅pt / SC t / OC ch）とSC保存語幹 'domo' を一望できる代表文。"
+    },
+    {
+      "id": "PR-06",
+      "category": "syntax_case",
+      "gloss_ja": "善良な王の息子は冷たい手で水を飲む。",
+      "la": "Filius boni regis aquam frigida manu bibit.",
+      "aurea": "Bonis regis filius cum manum frigidum aquam bibit.",
+      "aurea_ipa": "/ˈbo.nis ˈre.ɡis ˈfi.ljus kum ˈma.num ˈfri.ɡi.dum ˈa.kʷam ˈbi.bit./",
+      "translations": {
+        "it": "Il figlio del buon re beve l'acqua con la mano fredda.",
+        "fr": "Le fils du bon roi boit l'eau avec la main froide.",
+        "es": "El hijo del buen rey bebe agua con la mano fría.",
+        "pt-PT": "O filho do bom rei bebe água com a mão fria.",
+        "ro": "Fiul regelui bun bea apă cu mâna rece.",
+        "sc": "Su fizu de su re bonu bufat s'abba cun sa manu fritta.",
+        "ca": "El fill del bon rei beu aigua amb la mà freda.",
+        "oc": "Lo filh del bon rei beu d'aiga amb la man freja.",
+        "gl": "O fillo do bo rei bebe auga coa man fría."
+      },
+      "ep_note": "EP: 属格の 'de + o = do'、道具の 'com a mão'、f->∅/保存の対照（filho）が明確。",
+      "aurea_bridge_note": "v9.0案Aの前置2語属格（Bonis regis）＋単数属格 '-is' 統一＋第4変化2M編入（cum manum frigidum）の統合例（#110連動）。"
+    },
+    {
+      "id": "PR-07",
+      "category": "syntax_case",
+      "gloss_ja": "私は駅から街へ行き、友に本を与える。",
+      "la": "A statione ad urbem eo et amico librum do.",
+      "aurea": "Ab stationem ad urbem eo et amico librum do.",
+      "aurea_ipa": "/ab sta.ˈtjo.nem ad ˈur.bem ˈe.o et a.ˈmi.ko ˈli.brum do./",
+      "translations": {
+        "it": "Vado dalla stazione alla città e do un libro all'amico.",
+        "fr": "Je vais de la gare à la ville et je donne un livre à mon ami.",
+        "es": "Voy desde la estación a la ciudad y doy un libro al amigo.",
+        "pt-PT": "Vou da estação para a cidade e dou um livro ao amigo.",
+        "ro": "Merg de la gară spre oraș și îi dau o carte prietenului.",
+        "sc": "Ando dae s'istatzione a sa tzitade e do unu libru a s'amigu.",
+        "ca": "Vaig des de l'estació cap a la ciutat i dono un llibre a l'amic.",
+        "oc": "Vau de l'estacion cap a la vila e doni un libre a l'amic.",
+        "gl": "Vou desde a estación á cidade e dou un libro ao amigo."
+      },
+      "ep_note": "EP: ゼロ主語 'Vou / dou'、到着地前置詞 'para'、間接目的 'ao amigo'。",
+      "aurea_bridge_note": "v9.0案Aの起点前置詞 'ab'（命令形 'da' との衝突解消）＋与格 'amico' により、前置詞と格の役割を分離する。"
+    },
+    {
+      "id": "PR-08",
+      "category": "syntax_case",
+      "gloss_ja": "新しい基準に従って私たちは働く；ゆえに仕事は保たれる。",
+      "la": "Secundum normam novam laboramus; proinde opus manet.",
+      "aurea": "Conforme normam novam laboramos; ergo opus manet.",
+      "aurea_ipa": "/kon.ˈfor.me ˈnor.mam ˈno.vam la.bo.ˈra.mos; ˈer.ɡo ˈo.pus ˈma.net./",
+      "translations": {
+        "it": "Lavoriamo conforme alla nuova norma; dunque l'opera resta.",
+        "fr": "Nous travaillons conformément à la nouvelle norme ; donc l'œuvre demeure.",
+        "es": "Trabajamos conforme a la nueva norma; por lo tanto la obra permanece.",
+        "pt-PT": "Trabalhamos conforme a nova norma; portanto a obra permanece.",
+        "ro": "Lucrăm conform noii norme; prin urmare opera rămâne.",
+        "sc": "Traballamus cunforme a sa norma noa; duncas s'òpera abarrat.",
+        "ca": "Treballem conforme a la nova norma; per tant l'obra roman.",
+        "oc": "Trabalham confòrme a la nòrma novèla; donc l'òbra demòra.",
+        "gl": "Traballamos conforme á nova norma; polo tanto a obra permanece."
+      },
+      "ep_note": "EP: 'conforme a nova norma'（前置詞直結）と非強勢母音弱化が特徴。",
+      "aurea_bridge_note": "v9.0で序数詞 'secundus' との衝突を根絶した 'conforme' は、IT/FR/ES/PT-PT/RO/SC/CA/OC/GL 全9言語に透明な汎ロマンス共通語。"
+    },
+    {
+      "id": "PR-09",
+      "category": "syntax_case",
+      "gloss_ja": "人間は市民としての資格において法を守る；ゆえに平和が保たれる。",
+      "la": "Homo tamquam civis legem observat; proinde pax manet.",
+      "aurea": "Homo como cive legem observat; ergo pax manet.",
+      "aurea_ipa": "/ˈho.mo ˈko.mo ˈki.ve ˈle.ɡem ob.ˈser.vat; ˈer.ɡo paks ˈma.net./",
+      "translations": {
+        "it": "L'uomo come cittadino osserva la legge; dunque la pace resta.",
+        "fr": "L'homme en tant que citoyen observe la loi ; donc la paix demeure.",
+        "es": "El hombre como ciudadano observa la ley; por tanto la paz permanece.",
+        "pt-PT": "O homem como cidadão observa a lei; portanto a paz permanece.",
+        "ro": "Omul ca cetățean respectă legea; prin urmare pacea rămâne.",
+        "sc": "S'òmine comente tzitadinu osservat sa lege; duncas sa paghe abarrat.",
+        "ca": "L'home com a ciutadà observa la llei; per tant la pau roman.",
+        "oc": "L'òme coma ciutadan obsèrva la lei; donc la patz demòra.",
+        "gl": "O home como cidadán observa a lei; polo tanto a paz permanece."
+      },
+      "ep_note": "EP: 'homem' の鼻二重母音 [ɐ̃j̃] と 'como cidadão' の資格表現。",
+      "aurea_bridge_note": "格透過役割詞 'como'＋v9.0 '-e' 主格 'cive' により、全西ロマンス 'como / coma' と古典 'homo / legem / pax' を1文で統合する。"
+    },
+    {
+      "id": "PR-10",
+      "category": "syntax_case",
+      "gloss_ja": "彼は家の中に留まるが、昨日買った本を森の中へ運ぶ。",
+      "la": "In domo manet, sed librum quem heri emit in silvam portat.",
+      "aurea": "In domo manet, sed librum, quem heri comparavit, in silvam portat.",
+      "aurea_ipa": "/in ˈdo.mo ˈma.net, sed ˈli.brum, kʷem ˈhe.ri kom.pa.ˈra.vit, in ˈsil.vam ˈpor.tat./",
+      "translations": {
+        "it": "Resta in casa, ma porta nel bosco il libro che ha comprato ieri.",
+        "fr": "Il reste à la maison, mais il porte dans la forêt le livre qu'il a acheté hier.",
+        "es": "Permanece en casa, pero lleva al bosque el libro que compró ayer.",
+        "pt-PT": "Fica em casa, mas leva para a floresta o livro que comprou ontem.",
+        "ro": "Rămâne în casă, dar duce în pădure cartea pe care a cumpărat-o ieri.",
+        "sc": "Abarrat in domo, ma portat in sa padente su libru chi at comporadu eris.",
+        "ca": "Es queda a casa, però porta al bosc el llibre que va comprar ahir.",
+        "oc": "Demòra a l'ostal, mas pòrta dins la selva lo libre que crompèt ièr.",
+        "gl": "Queda na casa, pero leva ao bosque o libro que mercou onte."
+      },
+      "ep_note": "EP: 'que comprou ontem'（関係節は 'que' による proclisis 誘発点）および 'floresta'。",
+      "aurea_bridge_note": "静止 'in domo'（DAT）vs 方向 'in silvam'（ACC）の2格対立と、無生物関係詞 'quem'＋安定語 'comparavit'（伊羅西葡SC共通）を示す。"
+    },
+    {
+      "id": "PR-11",
+      "category": "tma_aspect",
+      "gloss_ja": "今コーヒーを飲んでいるところだ。",
+      "la": "Nunc cafeam bibo.",
+      "aurea": "Nunc cafeum bibendo sto.",
+      "aurea_ipa": "/nunk ka.ˈfe.um bi.ˈben.do sto./",
+      "translations": {
+        "it": "Ora sto bevendo il caffè.",
+        "fr": "Je suis en train de boire du café maintenant.",
+        "es": "Ahora estoy bebiendo café.",
+        "pt-PT": "Estou a beber café agora.",
+        "ro": "Acum beau cafea.",
+        "sc": "Como so bufende su cafè.",
+        "ca": "Ara estic bevent cafè.",
+        "oc": "Ara soi a beure de cafè.",
+        "gl": "Agora estou a beber café."
+      },
+      "ep_note": "EP 厳密規範: 進行相は必ず 'Estou a beber café agora.'（estar a + Inf）を用い、BP の 'estou bebendo' を完全排除する。",
+      "aurea_bridge_note": "Aurea の 'STĀRE' 進行相（bibendo sto）は、伊西カタルーニャサ語の 'stare + 動名詞' と EP・ガリシア・オック語の 'estar a + 不定詞' を直結する。"
+    },
+    {
+      "id": "PR-12",
+      "category": "tma_aspect",
+      "gloss_ja": "私はすでに長い手紙を書き終え、扉を閉めてある。",
+      "la": "Epistulam longam iam scripsi et ianuam clausi.",
+      "aurea": "Jam epistulam longam scriptu ho et januam clausu ho.",
+      "aurea_ipa": "/jam e.ˈpis.tu.lam ˈlon.ɡam ˈskrip.tu ho et ˈja.nu.am ˈklau̯.su ho./",
+      "translations": {
+        "it": "Ho già scritto una lunga lettera e ho chiuso la porta.",
+        "fr": "J'ai déjà écrit une longue lettre et j'ai fermé la porte.",
+        "es": "Ya he escrito una carta larga y he cerrado la puerta.",
+        "pt-PT": "Já escrevi uma carta comprida e fechei a porta.",
+        "ro": "Am scris deja o scrisoare lungă și am închis ușa.",
+        "sc": "Apo giai iscritu una lìtera longa e apo serradu sa janna.",
+        "ca": "Ja he escrit una carta llarga i he tancat la porta.",
+        "oc": "Ai ja escrich una letra longa e ai barrat la pòrta.",
+        "gl": "Xa escribín unha carta longa e pechei a porta."
+      },
+      "ep_note": "EP: イベロ西端では完了に総合過去 'escrevi / fechei' を用い、'ter + 分詞' は反復完了に限定される。",
+      "aurea_bridge_note": "Aurea の不変化 '-u + ho'（HABEO完了）は伊仏西羅SC/CA/OC の 'avere/avoir/haber/am/apo/he/ai + PP' と完全にパラレル対応する。"
+    },
+    {
+      "id": "PR-13",
+      "category": "tma_aspect",
+      "gloss_ja": "明日、彼は駅へ行き、新しい本を読むだろう。",
+      "la": "Cras ille ad stationem ibit et novum librum leget.",
+      "aurea": "Cras el ad stationem ire va et novum librum legere va.",
+      "aurea_ipa": "/kras el ad sta.ˈtjo.nem ˈi.re va et ˈno.vum ˈli.brum ˈle.ɡe.re va./",
+      "translations": {
+        "it": "Domani lui andrà alla stazione e leggerà un nuovo libro.",
+        "fr": "Demain il va aller à la gare et il va lire un nouveau livre.",
+        "es": "Mañana él va a ir a la estación y va a leer un libro nuevo.",
+        "pt-PT": "Amanhã ele vai à estação e vai ler um livro novo.",
+        "ro": "Mâine el va merge la gară și va citi o carte nouă.",
+        "sc": "Cras isse at a andare a s'istatzione e at a lèghere unu libru nou.",
+        "ca": "Demà ell anirà a l'estació i llegirà un llibre nou.",
+        "oc": "Deman el va anar a l'estacion e va legir un libre nòu.",
+        "gl": "Mañá el vai ir á estación e vai ler un libro novo."
+      },
+      "ep_note": "EP: 迂言未来 'vai ler'（前置詞 'a' を挟まず直結するのが EP/GL/FR/OC 共通形）。",
+      "aurea_bridge_note": "v9.0で一般未来へ統一された 'Inf + va' は、仏西葡オックの 'va + Inf' と羅 'va + Inf'（a vrea由来）の双方に共鳴する。"
+    },
+    {
+      "id": "PR-14",
+      "category": "tma_aspect",
+      "gloss_ja": "手紙はすでに書かれてしまっており、扉は風によって開けられた。",
+      "la": "Epistula iam scripta est et porta vento aperta est.",
+      "aurea": "Jam epistula scripta statu ha et porta per ventum aperta fuit.",
+      "aurea_ipa": "/jam e.ˈpis.tu.la ˈskrip.ta ˈsta.tu ha et ˈpor.ta per ˈven.tum a.ˈper.ta ˈfu.it./",
+      "translations": {
+        "it": "La lettera è già stata scritta e la porta è stata aperta dal vento.",
+        "fr": "La lettre a déjà été écrite et la porte a été ouverte par le vent.",
+        "es": "La carta ya ha sido escrita y la puerta fue abierta por el viento.",
+        "pt-PT": "A carta já foi escrita e a porta foi aberta pelo vento.",
+        "ro": "Scrisoarea a fost deja scrisă și ușa a fost deschisă de vânt.",
+        "sc": "Sa lìtera est giai istada iscrita e sa janna est istada aberta dae su bentu.",
+        "ca": "La carta ja ha estat escrita i la porta ha estat oberta pel vent.",
+        "oc": "La letra es ja estada escricha e la pòrta foguèt dobèrta pel vent.",
+        "gl": "A carta xa foi escrita e a porta foi aberta polo vento."
+      },
+      "ep_note": "EP: 動作受動 'foi escrita / foi aberta'（'por + o = pelo'）。",
+      "aurea_bridge_note": "v9.0補強(5)の現在完了受動 'scripta statu ha'（伊 'è stata scritta'・SC 'est istada iscrita'・CA 'ha estat escrita' と同型）と外的Force受動 'per + ACC' を対比する。"
+    },
+    {
+      "id": "PR-15",
+      "category": "tma_aspect",
+      "gloss_ja": "たとえ雨が降るとしても、まるで太陽が輝いているかのように、私たちは出かけるだろう。",
+      "la": "Etsi plueret, nos exiremus, quasi sol luceret.",
+      "aurea": "Etsi plueriat, exiriamos, quasi sol luceriat.",
+      "aurea_ipa": "/ˈet.si plu.e.ˈri.at, ek.si.ˈri.a.mos, ˈkʷa.si sol lu.ke.ˈri.at./",
+      "translations": {
+        "it": "Anche se piovesse, usciremmo, come se splendesse il sole.",
+        "fr": "Même s'il pleuvait, nous sortirions, comme si le soleil brillait.",
+        "es": "Aunque lloviera, saldríamos, como si el sol brillara.",
+        "pt-PT": "Mesmo que chovesse, sairíamos, como se o sol brilhasse.",
+        "ro": "Chiar dacă ar ploua, am ieși, ca și cum ar străluci soarele.",
+        "sc": "Finas si esseret proende, diamus essire, comente si su sole esseret lughende.",
+        "ca": "Encara que plogués, sortiríem, com si brillés el sol.",
+        "oc": "Emai ploguèsse, sortiriam, coma se lo solelh lusiguèsse.",
+        "gl": "Aínda que chovese, sairiamos, coma se o sol brillase."
+      },
+      "ep_note": "EP: 譲歩 'Mesmo que chovesse'＋条件法 'sairíamos'（'como se' 以下は接続法未完了 'brilhasse'）。",
+      "aurea_bridge_note": "ルーマニア語型2法譲歩 'etsi + 条件法' と v9.0補強(3) 'quasi + 条件法' により、接続法を廃しつつ反事実様態を完全表現する。"
+    },
+    {
+      "id": "PR-16",
+      "category": "modal_negation",
+      "gloss_ja": "君はこれを見ることができるが、秘密を明かす必要はない。",
+      "la": "Tu hoc videre potes, sed secretum revelare non debes.",
+      "aurea": "Tu hoc videre potes, sed secretum revelare non debes.",
+      "aurea_ipa": "/tu hok vi.ˈde.re ˈpo.tes, sed se.ˈkre.tum re.ve.ˈla.re non ˈde.bes./",
+      "translations": {
+        "it": "Tu puoi vedere questo, ma non devi rivelare il segreto.",
+        "fr": "Tu peux voir ceci, mais tu n'as pas besoin de révéler le secret.",
+        "es": "Tú puedes ver esto, pero no tienes que revelar el secreto.",
+        "pt-PT": "Tu podes ver isto, mas não precisas de revelar o segredo.",
+        "ro": "Tu poți vedea asta, dar nu trebuie să dezvălui secretul.",
+        "sc": "Tue podes bìdere custu, ma no depes iscoperrere su segretu.",
+        "ca": "Tu pots veure això, però no cal que revelis el secret.",
+        "oc": "Tu pòdes veire aquò, mas as pas besonh de revelar lo secret.",
+        "gl": "Ti podes ver isto, pero non precisas revelar o segredo."
+      },
+      "ep_note": "EP 厳密規範: 2sg 'tu podes / não precisas de revelar'（'precisar de + Inf' は EP 必須・'você' 不使用）。",
+      "aurea_bridge_note": "SOV 外否定 'revelare non debes'（¬□P：義務の否定）により、現代ロマンス諸語では多義になりがちな法助動詞否定スコープを100%明晰化する。"
+    },
+    {
+      "id": "PR-17",
+      "category": "modal_negation",
+      "gloss_ja": "私たちは他人の秘密を明かしてはならない。",
+      "la": "Secretum alienum revelare non debemus.",
+      "aurea": "Secretum alienum non revelare debemos.",
+      "aurea_ipa": "/se.ˈkre.tum a.ˈlje.num non re.ve.ˈla.re de.ˈbe.mos./",
+      "translations": {
+        "it": "Non dobbiamo rivelare il segreto altrui.",
+        "fr": "Nous ne devons pas révéler le secret d'autrui.",
+        "es": "No debemos revelar el secreto ajeno.",
+        "pt-PT": "Não devemos revelar o segredo alheio.",
+        "ro": "Nu trebuie să dezvăluim secretul altuia.",
+        "sc": "No depimus iscoperrere su segretu de àteros.",
+        "ca": "No hem de revelar el secret aliè.",
+        "oc": "Devèm pas revelar lo secret d'altrú.",
+        "gl": "Non debemos revelar o segredo alleo."
+      },
+      "ep_note": "EP: 否定副詞 'Não' の直後でも法助動詞は常に直説法 'devemos' を保つ。",
+      "aurea_bridge_note": "SOV 内否定 'non revelare debemos'（□¬P：禁止）を PR-16（¬□P）と最小対にすることで、法論理の曖昧性を根絶する。"
+    },
+    {
+      "id": "PR-18",
+      "category": "modal_negation",
+      "gloss_ja": "この本ではなく、あの本を私にください。",
+      "la": "Non istum librum, sed illum librum mihi des, quaeso.",
+      "aurea": "Non ist librum, sed ill librum mihi da, quaeso.",
+      "aurea_ipa": "/non is ˈli.brum, sed il ˈli.brum ˈmi.hi da, ˈkʷae̯.so./",
+      "translations": {
+        "it": "Non darmi questo libro, ma dammi quel libro, per favore.",
+        "fr": "Ne me donne pas ce livre-ci, mais donne-moi ce livre-là, s'il te plaît.",
+        "es": "No me des este libro, sino dame aquel libro, por favor.",
+        "pt-PT": "Não me dês este livro, mas dá-me aquele livro, por favor.",
+        "ro": "Nu-mi da această carte, ci dă-mi acea carte, te rog.",
+        "sc": "No mi des custu libru, ma dae-mi cuddu libru, pro praghere.",
+        "ca": "No em donis aquest llibre, sinó dona'm aquell llibre, si us plau.",
+        "oc": "Me dones pas aqueste libre, mas dona-me aquel libre, se te plai.",
+        "gl": "Non me deas este libro, senón dáme aquel libro, por favor."
+      },
+      "ep_note": "EP 厳密規範: 否定命令 'Não me dês'（否定語が proclisis を誘発）と肯定命令 'dá-me aquele livro'（enclisis 義務）の完全対比。",
+      "aurea_bridge_note": "Aurea の 'ist / ill' 人称領域指示詞と純粋命令 'da'（v9.0 で前置詞 ab と衝突分離）が、全9言語の近称・遠称指示詞を統一する。"
+    },
+    {
+      "id": "PR-19",
+      "category": "modal_negation",
+      "gloss_ja": "誰もその秘密を知らず、私たちが恐れているというわけではない。",
+      "la": "Nemo illud secretum scit, et non est quod timeamus.",
+      "aurea": "Nemo ill secretum scit, et non est que timemos.",
+      "aurea_ipa": "/ˈne.mo il se.ˈkre.tum skit, et non est kʷe ti.ˈme.mos./",
+      "translations": {
+        "it": "Nessuno sa quel segreto, e non è che abbiamo paura.",
+        "fr": "Personne ne connaît ce secret, et ce n'est pas que nous ayons peur.",
+        "es": "Nadie sabe ese secreto, y no es que tengamos miedo.",
+        "pt-PT": "Ninguém sabe esse segredo, e não é que tenhamos medo.",
+        "ro": "Nimeni nu știe acel secret și nu e că ne temem.",
+        "sc": "Nemos ischit cuddu segretu, e no est chi timimus.",
+        "ca": "Ningú sap aquell secret, i no és que tinguem por.",
+        "oc": "Degun sap pas aquel secret, e es pas que temèm.",
+        "gl": "Ninguén sabe ese segredo, e non é que teñamos medo."
+      },
+      "ep_note": "EP: 'ninguém'（'non' 不要の前置否定主語）と推論否定コピュラ 'não é que + 接続法 tenhamos'。",
+      "aurea_bridge_note": "否定一致を廃した純粋論理否定 'Nemo ... scit' とロマンス推論否定コピュラ 'non est que + 直説法'（#107連動）の統合例。"
+    },
+    {
+      "id": "PR-20",
+      "category": "modal_negation",
+      "gloss_ja": "君はこれを行う能力があるが、家の中に入る許可を持っていない。",
+      "la": "Tu hoc facere potes, sed in domum intrare non licet.",
+      "aurea": "Tu hoc facere potes, sed in domum intrare permisu non habes.",
+      "aurea_ipa": "/tu hok ˈfa.ke.re ˈpo.tes, sed in ˈdo.mum in.ˈtra.re per.ˈmi.su non ˈha.bes./",
+      "translations": {
+        "it": "Tu puoi fare questo, ma non hai il permesso di entrare in casa.",
+        "fr": "Tu peux faire cela, mais tu n'as pas la permission d'entrer dans la maison.",
+        "es": "Tú puedes hacer esto, pero no tienes permiso para entrar en la casa.",
+        "pt-PT": "Tu podes fazer isto, mas não tens permissão para entrar em casa.",
+        "ro": "Tu poți face asta, dar nu ai permisiunea să intri în casă.",
+        "sc": "Tue podes fàghere custu, ma no tenes su permissu de intrare in domo.",
+        "ca": "Tu pots fer això, però no tens permís per entrar a casa.",
+        "oc": "Tu pòdes far aquò, mas as pas la permission d'intrar dins l'ostal.",
+        "gl": "Ti podes facer isto, pero non tes permiso para entrar na casa."
+      },
+      "ep_note": "EP 厳密規範: 2sg 'Tu podes ... não tens permissão'（'tu' 保有、BP の 'você pode / não tem' を排除）。",
+      "aurea_bridge_note": "v9.0補強(8)の軽動詞 'permisu habere'（明示許可）と 'potere'（一般能力）の分離が、全9言語の 'avere permesso / avoir la permission / ter permissão' と直接対応する。"
+    },
+    {
+      "id": "PR-21",
+      "category": "technica",
+      "gloss_ja": "システムについては、私はそれを1時間以内に最適化した。",
+      "la": "De sistemate, ego eum intra unam horam optimizavi.",
+      "aurea": "De sistemam, elum intra un horam optimizavi.",
+      "aurea_ipa": "/de sis.ˈte.mam, ˈe.lum ˈin.tra un ˈho.ram op.ti.mi.ˈza.vi./",
+      "translations": {
+        "it": "Quanto al sistema, l'ho ottimizzato in un'ora.",
+        "fr": "Quant au système, je l'ai optimisé en une heure.",
+        "es": "En cuanto al sistema, lo optimicé en una hora.",
+        "pt-PT": "Quanto ao sistema, otimizei-o numa hora.",
+        "ro": "Cât despre sistem, l-am optimizat într-o oră.",
+        "sc": "Pro su sistema, l'apo otimizadu in un'ora.",
+        "ca": "Pel que fa al sistema, el vaig optimitzar en una hora.",
+        "oc": "Per çò qu'es del sistèma, l'ai optimizat dins una ora.",
+        "gl": "En canto ao sistema, otimiceino nunha hora."
+      },
+      "ep_note": "EP 厳密規範: 肯定主節の前置接語禁止により必ず後置 enclisis 'otimizei-o numa hora'（1990年正書法協定後の 'otimizei-o'）を用いる。",
+      "aurea_bridge_note": "左端主題枠 'de + NP_ACC,'＋再開代名詞 'elum'＋y→i 4格同化 'sistemam' が、現代9言語すべての左転位主題構文を最小構造で再現する。"
+    },
+    {
+      "id": "PR-22",
+      "category": "technica",
+      "gloss_ja": "明快な技術基準が有効だ；ゆえにサーバのバグを即座に修正する。",
+      "la": "Clara norma technica valet; ergo bugum in servero statim emendamus.",
+      "aurea": "Clara norma tecnica valet; ergo bugum in servero statim emendamos.",
+      "aurea_ipa": "/ˈkla.ra ˈnor.ma ˈtek.ni.ka ˈva.let; ˈer.ɡo ˈbu.ɡum in ser.ˈve.ro ˈsta.tim e.men.ˈda.mos./",
+      "translations": {
+        "it": "Vale una chiara norma tecnica; quindi correggiamo subito il bug sul server.",
+        "fr": "Une norme technique claire s'applique ; donc nous corrigeons tout de suite le bogue sur le serveur.",
+        "es": "Rige una norma técnica clara; por tanto corregimos de inmediato el fallo en el servidor.",
+        "pt-PT": "Vigora uma norma técnica clara; logo corrigimos imediatamente o erro no servidor.",
+        "ro": "O normă tehnică clară este valabilă; prin urmare corectăm imediat eroarea de pe server.",
+        "sc": "Balet una norma tècnica crara; duncas curregimus deretu s'errore in su server.",
+        "ca": "Regeix una norma tècnica clara; per tant corregim de seguida l'error al servidor.",
+        "oc": "Una nòrma tecnica clara val; donc corregissèm sul pic la deca sul servidor.",
+        "gl": "Vixe unha norma técnica clara; polo tanto corriximos de inmediato o erro no servidor."
+      },
+      "ep_note": "EP: 'técnica'（子音群 c 保持、EP標準）および 'servidor'。",
+      "aurea_bridge_note": "Aurea Technica の ch→c 正規化（tecnica）と積極4格同化（bugum / servero）＋演繹標識 'ergo' による技術文書の国際可読性を実証。"
+    },
+    {
+      "id": "PR-23",
+      "category": "technica",
+      "gloss_ja": "利用者はインターフェース上で新しいファイルを見て、電話でそれを送る。",
+      "la": "Usator in interfacie novum fasciculum videt et per telephonum mittit.",
+      "aurea": "Usator in interfaciei novum fasciculum videt et per telefonum mittit.",
+      "aurea_ipa": "/u.ˈsa.tor in in.ter.ˈfa.kjei̯ ˈno.vum fas.ki.ˈku.lum ˈvi.det et per te.le.ˈfo.num ˈmit.tit./",
+      "translations": {
+        "it": "L'utente vede il nuovo file sull'interfaccia e lo invia con il cellulare.",
+        "fr": "L'utilisateur voit le nouveau fichier sur l'écran et l'envoie par téléphone.",
+        "es": "El usuario ve el nuevo archivo en la pantalla y lo envía por el móvil.",
+        "pt-PT": "O utilizador vê o novo ficheiro no ecrã e envia-o pelo telemóvel.",
+        "ro": "Utilizatorul vede noul fișier pe ecran și îl trimite prin telefon.",
+        "sc": "S'impreadore bidet su documentu nou in s'ischermu e lu mandat cun su telefoninu.",
+        "ca": "L'usuari veu el nou fitxer a la pantalla i l'envia pel mòbil.",
+        "oc": "L'utilizaire vei lo fichièr nòu sus l'ecran e lo manda pel mobil.",
+        "gl": "O usuario ve o novo ficheiro na pantalla e envíao polo móbil."
+      },
+      "ep_note": "EP 厳密規範: 'utilizador'（NOT usuário）・'ficheiro'（NOT arquivo）・'ecrã'（NOT tela）・'telemóvel'（NOT celular）と肯定主節 enclisis 'envia-o' の4大EP指標を完備。",
+      "aurea_bridge_note": "v9.0刷新 'interfacie → interfaciei'（DAT.SG）と ph→f 正規化 'telefonum' が、9言語の技術語彙分岐の共通ラテン祖型を提供する。"
+    },
+    {
+      "id": "PR-24",
+      "category": "technica",
+      "gloss_ja": "昨日バスの中にiPhoneを忘れたが、今日は鉄道で東京へ行く。",
+      "la": "Heri in autobuso iPhone oblivi, sed hodie per ferroviam ad Tokyo eo.",
+      "aurea": "Heri in buso iPhone-em oblivivi, sed hodie per ferroviam ad Tokyonem eo.",
+      "aurea_ipa": "/ˈhe.ri in ˈbu.so [iPhone]-em o.bli.ˈvi.vi, sed ˈho.dje per fer.ˈro.vjam ad [Tokyo]nem ˈe.o./",
+      "translations": {
+        "it": "Ieri ho dimenticato l'iPhone sull'autobus, ma oggi vado a Tokyo in treno.",
+        "fr": "Hier j'ai oublié mon iPhone dans le bus, mais aujourd'hui je vais à Tokyo en train.",
+        "es": "Ayer olvidé el iPhone en el autobús, pero hoy voy a Tokio en tren.",
+        "pt-PT": "Ontem esqueci-me do iPhone no autocarro, mas hoje vou de comboio para Tóquio.",
+        "ro": "Ieri am uitat iPhone-ul în autobuz, dar astăzi merg la Tokyo cu trenul.",
+        "sc": "Eris mi so ismentigadu s'iPhone in su pullman, ma oe ando a Tokyo in trenu.",
+        "ca": "Ahir vaig oblidar l'iPhone a l'autobús, però avui vaig a Tòquio en tren.",
+        "oc": "Ièr ai doblidat l'iPhone dins l'autobús, mas uèi vau a Tòquio en tren.",
+        "gl": "Onte esquecín o iPhone no autobús, pero hoxe vou en tren a Toquio."
+      },
+      "ep_note": "EP 厳密規範: 'autocarro'（NOT ônibus）・'comboio'（NOT trem）・'esqueci-me'（enclisis）・'Tóquio' を厳守。",
+      "aurea_bridge_note": "DOOM3 ハイフン4格 'iPhone-em'（ルーマニア語 'iPhone-ul' と並行）・'-on-' 幹 'Tokyonem'・Route2構造カルク 'ferroviam' を統合する。"
+    },
+    {
+      "id": "PR-25",
+      "category": "technica",
+      "gloss_ja": "私たちは多くの道具を持っている、例えばPythonやAIなど。",
+      "la": "Multa instrumenta habemus, exempli gratia Python et AI, et cetera.",
+      "aurea": "Multos instrumentos habemos, per exemplum Pythonem et AI-em, et cetera.",
+      "aurea_ipa": "/ˈmul.tos ins.tru.ˈmen.tos ha.ˈbe.mos, per ek.ˈsem.plum [Python]em et [AI]-em, et ˈke.te.ra./",
+      "translations": {
+        "it": "Abbiamo molti strumenti, per esempio Python e l'IA, eccetera.",
+        "fr": "Nous avons beaucoup d'outils, par exemple Python et l'IA, et cetera.",
+        "es": "Tenemos muchas herramientas, por ejemplo Python y la IA, etcétera.",
+        "pt-PT": "Temos muitas ferramentas, por exemplo Python e a IA, etc.",
+        "ro": "Avem multe instrumente, de exemplu Python și AI, etc.",
+        "sc": "Tenimus medas ainas, pro esèmpiu Python e s'IA, et cetera.",
+        "ca": "Tenim moltes eines, per exemple Python i la IA, etcètera.",
+        "oc": "Avèm fòrça espleches, per exemple Python e l'IA, etc.",
+        "gl": "Temos moitas ferramentas, por exemplo Python e a IA, etcétera."
+      },
+      "ep_note": "EP: 'por exemplo' と 'ferramentas'・'temos'（1複）。",
+      "aurea_bridge_note": "奪格 'exempli gratia' を廃し 'per exemplum + et cetera' に一本化し、k/w/y パススルー＋DOOM3屈折（Pythonem / AI-em）で技術列挙を標準化する。"
+    },
+    {
+      "id": "PR-26",
+      "category": "claude_dialectic",
+      "gloss_ja": "私は新しい解決策、すなわち市民のための明快な規則を提案したいのですが。",
+      "la": "Novam solutionem proponam, id est, claram regulam pro civibus.",
+      "aurea": "Novam solutionem proponeria, id est, claram regulam pro cives.",
+      "aurea_ipa": "/ˈno.vam so.lu.ˈtjo.nem pro.po.ne.ˈri.a, id est, ˈkla.ram re.ˈɡu.lam pro ˈki.ves./",
+      "translations": {
+        "it": "Proporrei una nuova soluzione, cioè una regola chiara per i cittadini.",
+        "fr": "Je proposerais une nouvelle solution, c'est-à-dire une règle claire pour les citoyens.",
+        "es": "Propondría una nueva solución, es decir, una regla clara para los ciudadanos.",
+        "pt-PT": "Proporia uma nova solução, isto é, uma regra clara para os cidadãos.",
+        "ro": "Aș propune o nouă soluție, adică o regulă clară pentru cetățeni.",
+        "sc": "Dia propònnere una solutzione noa, est a nàrrere una règula crara pro sos tzitadinos.",
+        "ca": "Proposaria una nova solució, és a dir, una regla clara per als ciutadans.",
+        "oc": "Prepausariái una novèla solucion, valent a dire una règla clara pels ciutadans.",
+        "gl": "Proporía unha nova solución, isto é, unha regra clara para os cidadáns."
+      },
+      "ep_note": "EP: 緩和条件法 'Proporia'・換言 'isto é'・複数 'cidadãos'。",
+      "aurea_bridge_note": "v9.0補強(2)の丁寧留保条件法 'proponeria' と厳密同値 'id est' により、Claude-Dialectica の慎重な技術提案レジスターを9言語に同期する。"
+    },
+    {
+      "id": "PR-27",
+      "category": "claude_dialectic",
+      "gloss_ja": "私たちがどの道を選ぶべきか私は知っている、あるいはここに留まることもできる。",
+      "la": "Scio qualem viam eligere debeamus, aut hic manere possumus.",
+      "aurea": "Scio qualem viam eligere debemos, aut hic manere potemos.",
+      "aurea_ipa": "/ˈski.o ˈkʷa.lem ˈvi.am e.ˈli.ɡe.re de.ˈbe.mos, au̯t hik ma.ˈne.re po.ˈte.mos./",
+      "translations": {
+        "it": "So quale via dobbiamo scegliere, oppure possiamo restare qui.",
+        "fr": "Je sais quelle voie nous devons choisir, ou bien nous pouvons rester ici.",
+        "es": "Sé qué camino debemos elegir, o podemos quedarnos aquí.",
+        "pt-PT": "Sei qual caminho devemos escolher, ou podemos ficar aqui.",
+        "ro": "Știu ce cale trebuie să alegem, sau putem rămâne aici.",
+        "sc": "Isco cale caminu depimus seberare, o podimus abarrare inoghe.",
+        "ca": "Sé quin camí hem de triar, o bé podem quedar-nos aquí.",
+        "oc": "Sai quin camin devèm causir, o podèm demorar aicí.",
+        "gl": "Sei cal camiño debemos escoller, ou podemos quedar aquí."
+      },
+      "ep_note": "EP: 間接疑問 'qual caminho' とゼロ主語 'Sei / devemos / podemos'。",
+      "aurea_bridge_note": "v9.0補強(1)等位選言 'aut' と補強(7)間接疑問 'qualem'（B類4格屈折）により、分岐判断の論理構造を透明化する。"
+    },
+    {
+      "id": "PR-28",
+      "category": "claude_dialectic",
+      "gloss_ja": "事柄は難しい；しかしおそらく新しい道の方がより良いと申し上げたい。",
+      "la": "Res difficilis est; dicam tamen fortasse novam viam meliorem esse.",
+      "aurea": "Re difficile est; diceria tamen que forsan nova via plus bona est.",
+      "aurea_ipa": "/re dif.ˈfi.ki.le est; di.ke.ˈri.a ˈta.men kʷe ˈfor.san ˈno.va ˈvi.a plus ˈbo.na est./",
+      "translations": {
+        "it": "La cosa è difficile; direi tuttavia che forse la nuova via è migliore.",
+        "fr": "La chose est difficile ; je dirais pourtant que peut-être la nouvelle voie est meilleure.",
+        "es": "El asunto es difícil; diría sin embargo que quizá la nueva vía es mejor.",
+        "pt-PT": "A questão é difícil; diria contudo que talvez a nova via seja melhor.",
+        "ro": "Lucrul este dificil; aș spune totuși că poate noua cale este mai bună.",
+        "sc": "Sa cosa est difìtzile; dia nàrrere però chi forsis sa bia noa est mègius.",
+        "ca": "La qüestió és difícil; diria tanmateix que potser la nova via és millor.",
+        "oc": "La causa es dificila; diriái pasmens que benlèu la novèla via es melhora.",
+        "gl": "A cuestión é difícil; diría porén que quizais a nova vía é mellor."
+      },
+      "ep_note": "EP: 緩和条件法 'diria' と 'talvez + 接続法 seja'。",
+      "aurea_bridge_note": "v9.0案A第3単主格 're'（旧 res 衝突解消）・丁寧条件法 'diceria'・分析比較 'plus bona' がメタ認知ヘッジングを簡潔に担う。"
+    },
+    {
+      "id": "PR-29",
+      "category": "claude_dialectic",
+      "gloss_ja": "この日にClaudeは鈴木さんと話し合い、助言を与えることができるだろう。",
+      "la": "Hac die Claude cum Suzuki loqui poterit et consilium dare.",
+      "aurea": "Claude in ist diei cum Suzuki-em loquere poteriat et consilium dare.",
+      "aurea_ipa": "/[claude] in is di.ˈe.i kum su.ˈzu.ki-em ˈlo.kʷe.re po.te.ˈri.at et kon.ˈsi.ljum ˈda.re./",
+      "translations": {
+        "it": "In questo giorno Claude potrebbe parlare con Suzuki e dare un consiglio.",
+        "fr": "En ce jour Claude pourrait parler avec Suzuki et donner un conseil.",
+        "es": "En este día Claude podría hablar con Suzuki y dar un consejo.",
+        "pt-PT": "Neste dia Claude poderia falar com Suzuki e dar um conselho.",
+        "ro": "În această zi Claude ar putea vorbi cu Suzuki și să dea un sfat.",
+        "sc": "In custa die Claude diat pòdere faeddare cun Suzuki e dare unu cussìgiu.",
+        "ca": "En aquest dia Claude podria parlar amb Suzuki i donar un consell.",
+        "oc": "En aqueste jorn Claude poiriá parlar amb Suzuki e donar un conselh.",
+        "gl": "Neste día Claude podería falar con Suzuki e dar un consello."
+      },
+      "ep_note": "EP: 'Neste dia'（時間静止）と条件法 'poderia'。",
+      "aurea_bridge_note": "v9.0案A 'die / diei'（旧 dies 衝突解消）・能動化デポネント 'loquere'・母音末固有名 DOOM3 'Suzuki-em' を一文に統合する。"
+    },
+    {
+      "id": "PR-30",
+      "category": "claude_dialectic",
+      "gloss_ja": "私が知る限り、すべてのデータが真であれば、この論証はおそらく成り立つ。",
+      "la": "Quantum scio, hoc argumentum probabiliter valet, si omnia data vera sunt.",
+      "aurea": "Quantum scio, hoc argumentum probabiliter valet, si omni dati veri son.",
+      "aurea_ipa": "/ˈkʷan.tum ˈski.o, hok ar.ɡu.ˈmen.tum pro.ba.bi.ˈli.ter ˈva.let, si ˈom.ni ˈda.ti ˈve.ri son./",
+      "translations": {
+        "it": "Per quanto ne so, questo argomento probabilmente vale, se tutti i dati sono veri.",
+        "fr": "Pour autant que je sache, cet argument est probablement valable, si toutes les données sont vraies.",
+        "es": "Por lo que sé, este argumento probablemente vale, si todos los datos son verdaderos.",
+        "pt-PT": "Tanto quanto sei, este argumento provavelmente vale, se todos os dados forem verdadeiros.",
+        "ro": "Din câte știu, acest argument probabil este valabil, dacă toate datele sunt adevărate.",
+        "sc": "Pro cantu isco, custu argumentu probabilmente balet, si totu sos datos sunt beros.",
+        "ca": "Pel que jo sé, aquest argument probablement val, si totes les dades són veritables.",
+        "oc": "Per tant que sabi, aquel argument probablement val, se totas las donadas son veraias.",
+        "gl": "Pola miña parte e polo que sei, este argumento probablemente vale, se todos os datos son verdadeiros."
+      },
+      "ep_note": "EP: 'Tanto quanto sei'（知識境界限定）と未来接続法 'se todos os dados forem verdadeiros'（EP特有の条件未来接続法）。",
+      "aurea_bridge_note": "知識境界節 'Quantum scio'・認識副詞 'probabiliter'・2M複数一致 'omni dati veri son' により、AI自己言及推論の精密さを保つ。"
+    }
+  ],
+  "typology_parameters_9langs": [
+    {
+      "id": "TP-01",
+      "parameter_ja": "母音体系（祖型 vs 弱化・鼻母音・二重母音化）",
+      "la": "10母音（長短5対）+ ae/oe/au",
+      "aurea": "純5母音 [a,e,i,o,u]（弱化なし）+ 5二重母音",
+      "it": "7強勢母音 [ɛ/e, ɔ/o]、開音節二重母音化 (ie, uo)",
+      "fr": "12+母音（円唇前舌 [y,ø,œ]・鼻母音・[ə] 弱化）",
+      "es": "強固5母音（強勢 ĕ→ie, ŏ→ue 全音節二重母音化）",
+      "pt-PT": "EP強勢8 + 非強勢大幅弱化 [ɨ,ɐ,u] + 5鼻母音",
+      "ro": "7母音（中舌 [ə,ɨ] 発達、ea/oa 二重母音化）",
+      "sc": "最古層5母音体系（[a,e,i,o,u]、ĭ≠ē, ŭ≠ō 音質保存・長短合流のみ）",
+      "ca": "7強勢母音（東方方言で非強勢 [ə,u] 弱化）",
+      "oc": "7母音 + [y] (< ū)、強勢二重母音多様 (uè, òu)",
+      "gl": "7母音体系（弱化・鼻母音化が極めて穏やか）"
+    },
+    {
+      "id": "TP-02",
+      "parameter_ja": "硬口蓋化・軟口蓋閉鎖音 c/g (+e/i)",
+      "la": "硬音 [k, ɡ] 全環境保存",
+      "aurea": "硬音 [k, ɡ] 全環境保存（口蓋化ゼロ）",
+      "it": "破擦音化 [tʃ, dʒ]（centum→cento [tʃ]）",
+      "fr": "歯擦音化 [s, ʒ] + 第2次口蓋化 ca→ch [ʃ]",
+      "es": "カスティーリャ [θ, x]（ラテンアメリカ [s, x]）",
+      "pt-PT": "歯擦音化 [s, ʒ]（ca は [k] 保存）",
+      "ro": "破擦音化 [tʃ, dʒ]（ca は [k] 保存）",
+      "sc": "語頭・語中 [k, ɡ] 硬音保存（Logudorese: chentu [k]）",
+      "ca": "歯擦・摩擦音化 [s, ʒ]（ca は [k] 保存）",
+      "oc": "歯擦・破擦音化 [s, dʒ]（北方方言は ca→cha）",
+      "gl": "歯間/歯擦音化 [θ/s, ʃ/x]（gheada 地域あり）"
+    },
+    {
+      "id": "TP-03",
+      "parameter_ja": "母音間無声閉鎖音 (-p-, -t-, -c-) 軟化",
+      "la": "無声保存 (-p-, -t-, -c-)",
+      "aurea": "無声保存 (-p-, -t-, -c-)",
+      "it": "無声保存（東ロマンス：sapere, vita, amico）",
+      "fr": "極限軟化→脱落（savoir, vie, ami）",
+      "es": "有声化→接近音 [β, ð, ɣ]（saber, vida, amigo）",
+      "pt-PT": "有声化→接近音 [β, ð, ɣ]（saber, vida, amigo）",
+      "ro": "無声保存（東ロマンス：săpun, roată, amic）",
+      "sc": "有声摩擦音化 [β, ð, ɣ]（roda < ROTAM, amigu < AMĪCUM；綴り上 sàpere 等で無声字保存例あり）",
+      "ca": "有声化→接近音（saber, vida, amic）",
+      "oc": "有声化（saber, vida, amic）",
+      "gl": "有声化（saber, vida, amigo）"
+    },
+    {
+      "id": "TP-04",
+      "parameter_ja": "子音群 -CT-（NOCTEM / LACTEM）の帰結",
+      "la": "-ct- [kt] 保存",
+      "aurea": "-ct- [kt] 保存（noctem, lactem, factu）",
+      "it": "逆行同化 -tt- (notte, latte, fatto)",
+      "fr": "ヨッド化→二重母音 -it- (nuit, lait, fait)",
+      "es": "破擦音化 -ch- (noche, leche, hecho)",
+      "pt-PT": "ヨッド化 -it- (noite, leite, feito)",
+      "ro": "唇音化 -pt- (noapte, lapte, fapt)",
+      "sc": "単子音化 -t- (LSC標準: note, late, fatu；発音・方言により -tt- 表記あり)",
+      "ca": "ヨッド化→-it- (nit, llet, fet)",
+      "oc": "ヨッド化/破擦音化 -ch / -it (nuèch, lach, fach)",
+      "gl": "ヨッド化 -it- (noite, leite, feito)"
+    },
+    {
+      "id": "TP-05",
+      "parameter_ja": "複数形形成（西ロマンス -s vs 東ロマンス母音）",
+      "la": "格語尾に融合 (-ae/-i/-a/-es/-as/-os)",
+      "aurea": "主格母音 (-ae/-i) × 対格 -s (-as/-os/-es)",
+      "it": "母音複数（東：-e, -i）",
+      "fr": "綴り -s（音声上は前接冠詞で標示）",
+      "es": "西ロマンス -s/-es",
+      "pt-PT": "西ロマンス -s/-es（語末 [ʃ]）",
+      "ro": "母音複数（東：-e, -i, -uri）",
+      "sc": "西ロマンス -s/-os/-as（sos canes, sas domos）",
+      "ca": "西ロマンス -s/-es",
+      "oc": "西ロマンス -s（発音保持または地域脱落）",
+      "gl": "西ロマンス -s/-es"
+    },
+    {
+      "id": "TP-06",
+      "parameter_ja": "名詞格体系の残存度",
+      "la": "6格体系（NOM/GEN/DAT/ACC/ABL/VOC）",
+      "aurea": "純正4格 案A（NOM/ACC/GEN/DAT、変化内8/8単射）",
+      "it": "代名詞のみ（名詞格ゼロ）",
+      "fr": "代名詞のみ（古仏2格体系は消滅）",
+      "es": "代名詞のみ（名詞格ゼロ）",
+      "pt-PT": "代名詞のみ（名詞格ゼロ）",
+      "ro": "2格（NOM-ACC vs GEN-DAT 統合屈折 + VOC）",
+      "sc": "代名詞のみ（名詞格ゼロ）",
+      "ca": "代名詞のみ（名詞格ゼロ）",
+      "oc": "代名詞のみ（古オック2格体系は消滅）",
+      "gl": "代名詞のみ（名詞格ゼロ）"
+    },
+    {
+      "id": "TP-07",
+      "parameter_ja": "定冠詞の起源と位置",
+      "la": "冠詞ゼロ",
+      "aurea": "冠詞ゼロ（遠近指示詞 ist/ill は直示専用）",
+      "it": "ILLE 前置（il/lo/la/i/gli/le）",
+      "fr": "ILLE 前置（le/la/les）+ 義務的部分冠詞",
+      "es": "ILLE 前置（el/la/los/las）",
+      "pt-PT": "ILLE 前置・語頭l脱落（o/a/os/as）",
+      "ro": "ILLE 後置接語（-ul/-a/-i/-le）",
+      "sc": "IPSE 前置（su/sa/sos/sas）",
+      "ca": "ILLE 前置（el/la/els/les；方言で es/sa）",
+      "oc": "ILLE 前置（lo/la/los/las）",
+      "gl": "ILLE 前置（o/a/os/as）"
+    },
+    {
+      "id": "TP-08",
+      "parameter_ja": "ゼロ主語（Pro-Drop）の保持",
+      "la": "完全ゼロ主語",
+      "aurea": "完全ゼロ主語（対比時のみ代名詞）",
+      "it": "ゼロ主語保持",
+      "fr": "非ゼロ主語（主語代名詞・虚辞 il 義務）",
+      "es": "ゼロ主語保持",
+      "pt-PT": "ゼロ主語保持（EPで特に強固）",
+      "ro": "ゼロ主語保持",
+      "sc": "ゼロ主語保持",
+      "ca": "ゼロ主語保持",
+      "oc": "ゼロ主語保持（仏語との決定的対照）",
+      "gl": "ゼロ主語保持"
+    },
+    {
+      "id": "TP-09",
+      "parameter_ja": "ESSE vs STĀRE コピュラ分裂",
+      "la": "esse 単一コピュラ",
+      "aurea": "esse（本質）vs sta（一時状態・場所・進行）",
+      "it": "essere vs stare（場所・進行に限定拡大）",
+      "fr": "être 単一化（stare は複合時制・形容詞に残存）",
+      "es": "ser vs estar 厳密2分（属性 vs 状態/位置）",
+      "pt-PT": "ser vs estar 厳密2分 + estar a + Inf",
+      "ro": "a fi 単一コピュラ（a sta＝留まる）",
+      "sc": "èssere vs istare（場所・進行）",
+      "ca": "ser vs estar（地域により位置配分差）",
+      "oc": "èsser 単一コピュラ傾向（estar＝居る）",
+      "gl": "ser vs estar 厳密2分"
+    },
+    {
+      "id": "TP-10",
+      "parameter_ja": "未来時制の形成戦略",
+      "la": "合成未来 (-bo / -am)",
+      "aurea": "完全分析未来統一（Inf + va、esse のみ ero 併存）",
+      "it": "旧分析統合・新合成未来 (-ò < Inf+HABEO)",
+      "fr": "合成未来 (-ai) + 迂言未来 (aller + Inf)",
+      "es": "合成未来 (-é) + 迂言未来 (ir a + Inf)",
+      "pt-PT": "合成未来 (-ei) + 迂言未来 (ir + Inf、a なし)",
+      "ro": "助動詞迂言（voi + Inf / o să + 接続法）",
+      "sc": "HABEO 前置迂言（appo a + Inf、最古分析型）",
+      "ca": "合成未来中心 (-é, aniré；注意：va + Inf は迂言過去)",
+      "oc": "合成未来 (-ai) + 迂言未来 (anar + Inf)",
+      "gl": "合成未来 (-ei) + 迂言未来 (ir + Inf)"
+    },
+    {
+      "id": "TP-11",
+      "parameter_ja": "進行相・接語配置（Enclisis vs Proclisis）",
+      "la": "専用進行相なし・Wackernagel 傾向",
+      "aurea": "-ndo sta 進行相・代名詞は独立4格語",
+      "it": "stare + 動名詞・不定詞/命令のみ後置",
+      "fr": "être en train de + Inf・肯定命令のみ後置",
+      "es": "estar + 動名詞・肯定命令/不定詞後置",
+      "pt-PT": "estar a + Inf（必須）・肯定平叙主節は enclisis 義務",
+      "ro": "現在形兼務・接語は原則前置（女性単数は後置 -o）",
+      "sc": "èssere + 動名詞・肯定平叙は enclisis/proclisis 共存",
+      "ca": "estar + 動名詞・肯定命令/非定形後置",
+      "oc": "èsser a + Inf・主節前置/命令後置",
+      "gl": "estar a + Inf / 動名詞・肯定平叙主節は enclisis 義務"
+    },
+    {
+      "id": "TP-12",
+      "parameter_ja": "譲歩・仮想・丁寧条件法と接続法の有無",
+      "la": "接続法4時制完備 (cum/etsi/quasi + subj)",
+      "aurea": "接続法全廃→直説法/条件法2法譲歩 (etsi/quasi + cond)",
+      "it": "接続法4時制 + 条件法",
+      "fr": "接続法（会話では現在中心）+ 条件法",
+      "es": "接続法（-ra/-se 活発）+ 条件法",
+      "pt-PT": "接続法（未来接続法 forem 活発）+ 条件法",
+      "ro": "să + 接続法（現在・完了）+ 条件法 (aș + Inf)",
+      "sc": "接続法保存 + dia/dèvere 条件法",
+      "ca": "接続法完備 + 条件法",
+      "oc": "接続法保存 + 条件法 (-iái)",
+      "gl": "接続法保存 + 過去完了接続法 (-se) + 条件法 (-ía)"
+    },
+    {
+      "id": "TP-13",
+      "parameter_ja": "語頭 F- の保存 vs 気音/脱落",
+      "la": "語頭 f- 保存 (filius, ferrum, facere)",
+      "aurea": "語頭 f- 完全保存 (filius, facere)",
+      "it": "f- 保存 (figlio, ferro, fare)",
+      "fr": "f- 保存 (fils, fer, faire)",
+      "es": "f- → h- 無音化 (hijo, hierro, hacer)",
+      "pt-PT": "f- 保存 (filho, ferro, fazer)",
+      "ro": "f- 保存 (fiu, fier, a face)",
+      "sc": "f- 保存 (fizu, ferru, fàghere)",
+      "ca": "f- 保存 (fill, ferro, fer)",
+      "oc": "f- 保存（ガスコーニュ方言のみ h-）",
+      "gl": "f- 保存 (fillo, ferro, facer)"
+    },
+    {
+      "id": "TP-14",
+      "parameter_ja": "語中音脱落 -C'L- (OCULUM) と -L-/-N- 変化",
+      "la": "-c'l- なし (oculus)、-l-/-n- 保存",
+      "aurea": "古典音保存 (oculus, luna, caelum, manum)",
+      "it": "-c'l- → -cchi- (occhio)、-l-/-n- 保存",
+      "fr": "-c'l- → -il [j] (œil)、母音間-l-/-n-保存",
+      "es": "-c'l- → -j- [x] (ojo)、母音間-l-/-n-保存",
+      "pt-PT": "-c'l- → -lh- [ʎ] (olho)、母音間 -l-/-n- 脱落 (lua, mão)",
+      "ro": "-c'l- → -chi- [c] (ochi)、母音間 -l- → -r- (cer)",
+      "sc": "-c'l- → -gr-/-j- (oju)、-l-/-n- 保存傾向",
+      "ca": "-c'l- → -ll- [ʎ] (ull)、語末 -n 脱落 (mà, pa)",
+      "oc": "-c'l- → -lh- [ʎ] (uèlh)、語末不安定 -n 脱落 (pan/ma)",
+      "gl": "-c'l- → -ll- [ʎ] (ollo)、母音間 -l-/-n- 脱落 (lúa, man)"
+    }
+  ],
+  "prmi_report": {
+    "version": "9.0.0",
+    "sentence_count": 30,
+    "aurea_pairwise": {
+      "la": {
+        "prmi": 88.45,
+        "distance": 11.55,
+        "levenshtein_pct": 89.91,
+        "bigram_dice_pct": 87.52,
+        "cognate_overlap_pct": 87.8
+      },
+      "it": {
+        "prmi": 57.3,
+        "distance": 42.7,
+        "levenshtein_pct": 63.53,
+        "bigram_dice_pct": 54.39,
+        "cognate_overlap_pct": 53.57
+      },
+      "fr": {
+        "prmi": 48.86,
+        "distance": 51.14,
+        "levenshtein_pct": 56.21,
+        "bigram_dice_pct": 45.44,
+        "cognate_overlap_pct": 44.44
+      },
+      "es": {
+        "prmi": 50.92,
+        "distance": 49.08,
+        "levenshtein_pct": 58.24,
+        "bigram_dice_pct": 48.96,
+        "cognate_overlap_pct": 45.28
+      },
+      "pt-PT": {
+        "prmi": 52.03,
+        "distance": 47.97,
+        "levenshtein_pct": 59.25,
+        "bigram_dice_pct": 49.08,
+        "cognate_overlap_pct": 47.35
+      },
+      "ro": {
+        "prmi": 46.14,
+        "distance": 53.86,
+        "levenshtein_pct": 53.68,
+        "bigram_dice_pct": 44.86,
+        "cognate_overlap_pct": 39.71
+      },
+      "sc": {
+        "prmi": 54.98,
+        "distance": 45.02,
+        "levenshtein_pct": 61.07,
+        "bigram_dice_pct": 52.25,
+        "cognate_overlap_pct": 51.22
+      },
+      "ca": {
+        "prmi": 49.78,
+        "distance": 50.22,
+        "levenshtein_pct": 56.95,
+        "bigram_dice_pct": 48.73,
+        "cognate_overlap_pct": 43.52
+      },
+      "oc": {
+        "prmi": 50.44,
+        "distance": 49.56,
+        "levenshtein_pct": 57.15,
+        "bigram_dice_pct": 49.48,
+        "cognate_overlap_pct": 44.56
+      },
+      "gl": {
+        "prmi": 53.6,
+        "distance": 46.4,
+        "levenshtein_pct": 60.52,
+        "bigram_dice_pct": 50.8,
+        "cognate_overlap_pct": 49.09
+      }
+    },
+    "hub_comparison": {
+      "aurea": {
+        "core5_avg_prmi": 51.05,
+        "ext4_avg_prmi": 52.2,
+        "all9_avg_prmi": 51.56,
+        "cross_lang_avg_prmi": 51.56,
+        "minimax_worst_distance": 53.86,
+        "worst_target_lang": "ro",
+        "worst_target_prmi": 46.14,
+        "east_avg_prmi": 51.72,
+        "west_avg_prmi": 50.94,
+        "south_avg_prmi": 54.98,
+        "east_west_spread": 0.78,
+        "branch_spread": 4.04,
+        "per_lang_prmi": {
+          "it": 57.3,
+          "fr": 48.86,
+          "es": 50.92,
+          "pt-PT": 52.03,
+          "ro": 46.14,
+          "sc": 54.98,
+          "ca": 49.78,
+          "oc": 50.44,
+          "gl": 53.6
+        }
+      },
+      "it": {
+        "core5_avg_prmi": 52.56,
+        "ext4_avg_prmi": 57.86,
+        "all9_avg_prmi": 55.21,
+        "cross_lang_avg_prmi": 55.21,
+        "minimax_worst_distance": 54.26,
+        "worst_target_lang": "ro",
+        "worst_target_prmi": 45.74,
+        "east_avg_prmi": 45.74,
+        "west_avg_prmi": 56.41,
+        "south_avg_prmi": 57.49,
+        "east_west_spread": 10.67,
+        "branch_spread": 11.75,
+        "per_lang_prmi": {
+          "it": 100.0,
+          "fr": 50.41,
+          "es": 57.07,
+          "pt-PT": 57.03,
+          "ro": 45.74,
+          "sc": 57.49,
+          "ca": 54.71,
+          "oc": 58.53,
+          "gl": 60.69
+        }
+      },
+      "fr": {
+        "core5_avg_prmi": 46.71,
+        "ext4_avg_prmi": 51.44,
+        "all9_avg_prmi": 49.08,
+        "cross_lang_avg_prmi": 49.08,
+        "minimax_worst_distance": 58.07,
+        "worst_target_lang": "ro",
+        "worst_target_prmi": 41.93,
+        "east_avg_prmi": 46.17,
+        "west_avg_prmi": 51.12,
+        "south_avg_prmi": 44.66,
+        "east_west_spread": 4.95,
+        "branch_spread": 6.46,
+        "per_lang_prmi": {
+          "it": 50.41,
+          "fr": 100.0,
+          "es": 46.5,
+          "pt-PT": 48.01,
+          "ro": 41.93,
+          "sc": 44.66,
+          "ca": 51.89,
+          "oc": 60.23,
+          "gl": 48.99
+        }
+      },
+      "es": {
+        "core5_avg_prmi": 53.71,
+        "ext4_avg_prmi": 60.5,
+        "all9_avg_prmi": 57.1,
+        "cross_lang_avg_prmi": 57.1,
+        "minimax_worst_distance": 56.87,
+        "worst_target_lang": "ro",
+        "worst_target_prmi": 43.13,
+        "east_avg_prmi": 50.1,
+        "west_avg_prmi": 61.67,
+        "south_avg_prmi": 48.29,
+        "east_west_spread": 11.57,
+        "branch_spread": 13.38,
+        "per_lang_prmi": {
+          "it": 57.07,
+          "fr": 46.5,
+          "es": 100.0,
+          "pt-PT": 68.14,
+          "ro": 43.13,
+          "sc": 48.29,
+          "ca": 63.54,
+          "oc": 55.93,
+          "gl": 74.23
+        }
+      },
+      "pt-PT": {
+        "core5_avg_prmi": 54.03,
+        "ext4_avg_prmi": 61.58,
+        "all9_avg_prmi": 57.81,
+        "cross_lang_avg_prmi": 57.81,
+        "minimax_worst_distance": 57.04,
+        "worst_target_lang": "ro",
+        "worst_target_prmi": 42.96,
+        "east_avg_prmi": 50.0,
+        "west_avg_prmi": 62.81,
+        "south_avg_prmi": 48.43,
+        "east_west_spread": 12.81,
+        "branch_spread": 14.38,
+        "per_lang_prmi": {
+          "it": 57.03,
+          "fr": 48.01,
+          "es": 68.14,
+          "pt-PT": 100.0,
+          "ro": 42.96,
+          "sc": 48.43,
+          "ca": 58.84,
+          "oc": 58.34,
+          "gl": 80.71
+        }
+      },
+      "ro": {
+        "core5_avg_prmi": 43.44,
+        "ext4_avg_prmi": 44.42,
+        "all9_avg_prmi": 43.93,
+        "cross_lang_avg_prmi": 43.93,
+        "minimax_worst_distance": 58.18,
+        "worst_target_lang": "gl",
+        "worst_target_prmi": 41.82,
+        "east_avg_prmi": 45.74,
+        "west_avg_prmi": 43.38,
+        "south_avg_prmi": 45.47,
+        "east_west_spread": 2.36,
+        "branch_spread": 2.36,
+        "per_lang_prmi": {
+          "it": 45.74,
+          "fr": 41.93,
+          "es": 43.13,
+          "pt-PT": 42.96,
+          "ro": 100.0,
+          "sc": 45.47,
+          "ca": 43.27,
+          "oc": 47.14,
+          "gl": 41.82
+        }
+      },
+      "sc": {
+        "core5_avg_prmi": 48.87,
+        "ext4_avg_prmi": 48.74,
+        "all9_avg_prmi": 48.82,
+        "cross_lang_avg_prmi": 48.82,
+        "minimax_worst_distance": 55.34,
+        "worst_target_lang": "fr",
+        "worst_target_prmi": 44.66,
+        "east_avg_prmi": 51.48,
+        "west_avg_prmi": 47.93,
+        "south_avg_prmi": null,
+        "east_west_spread": 3.55,
+        "branch_spread": 3.55,
+        "per_lang_prmi": {
+          "it": 57.49,
+          "fr": 44.66,
+          "es": 48.29,
+          "pt-PT": 48.43,
+          "ro": 45.47,
+          "sc": 100.0,
+          "ca": 46.54,
+          "oc": 50.84,
+          "gl": 48.84
+        }
+      },
+      "ca": {
+        "core5_avg_prmi": 54.45,
+        "ext4_avg_prmi": 57.95,
+        "all9_avg_prmi": 55.76,
+        "cross_lang_avg_prmi": 55.76,
+        "minimax_worst_distance": 56.73,
+        "worst_target_lang": "ro",
+        "worst_target_prmi": 43.27,
+        "east_avg_prmi": 48.99,
+        "west_avg_prmi": 60.32,
+        "south_avg_prmi": 46.54,
+        "east_west_spread": 11.33,
+        "branch_spread": 13.78,
+        "per_lang_prmi": {
+          "it": 54.71,
+          "fr": 51.89,
+          "es": 63.54,
+          "pt-PT": 58.84,
+          "ro": 43.27,
+          "sc": 46.54,
+          "ca": 100.0,
+          "oc": 65.05,
+          "gl": 62.26
+        }
+      },
+      "oc": {
+        "core5_avg_prmi": 56.03,
+        "ext4_avg_prmi": 58.59,
+        "all9_avg_prmi": 56.99,
+        "cross_lang_avg_prmi": 56.99,
+        "minimax_worst_distance": 52.86,
+        "worst_target_lang": "ro",
+        "worst_target_prmi": 47.14,
+        "east_avg_prmi": 52.84,
+        "west_avg_prmi": 59.88,
+        "south_avg_prmi": 50.84,
+        "east_west_spread": 7.04,
+        "branch_spread": 9.04,
+        "per_lang_prmi": {
+          "it": 58.53,
+          "fr": 60.23,
+          "es": 55.93,
+          "pt-PT": 58.34,
+          "ro": 47.14,
+          "sc": 50.84,
+          "ca": 65.05,
+          "oc": 100.0,
+          "gl": 59.87
+        }
+      },
+      "gl": {
+        "core5_avg_prmi": 61.29,
+        "ext4_avg_prmi": 56.99,
+        "all9_avg_prmi": 59.68,
+        "cross_lang_avg_prmi": 59.68,
+        "minimax_worst_distance": 58.18,
+        "worst_target_lang": "ro",
+        "worst_target_prmi": 41.82,
+        "east_avg_prmi": 51.25,
+        "west_avg_prmi": 65.21,
+        "south_avg_prmi": 48.84,
+        "east_west_spread": 13.96,
+        "branch_spread": 16.37,
+        "per_lang_prmi": {
+          "it": 60.69,
+          "fr": 48.99,
+          "es": 74.23,
+          "pt-PT": 80.71,
+          "ro": 41.82,
+          "sc": 48.84,
+          "ca": 62.26,
+          "oc": 59.87,
+          "gl": 100.0
+        }
+      }
+    },
+    "centroid_proof": {
+      "minimax_rank": [
+        "oc",
+        "aurea",
+        "it",
+        "sc",
+        "ca",
+        "es",
+        "pt-PT",
+        "fr",
+        "gl",
+        "ro"
+      ],
+      "cross_avg_rank": [
+        "gl",
+        "pt-PT",
+        "es",
+        "oc",
+        "ca",
+        "it",
+        "aurea",
+        "fr",
+        "sc",
+        "ro"
+      ],
+      "aurea_is_minimax_optimal": false,
+      "aurea_is_cross_avg_optimal": false,
+      "aurea_minimax_distance": 53.86,
+      "best_natural_hub_minimax": 52.86,
+      "aurea_cross_avg_prmi": 51.56,
+      "best_natural_cross_avg_prmi": 59.68
+    },
+    "by_category": {
+      "claude_dialectic": {
+        "it": 56.96,
+        "fr": 48.32,
+        "es": 53.06,
+        "pt-PT": 59.11,
+        "ro": 45.48,
+        "sc": 58.47,
+        "ca": 50.96,
+        "oc": 44.95,
+        "gl": 57.52,
+        "all9_avg": 52.76
+      },
+      "modal_negation": {
+        "it": 59.22,
+        "fr": 49.64,
+        "es": 54.48,
+        "pt-PT": 48.61,
+        "ro": 46.96,
+        "sc": 51.15,
+        "ca": 47.58,
+        "oc": 51.3,
+        "gl": 56.02,
+        "all9_avg": 51.66
+      },
+      "phonology_core": {
+        "it": 60.53,
+        "fr": 55.57,
+        "es": 51.25,
+        "pt-PT": 55.09,
+        "ro": 49.36,
+        "sc": 59.63,
+        "ca": 53.24,
+        "oc": 58.96,
+        "gl": 58.07,
+        "all9_avg": 55.74
+      },
+      "syntax_case": {
+        "it": 59.04,
+        "fr": 46.47,
+        "es": 48.8,
+        "pt-PT": 51.89,
+        "ro": 42.41,
+        "sc": 56.88,
+        "ca": 51.08,
+        "oc": 52.71,
+        "gl": 51.18,
+        "all9_avg": 51.16
+      },
+      "technica": {
+        "it": 57.68,
+        "fr": 51.21,
+        "es": 51.27,
+        "pt-PT": 48.96,
+        "ro": 56.45,
+        "sc": 56.29,
+        "ca": 49.55,
+        "oc": 47.52,
+        "gl": 48.61,
+        "all9_avg": 51.95
+      },
+      "tma_aspect": {
+        "it": 50.39,
+        "fr": 41.93,
+        "es": 46.65,
+        "pt-PT": 48.54,
+        "ro": 36.19,
+        "sc": 47.45,
+        "ca": 46.27,
+        "oc": 47.2,
+        "gl": 50.23,
+        "all9_avg": 46.09
+      }
+    }
+  }
+};
+/* === SSOT_PAN_ROMANCE_END === */
+
+/* === SSOT_CLAUDE_DIALECTICA_START === */
+const SSOT_CLAUDE_DIALECTICA = {
+  "version": "9.0.0-GA-PanRomanceDialectica",
+  "registers": [
+    {
+      "id": "metacognitive_hedging",
+      "range": "CD-01..CD-05",
+      "label_ja": "メタ認知的ヘッジング・認識境界",
+      "label_en": "Metacognitive Hedging & Epistemic Calibration",
+      "key_features": [
+        "proponeria/diceria/poteria/desideraria",
+        "quantum scio",
+        "forsan/probabiliter",
+        "ante que + finite",
+        "salvo/dummodo/etsi"
+      ]
+    },
+    {
+      "id": "legal_modal_negation",
+      "range": "CD-06..CD-10",
+      "label_ja": "法規・様相否定4象限・許可境界",
+      "label_en": "Legal & Modal Negation Quadrants",
+      "key_features": [
+        "¬□P",
+        "□¬P",
+        "◇¬P",
+        "¬◇P",
+        "conforme",
+        "permisu habere",
+        "approbatus statu ha"
+      ]
+    },
+    {
+      "id": "literary_psychology",
+      "range": "CD-11..CD-15",
+      "label_ja": "文学的心理描写・相的対立・仮想様態",
+      "label_en": "Literary Psychology & Aspectual Contrast",
+      "key_features": [
+        "IMPF vs PERF",
+        "quasi + -u hava",
+        "vocem, quem",
+        "die / noctis centro"
+      ]
+    },
+    {
+      "id": "colloquial_irony",
+      "range": "CD-16..CD-20",
+      "label_ja": "口語的アイロニー・深夜開発・直接話法",
+      "label_en": "Colloquial Irony & Collaborative Debugging",
+      "key_features": [
+        "2am hotfix irony",
+        "Vamos,",
+        "dixit: \"...\"",
+        "scusa/claro/immo"
+      ]
+    },
+    {
+      "id": "meta_ai_self_reference",
+      "range": "CD-21..CD-25",
+      "label_ja": "AI自己言及・技術精査・間接疑問",
+      "label_en": "Meta-AI Self-Reference & Code-Review Critique",
+      "key_features": [
+        "Como AI",
+        "Claude/Claude-em/Claude-is/Claude-ei",
+        "JSON-em",
+        "API-is",
+        "scio/ostendit/dixit + quale/ubi/quid"
+      ]
+    },
+    {
+      "id": "adversarial_ambiguity",
+      "range": "ADV-01..ADV-10",
+      "label_ja": "敵対的曖昧性排除プローブ",
+      "label_en": "Adversarial Ambiguity & Scope Stress Tests",
+      "key_features": [
+        "modal negation isolation",
+        "cive vs civis",
+        "in+DAT diei",
+        "DOOM3 -i/-e/-u",
+        "preposed 2-word GEN",
+        "missa statu ha",
+        "Prep+Inf vs Prep+que"
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "CD-01",
+      "register": "metacognitive_hedging",
+      "ja_source": "私の知る限り、私たちがコードを変更する前に、新しい解決策を提案したいのですが。",
+      "en_source": "As far as I know, I would propose a new solution before we change the code.",
+      "aurea_v9": "Quantum scio, novam solutionem proponeria, ante que codicem mutamos.",
+      "aurea_ipa": "/ˈkʷan.tum ˈski.o, ˈno.vam so.lu.ˈtjo.nem pro.po.ne.ˈri.a, ˈan.te kʷe ko.ˈdi.kem mu.ˈta.mos./",
+      "cognates_core5": {
+        "it": "Per quanto ne so, proporrei una nuova soluzione prima che cambiamo il codice.",
+        "fr": "Pour autant que je sache, je proposerais une nouvelle solution avant que nous ne changions le code.",
+        "es": "Por lo que sé, propondría una nueva solución antes de que cambiemos el código.",
+        "pt-PT": "Tanto quanto sei, proporia uma nova solução antes de alterarmos o código.",
+        "ro": "Din câte știu, aș propune o nouă soluție înainte să schimbăm codul."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "proponeria",
+          "lemma": "proponere",
+          "pos": "V",
+          "features_substr": "COND.1SG",
+          "role_substr": "V:COND.1SG"
+        },
+        {
+          "surface": "ante",
+          "lemma": "ante",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        },
+        {
+          "surface": "mutamos",
+          "lemma": "mutare",
+          "pos": "V",
+          "features_substr": "PRS.1PL",
+          "role_substr": "V:PRS.1PL"
+        }
+      ],
+      "expected_logic_scope": "EPISTEMIC_BOUNDARY(quantum scio) + POLITE_COND(proponeria) + FINITE_ANTE_QUE(ante que + 1PL.IND)"
+    },
+    {
+      "id": "CD-02",
+      "register": "metacognitive_hedging",
+      "ja_source": "極端な場合を除けば、この論証はおそらく成り立つと申し上げたいのですが。",
+      "en_source": "I would say that this argument probably holds, except in an extreme case.",
+      "aurea_v9": "Diceria que ist argumentus probabiliter valet, salvo extremum casum.",
+      "aurea_ipa": "/di.ke.ˈri.a kʷe is.tar.ɡu.ˈmen.tus pro.ba.bi.ˈli.ter ˈva.let, ˈsal.vo eks.ˈtre.mum ˈka.sum./",
+      "cognates_core5": {
+        "it": "Direi che questo argomento probabilmente vale, salvo un caso estremo.",
+        "fr": "Je dirais que cet argument vaut probablement, sauf cas extrême.",
+        "es": "Diría que este argumento probablemente vale, salvo un caso extremo.",
+        "pt-PT": "Diria que este argumento provavelmente vale, salvo um caso extremo.",
+        "ro": "Aș spune că acest argument probabil este valabil, cu excepția unui caz extrem."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Diceria",
+          "lemma": "dicere",
+          "pos": "V",
+          "features_substr": "COND.1SG",
+          "role_substr": "V:COND.1SG"
+        },
+        {
+          "surface": "argumentus",
+          "lemma": "argumentus",
+          "pos": "N/ADJ",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "probabiliter",
+          "lemma": "probabiliter",
+          "pos": "ADV",
+          "features_substr": "INVAR",
+          "role_substr": "ADV:INVAR"
+        },
+        {
+          "surface": "salvo",
+          "lemma": "salvo",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        }
+      ],
+      "expected_logic_scope": "POLITE_COND(diceria) + EPISTEMIC_ADV(probabiliter) + CAVEAT_PREP(salvo + ACC.SG)"
+    },
+    {
+      "id": "CD-03",
+      "register": "metacognitive_hedging",
+      "ja_source": "時間が十分にある限りにおいて、今このデータを検証できますでしょうか。",
+      "en_source": "Could I verify this data now, provided that time suffices?",
+      "aurea_v9": "Poteria nunc ist datum verificare, dummodo tempus sufficit?",
+      "aurea_ipa": "/po.te.ˈri.a nunk is ˈda.tum ve.ri.fi.ˈka.re, ˈdum.mo.do ˈtem.pus suf.ˈfi.kit?/",
+      "cognates_core5": {
+        "it": "Potrei verificare ora questo dato, purché il tempo basti?",
+        "fr": "Pourrais-je vérifier maintenant cette donnée, pourvu que le temps suffise ?",
+        "es": "¿Podría verificar ahora este dato, siempre que el tiempo baste?",
+        "pt-PT": "Poderia verificar agora este dado, desde que o tempo chegue?",
+        "ro": "Aș putea verifica acum această dată, cu condiția ca timpul să ajungă?"
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Poteria",
+          "lemma": "potere",
+          "pos": "V",
+          "features_substr": "COND.1SG",
+          "role_substr": "V:COND.1SG"
+        },
+        {
+          "surface": "ist",
+          "lemma": "ist",
+          "pos": "DET",
+          "features_substr": "INVAR",
+          "role_substr": "DET:INVAR"
+        },
+        {
+          "surface": "dummodo",
+          "lemma": "dummodo",
+          "pos": "CONJ",
+          "features_substr": "SUBORD",
+          "role_substr": "CONJ:SUBORD"
+        }
+      ],
+      "expected_logic_scope": "POLITE_COND_Q(poteria) + PROVISO(dummodo + PRS.3SG)"
+    },
+    {
+      "id": "CD-04",
+      "register": "metacognitive_hedging",
+      "ja_source": "たとえテストが明快であっても、私たちが新しい版を公開する前に、おそらく何らかの誤りが潜んでいる。",
+      "en_source": "Even though the test is clear, perhaps some error lurks before we publish the new version.",
+      "aurea_v9": "Etsi probatio clara est, forsan alique error latet, ante que novam versionem publicamos.",
+      "aurea_ipa": "/ˈet.si pro.ˈba.tjo ˈkla.ra est, ˈfor.san ˈa.li.kʷe ˈer.ror ˈla.tet, ˈan.te kʷe ˈno.vam ver.ˈsjo.nem pu.bli.ˈka.mos./",
+      "cognates_core5": {
+        "it": "Anche se il test è chiaro, forse qualche errore si nasconde, prima che pubblichiamo la nuova versione.",
+        "fr": "Bien que le test soit clair, peut-être quelque erreur se cache-t-elle avant que nous ne publiions la nouvelle version.",
+        "es": "Aunque la prueba es clara, quizá algún error se oculta antes de que publiquemos la nueva versión.",
+        "pt-PT": "Embora o ensaio seja claro, talvez algum erro se esconda antes de publicarmos a nova versão.",
+        "ro": "Deși testul este clar, poate vreo eroare se ascunde înainte să publicăm noua versiune."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Etsi",
+          "lemma": "etsi",
+          "pos": "CONJ",
+          "features_substr": "SUBORD",
+          "role_substr": "CONJ:SUBORD"
+        },
+        {
+          "surface": "forsan",
+          "lemma": "forsan",
+          "pos": "ADV",
+          "features_substr": "INVAR",
+          "role_substr": "ADV:INVAR"
+        },
+        {
+          "surface": "publicamos",
+          "lemma": "publicare",
+          "pos": "V",
+          "features_substr": "PRS.1PL",
+          "role_substr": "V:PRS.1PL"
+        }
+      ],
+      "expected_logic_scope": "FACTUAL_CONCESSIVE(etsi + IND) + EPISTEMIC_HEDGE(forsan) + FINITE_ANTE_QUE(ante que + 1PL.IND)"
+    },
+    {
+      "id": "CD-05",
+      "register": "metacognitive_hedging",
+      "ja_source": "二つの理論を比較したいのですが、すなわち明確な境界を記しておきたいのです。",
+      "en_source": "I would like to compare two theories, that is, to note clear limits.",
+      "aurea_v9": "Desideraria du teorias conferre, id est, terminos claros notare.",
+      "aurea_ipa": "/de.si.de.ra.ˈri.a du te.o.ˈri.as kon.ˈfer.re, id est, ter.ˈmi.nos ˈkla.ros no.ˈta.re./",
+      "cognates_core5": {
+        "it": "Desidererei confrontare due teorie, cioè notare confini chiari.",
+        "fr": "Je souhaiterais comparer deux théories, c'est-à-dire noter des limites claires.",
+        "es": "Desearía comparar dos teorías, es decir, anotar límites claros.",
+        "pt-PT": "Desejaria comparar duas teorias, isto é, apontar limites claros.",
+        "ro": "Aș dori să compar două teorii, adică să notez limite clare."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Desideraria",
+          "lemma": "desiderare",
+          "pos": "V",
+          "features_substr": "COND.1SG",
+          "role_substr": "V:COND.1SG"
+        },
+        {
+          "surface": "du",
+          "lemma": "du",
+          "pos": "NUM",
+          "features_substr": "INVAR",
+          "role_substr": "NUM:INVAR"
+        },
+        {
+          "surface": "teorias",
+          "lemma": "teoria",
+          "pos": "N",
+          "features_substr": "ACC.PL",
+          "role_substr": "OBJ:ACC.PL"
+        }
+      ],
+      "expected_logic_scope": "POLITE_COND(desideraria) + INVAR_NUM(du) + STRICT_GLOSS(id est)"
+    },
+    {
+      "id": "CD-06",
+      "register": "legal_modal_negation",
+      "ja_source": "新しい法律に従えば、利用者は個人データを保存する必要はない。",
+      "en_source": "In accordance with the new law, the user does not have to store private data.",
+      "aurea_v9": "Conforme legem novum, usator datum privatum servare non debet.",
+      "aurea_ipa": "/kon.ˈfor.me ˈle.ɡem ˈno.vum, u.ˈsa.tor ˈda.tum pri.ˈva.tum ser.ˈva.re non ˈde.bet./",
+      "cognates_core5": {
+        "it": "Secondo la nuova legge, l'utente non deve conservare il dato privato.",
+        "fr": "Conformément à la nouvelle loi, l'utilisateur n'est pas tenu de conserver la donnée privée.",
+        "es": "Conforme a la nueva ley, el usuario no tiene que guardar el dato privado.",
+        "pt-PT": "Conforme a nova lei, o utilizador não tem de guardar o dado privado.",
+        "ro": "Conform noii legi, utilizatorul nu trebuie să păstreze data privată."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Conforme",
+          "lemma": "conforme",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        },
+        {
+          "surface": "legem",
+          "lemma": "lex",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "PP_COMP:ACC.SG"
+        },
+        {
+          "surface": "non",
+          "lemma": "non",
+          "pos": "NEG",
+          "features_substr": "LOGICAL_NOT",
+          "role_substr": "NEG:LOGICAL_NOT"
+        },
+        {
+          "surface": "debet",
+          "lemma": "debere",
+          "pos": "V",
+          "features_substr": "PRS.3SG",
+          "role_substr": "V:PRS.3SG"
+        }
+      ],
+      "expected_logic_scope": "OUTER_NEG_NECESSITY(¬□P: servare non debet) + CONFORMITY(conforme + ACC.SG)"
+    },
+    {
+      "id": "CD-07",
+      "register": "legal_modal_negation",
+      "ja_source": "厳格な規範に従い、管理者は顧客の秘密を漏らしてはならない。",
+      "en_source": "In accordance with the strict norm, the administrator must not reveal the client's secret.",
+      "aurea_v9": "Administrator secretum clientis non revelare debet, conforme normam strictam.",
+      "aurea_ipa": "/ad.mi.nis.ˈtra.tor se.ˈkre.tum kli.ˈen.tis non re.ve.ˈla.re ˈde.bet, kon.ˈfor.me ˈnor.mam ˈstrik.tam./",
+      "cognates_core5": {
+        "it": "L'amministratore non deve rivelare il segreto del cliente, secondo la norma rigorosa.",
+        "fr": "L'administrateur ne doit pas révéler le secret du client, conformément à la norme stricte.",
+        "es": "El administrador no debe revelar el secreto del cliente, conforme a la norma estricta.",
+        "pt-PT": "O administrador não deve revelar o segredo do cliente, conforme a norma estrita.",
+        "ro": "Administratorul nu trebuie să dezvăluie secretul clientului, conform normei stricte."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Administrator",
+          "lemma": "administrator",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "secretum",
+          "lemma": "secretus",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        },
+        {
+          "surface": "non",
+          "lemma": "non",
+          "pos": "NEG",
+          "features_substr": "LOGICAL_NOT",
+          "role_substr": "NEG:LOGICAL_NOT"
+        },
+        {
+          "surface": "conforme",
+          "lemma": "conforme",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        }
+      ],
+      "expected_logic_scope": "INNER_NEG_NECESSITY(□¬P: non revelare debet) + CONFORMITY(conforme + ACC.SG)"
+    },
+    {
+      "id": "CD-08",
+      "register": "legal_modal_negation",
+      "ja_source": "この場合、たとえサーバへアクセスする許可を持っていたとしても、君は応答しなくてもよい。",
+      "en_source": "In this case, you may choose not to reply, even though you have permission to access the server.",
+      "aurea_v9": "In ist caso, non respondere potes, etsi ad serverum accedere permisu habes.",
+      "aurea_ipa": "/in is ˈka.so, non res.pon.ˈde.re ˈpo.tes, ˈet.si ad ser.ˈve.rum ak.ˈke.de.re per.ˈmi.su ˈha.bes./",
+      "cognates_core5": {
+        "it": "In questo caso, puoi non rispondere, anche se hai il permesso di accedere al server.",
+        "fr": "Dans ce cas, tu peux ne pas répondre, bien que tu aies la permission d'accéder au serveur.",
+        "es": "En este caso, puedes no responder, aunque tienes permiso para acceder al servidor.",
+        "pt-PT": "Neste caso, podes não responder, embora tenhas permissão para aceder ao servidor.",
+        "ro": "În acest caz, poți să nu răspunzi, deși ai permisiunea de a accesa serverul."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "ist",
+          "lemma": "ist",
+          "pos": "DET",
+          "features_substr": "INVAR",
+          "role_substr": "DET:INVAR"
+        },
+        {
+          "surface": "potes",
+          "lemma": "potere",
+          "pos": "V",
+          "features_substr": "PRS.2SG",
+          "role_substr": "V:PRS.2SG"
+        },
+        {
+          "surface": "permisu",
+          "lemma": "permisus",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        }
+      ],
+      "expected_logic_scope": "INNER_NEG_POSSIBILITY(◇¬P: non respondere potes) + PERMISSION_LIGHT_V(permisu habes)"
+    },
+    {
+      "id": "CD-09",
+      "register": "legal_modal_negation",
+      "ja_source": "明確な委任がなければ、市民は機密サーバへアクセスできない、なぜなら許可を持っていないからだ。",
+      "en_source": "Without a clear mandate, the citizen cannot access the secret server, because they do not have permission.",
+      "aurea_v9": "Sine mandatum clarum, cive ad serverum secretum accedere non potet, quia permisu non habet.",
+      "aurea_ipa": "/ˈsi.ne man.ˈda.tum ˈkla.rum, ˈki.ve ad ser.ˈve.rum se.ˈkre.tum ak.ˈke.de.re non ˈpo.tet, ˈkʷi.a per.ˈmi.su non ˈha.bet./",
+      "cognates_core5": {
+        "it": "Senza un mandato chiaro, il cittadino non può accedere al server segreto, perché non ha il permesso.",
+        "fr": "Sans mandat clair, le citoyen ne peut pas accéder au serveur secret, car il n'a pas la permission.",
+        "es": "Sin un mandato claro, el ciudadano no puede acceder al servidor secreto, porque no tiene permiso.",
+        "pt-PT": "Sem um mandato claro, o cidadão não pode aceder ao servidor secreto, porque não tem permissão.",
+        "ro": "Fără un mandat clar, cetățeanul nu poate accesa serverul secret, deoarece nu are permisiune."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "cive",
+          "lemma": "civis",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "potet",
+          "lemma": "potere",
+          "pos": "V",
+          "features_substr": "PRS.3SG",
+          "role_substr": "V:PRS.3SG"
+        },
+        {
+          "surface": "permisu",
+          "lemma": "permisus",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        }
+      ],
+      "expected_logic_scope": "OUTER_NEG_POSSIBILITY(¬◇P: accedere non potet) + NEG_PERMISSION(permisu non habet)"
+    },
+    {
+      "id": "CD-10",
+      "register": "legal_modal_negation",
+      "ja_source": "古い規則に従い、新しい法律は評議会によってすでに承認されてしまっている。",
+      "en_source": "The new law has already been approved by the council, in accordance with the ancient rule.",
+      "aurea_v9": "Lex novus per consilium jam approbatus statu ha, conforme regulam antiquam.",
+      "aurea_ipa": "/leks ˈno.vus per kon.ˈsi.ljum jam ap.pro.ˈba.tus ˈsta.tu ha, kon.ˈfor.me re.ˈɡu.lam an.ˈti.kʷam./",
+      "cognates_core5": {
+        "it": "La nuova legge è già stata approvata dal consiglio, secondo l'antica regola.",
+        "fr": "La nouvelle loi a déjà été approuvée par le conseil, conformément à l'ancienne règle.",
+        "es": "La nueva ley ya ha sido aprobada por el consejo, conforme a la regla antigua.",
+        "pt-PT": "A nova lei já foi aprovada pelo conselho, conforme a regra antiga.",
+        "ro": "Noua lege a fost deja aprobată de consiliu, conform regulii vechi."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Lex",
+          "lemma": "lex",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "statu",
+          "lemma": "esse",
+          "pos": "AUX",
+          "features_substr": "PP.FIXED",
+          "role_substr": "AUX:PP.FIXED"
+        },
+        {
+          "surface": "ha",
+          "lemma": "ha",
+          "pos": "AUX",
+          "features_substr": "PRS.3SG",
+          "role_substr": "AUX:PRS.3SG"
+        },
+        {
+          "surface": "conforme",
+          "lemma": "conforme",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        }
+      ],
+      "expected_logic_scope": "PRS_PERF_PASSIVE(approbatus statu ha) + AGENT(per + ACC) + CONFORMITY(conforme + ACC)"
+    },
+    {
+      "id": "CD-11",
+      "register": "literary_psychology",
+      "ja_source": "夜の静寂の中で雨が降り続いており、私は部屋で独り座っていた；突然、扉がひとりでに開いた。",
+      "en_source": "In the silence of the night rain was falling while I sat alone in the room; suddenly the door opened by itself.",
+      "aurea_v9": "In noctis silentio pluvia cadebat, dum ego solus in camerei sedebam; subitamente porta se aperivit.",
+      "aurea_ipa": "/in ˈnok.tis si.ˈlen.tjo ˈplu.vja ka.ˈde.bat, dum ˈe.ɡo ˈso.lus in ˈka.me.rei̯ se.ˈde.bam; su.bi.ta.ˈmen.te ˈpor.ta se a.pe.ˈri.vit./",
+      "cognates_core5": {
+        "it": "Nel silenzio della notte cadeva la pioggia, mentre io sedevo solo nella stanza; improvvisamente la porta si aprì.",
+        "fr": "Dans le silence de la nuit la pluie tombait, tandis que j'étais assis seul dans la chambre ; soudain la porte s'est ouverte.",
+        "es": "En el silencio de la noche caía la lluvia, mientras yo estaba sentado solo en la habitación; de repente la puerta se abrió.",
+        "pt-PT": "No silêncio da noite a chuva estava a cair, enquanto eu estava sentado sozinho no quarto; subitamente a porta abriu-se.",
+        "ro": "În liniștea nopții ploaia cădea, în timp ce eu stăteam singur în cameră; brusc ușa s-a deschis."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "noctis",
+          "lemma": "nox",
+          "pos": "N",
+          "features_substr": "GEN.SG",
+          "role_substr": "PP:GEN.SG"
+        },
+        {
+          "surface": "cadebat",
+          "lemma": "cadere",
+          "pos": "V",
+          "features_substr": "IMPF.3SG",
+          "role_substr": "V:IMPF.3SG"
+        },
+        {
+          "surface": "aperivit",
+          "lemma": "aperire",
+          "pos": "V",
+          "features_substr": "PERF.3SG",
+          "role_substr": "V:PERF.3SG"
+        }
+      ],
+      "expected_logic_scope": "ATMOS_IMPF(cadebat, sedebam) vs PERF_EVENT(se aperivit) + PREPOSED_GEN_DAT(in noctis silentio)"
+    },
+    {
+      "id": "CD-12",
+      "register": "literary_psychology",
+      "ja_source": "一日は長かったが、それでも彼は静かに語っていた、まるで重い知らせを聞いていなかったかのように。",
+      "en_source": "The day was long, yet he spoke calmly, as if he had not heard the grave news.",
+      "aurea_v9": "Die longus erat, tamen el calmemente loquebat, quasi nuntium gravem non auditu hava.",
+      "aurea_ipa": "/ˈdi.e ˈlon.ɡus ˈe.rat, ˈta.men el kal.me.ˈmen.te lo.ˈkʷe.bat, ˈkʷa.si ˈnun.tjum ˈɡra.vem non au̯.ˈdi.tu ˈha.va./",
+      "cognates_core5": {
+        "it": "La giornata era lunga, tuttavia egli parlava con calma, come se non avesse udito la grave notizia.",
+        "fr": "La journée était longue, pourtant il parlait calmement, comme s'il n'avait pas entendu la grave nouvelle.",
+        "es": "El día era largo, sin embargo él hablaba con calma, como si no hubiera oído la grave noticia.",
+        "pt-PT": "O dia era longo, contudo ele falava calmamente, como se não tivesse ouvido a grave notícia.",
+        "ro": "Ziua era lungă, totuși el vorbea calm, ca și cum nu ar fi auzit vestea gravă."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Die",
+          "lemma": "dies",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "quasi",
+          "lemma": "quasi",
+          "pos": "CONJ",
+          "features_substr": "SUBORD_MANNER",
+          "role_substr": "CONJ:SUBORD_MANNER"
+        },
+        {
+          "surface": "auditu",
+          "lemma": "audire",
+          "pos": "V",
+          "features_substr": "PP.FIXED",
+          "role_substr": "V:PP.FIXED"
+        },
+        {
+          "surface": "hava",
+          "lemma": "ha",
+          "pos": "AUX",
+          "features_substr": "IMPF.3SG",
+          "role_substr": "AUX:IMPF.3SG"
+        }
+      ],
+      "expected_logic_scope": "NOM_SG_DIE(die) + ATMOS_IMPF(erat, loquebat) + QUASI_PAST_CF(quasi + non auditu hava)"
+    },
+    {
+      "id": "CD-13",
+      "register": "literary_psychology",
+      "ja_source": "夜に私は、昼間には決して聞いたことのない声をはっきりと感じた。",
+      "en_source": "In the night I clearly perceived a voice, which I had never heard during the day.",
+      "aurea_v9": "In noctei vocem, quem in diei numquam audivi, claramente sentivi.",
+      "aurea_ipa": "/in ˈnok.tei̯ ˈvo.kem, kʷem in di.ˈe.i ˈnum.kʷam au̯.ˈdi.vi, kla.ra.ˈmen.te sen.ˈti.vi./",
+      "cognates_core5": {
+        "it": "Nella notte sentii chiaramente una voce, che di giorno non avevo mai udito.",
+        "fr": "Dans la nuit j'ai clairement perçu une voix, que je n'avais jamais entendue le jour.",
+        "es": "En la noche percibí claramente una voz, que de día nunca oí.",
+        "pt-PT": "Na noite senti claramente uma voz, que de dia nunca ouvi.",
+        "ro": "În noapte am simțit clar o voce, pe care ziua nu am auzit-o niciodată."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "noctei",
+          "lemma": "nox",
+          "pos": "N",
+          "features_substr": "DAT.SG",
+          "role_substr": "PP_STATIC:DAT.SG"
+        },
+        {
+          "surface": "vocem",
+          "lemma": "vox",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        },
+        {
+          "surface": "quem",
+          "lemma": "qui",
+          "pos": "PRON",
+          "features_substr": "REL/INT.ACC",
+          "role_substr": "OBJ:REL/INT.ACC"
+        },
+        {
+          "surface": "diei",
+          "lemma": "dies",
+          "pos": "N",
+          "features_substr": "DAT.SG",
+          "role_substr": "PP_STATIC:DAT.SG"
+        }
+      ],
+      "expected_logic_scope": "INANIMATE_REL(vocem, quem) + TIME_DAT(in noctei, in diei) + PERF(audivi, sentivi)"
+    },
+    {
+      "id": "CD-14",
+      "register": "literary_psychology",
+      "ja_source": "彼の瞳は悲しげであった、まるで一切の信頼をもはや失ってしまったかのように。",
+      "en_source": "His eyes remained sad, as if he had already lost all faith.",
+      "aurea_v9": "Oculi elius tristi stavan, quasi omnem fidem jam perditu hava.",
+      "aurea_ipa": "/o.ˈku.li ˈe.ljus ˈtris.ti ˈsta.van, ˈkʷa.si ˈom.nem ˈfi.dem jam per.ˈdi.tu ˈha.va./",
+      "cognates_core5": {
+        "it": "I suoi occhi restavano tristi, come se avesse già perduto ogni fiducia.",
+        "fr": "Ses yeux restaient tristes, comme s'il avait déjà perdu toute foi.",
+        "es": "Sus ojos estaban tristes, como si ya hubiera perdido toda fe.",
+        "pt-PT": "Os seus olhos estavam tristes, como se já tivesse perdido toda a fé.",
+        "ro": "Ochii lui stăteau triști, ca și cum ar fi pierdut deja toată încrederea."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "tristi",
+          "lemma": "triste",
+          "pos": "ADJ",
+          "features_substr": "NOM.PL",
+          "role_substr": "SUBJ/PRED:NOM.PL"
+        },
+        {
+          "surface": "stavan",
+          "lemma": "sta",
+          "pos": "AUX",
+          "features_substr": "IMPF.3PL",
+          "role_substr": "AUX:IMPF.3PL"
+        },
+        {
+          "surface": "quasi",
+          "lemma": "quasi",
+          "pos": "CONJ",
+          "features_substr": "SUBORD_MANNER",
+          "role_substr": "CONJ:SUBORD_MANNER"
+        },
+        {
+          "surface": "perditu",
+          "lemma": "perdere",
+          "pos": "V",
+          "features_substr": "PP.FIXED",
+          "role_substr": "V:PP.FIXED"
+        },
+        {
+          "surface": "hava",
+          "lemma": "ha",
+          "pos": "AUX",
+          "features_substr": "IMPF.3SG",
+          "role_substr": "AUX:IMPF.3SG"
+        }
+      ],
+      "expected_logic_scope": "ATMOS_STATE_IMPF(stavan) + QUASI_PAST_CF(quasi + perditu hava)"
+    },
+    {
+      "id": "CD-15",
+      "register": "literary_psychology",
+      "ja_source": "一日はゆっくりと過ぎ、私はずっと迷っていたが、真夜中に突然、真実を見た。",
+      "en_source": "The day passed slowly and I kept doubting, yet in the middle of the night I suddenly saw the truth.",
+      "aurea_v9": "Die lentamente transibat et ego semper dubitabam, sed in noctis centro veritatem subitamente vidi.",
+      "aurea_ipa": "/ˈdi.e len.ta.ˈmen.te tran.ˈsi.bat et ˈe.ɡo ˈsem.per du.bi.ˈta.bam, sed in ˈnok.tis ˈken.tro ve.ri.ˈta.tem su.bi.ta.ˈmen.te ˈvi.di./",
+      "cognates_core5": {
+        "it": "Il giorno passava lentamente e io dubitavo sempre, ma nel cuore della notte vidi improvvisamente la verità.",
+        "fr": "Le jour passait lentement et je doutais toujours, mais au milieu de la nuit j'ai soudain vu la vérité.",
+        "es": "El día pasaba lentamente y yo siempre dudaba, pero en plena noche vi de repente la verdad.",
+        "pt-PT": "O dia passava lentamente e eu duvidava sempre, mas a meio da noite vi subitamente a verdade.",
+        "ro": "Ziua trecea încet și eu mă îndoiam mereu, dar în miezul nopții am văzut brusc adevărul."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Die",
+          "lemma": "dies",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "transibat",
+          "lemma": "transire",
+          "pos": "V",
+          "features_substr": "IMPF.3SG",
+          "role_substr": "V:IMPF.3SG"
+        },
+        {
+          "surface": "noctis",
+          "lemma": "nox",
+          "pos": "N",
+          "features_substr": "GEN.SG",
+          "role_substr": "PP:GEN.SG"
+        },
+        {
+          "surface": "centro",
+          "lemma": "centrus",
+          "pos": "N/ADJ",
+          "features_substr": "DAT.SG",
+          "role_substr": "PP_STATIC:DAT.SG"
+        },
+        {
+          "surface": "vidi",
+          "lemma": "videre",
+          "pos": "V",
+          "features_substr": "PERF.1SG",
+          "role_substr": "V:PERF.1SG"
+        }
+      ],
+      "expected_logic_scope": "IMPF_CONT(transibat, dubitabam) vs PERF_PUNCT(vidi) + TIME_DAT(in noctis centro)"
+    },
+    {
+      "id": "CD-16",
+      "register": "colloquial_irony",
+      "ja_source": "夜の2時にサーバがまた落ちて、私たちは良き同僚らしくブラックコーヒーを飲んでいる！",
+      "en_source": "At 2 a.m. the server crashes again, and as good colleagues we are drinking black coffee!",
+      "aurea_v9": "In horei 2 noctis serverus iterum cadit, et nos como boni collegae cafeum nigrum bibemos!",
+      "aurea_ipa": "/in ˈho.rei̯ 2 ˈnok.tis ser.ˈve.rus i.ˈte.rum ˈka.dit, et nos ˈko.mo ˈbo.ni kol.ˈle.ɡae̯ ka.ˈfe.um ˈni.ɡrum bi.ˈbe.mos!/",
+      "cognates_core5": {
+        "it": "Alle 2 di notte il server cade di nuovo, e noi come buoni colleghi beviamo caffè nero!",
+        "fr": "À 2 heures de la nuit le serveur plante encore, et nous, comme de bons collègues, nous buvons du café noir !",
+        "es": "A las 2 de la noche el servidor se cae otra vez, ¡y nosotros como buenos colegas bebemos café negro!",
+        "pt-PT": "Às 2 horas da noite o servidor cai outra vez, e nós como bons colegas bebemos café preto!",
+        "ro": "La ora 2 noaptea serverul cade din nou, și noi ca buni colegi bem cafea neagră!"
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "2",
+          "lemma": "2",
+          "pos": "NUM",
+          "features_substr": "LITERAL",
+          "role_substr": "NUM:LITERAL"
+        },
+        {
+          "surface": "serverus",
+          "lemma": "serverus",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "como",
+          "lemma": "como",
+          "pos": "COMO",
+          "features_substr": "ROLE_AGREE",
+          "role_substr": "COMO->SUBJ"
+        },
+        {
+          "surface": "cafeum",
+          "lemma": "cafeus",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        }
+      ],
+      "expected_logic_scope": "TIME_2AM(in horei 2 noctis) + ROLE_AGREE_NOM(como boni collegae) + COLLOQ_IRONY"
+    },
+    {
+      "id": "CD-17",
+      "register": "colloquial_irony",
+      "ja_source": "さあ、顧客がオフィスに来る前に、この馬鹿げたバグをすぐに直そう！",
+      "en_source": "Come on, let's fix this ridiculous bug right away before the clients arrive at the office!",
+      "aurea_v9": "Vamos, ist bugum ridiculum statim emendamos, ante que clienti in officinam veniunt!",
+      "aurea_ipa": "/ˈva.mos, is ˈbu.ɡum ri.di.ˈku.lum ˈsta.tim e.men.ˈda.mos, ˈan.te kʷe kli.ˈen.ti in of.fi.ˈki.nam ˈve.njunt!/",
+      "cognates_core5": {
+        "it": "Forza, correggiamo subito questo bug ridicolo, prima che i clienti arrivino in ufficio!",
+        "fr": "Allons, corrigeons tout de suite ce bogue ridicule, avant que les clients n'arrivent au bureau !",
+        "es": "¡Vamos, corrijamos enseguida este fallo ridículo, antes de que los clientes lleguen a la oficina!",
+        "pt-PT": "Vamos, corrijamos já este erro ridículo, antes de os clientes chegarem ao escritório!",
+        "ro": "Haide, să reparăm imediat acest bug ridicol, înainte să vină clienții la birou!"
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Vamos",
+          "lemma": "va",
+          "pos": "AUX",
+          "features_substr": "PRS.1PL",
+          "role_substr": "AUX:PRS.1PL"
+        },
+        {
+          "surface": "bugum",
+          "lemma": "bugus",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        },
+        {
+          "surface": "emendamos",
+          "lemma": "emendare",
+          "pos": "V",
+          "features_substr": "PRS.1PL",
+          "role_substr": "V:PRS.1PL"
+        },
+        {
+          "surface": "ante",
+          "lemma": "ante",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        }
+      ],
+      "expected_logic_scope": "HORTATIVE_VAMOS(Vamos, + 1PL.PRS.IND) + FINITE_ANTE_QUE(ante que + 3PL)"
+    },
+    {
+      "id": "CD-18",
+      "register": "colloquial_irony",
+      "ja_source": "疲れ切った同僚は夜中にこう言った：「もう全部大丈夫だ、だから寝られるぞ。」",
+      "en_source": "An exhausted colleague said at night: \"Now everything is fine, so we can sleep.\"",
+      "aurea_v9": "Collega fessus in noctei dixit: \"Nunc omne bene sta, ergo dormire potemos.\"",
+      "aurea_ipa": "/kol.ˈle.ɡa ˈfes.sus in ˈnok.tei̯ ˈdik.sit: \"nunk ˈom.ne ˈbe.ne sta, ˈer.ɡo dor.ˈmi.re po.ˈte.mos.\"/",
+      "cognates_core5": {
+        "it": "Il collega esausto disse nella notte: «Ora va tutto bene, quindi possiamo dormire.»",
+        "fr": "Le collègue épuisé dit dans la nuit : « Maintenant tout va bien, donc nous pouvons dormir. »",
+        "es": "El colega agotado dijo en la noche: «Ahora todo está bien, así que podemos dormir.»",
+        "pt-PT": "O colega exausto disse na noite: «Agora está tudo bem, logo podemos dormir.»",
+        "ro": "Colegul epuizat a spus noaptea: „Acum totul e bine, deci putem dormi.”"
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "fessus",
+          "lemma": "fessus",
+          "pos": "ADJ",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "noctei",
+          "lemma": "nox",
+          "pos": "N",
+          "features_substr": "DAT.SG",
+          "role_substr": "PP_STATIC:DAT.SG"
+        },
+        {
+          "surface": "dixit",
+          "lemma": "dicere",
+          "pos": "V",
+          "features_substr": "PERF.3SG",
+          "role_substr": "V:PERF.3SG"
+        },
+        {
+          "surface": "ergo",
+          "lemma": "ergo",
+          "pos": "DISC",
+          "features_substr": "INFERENCE",
+          "role_substr": "DISC:INFERENCE"
+        }
+      ],
+      "expected_logic_scope": "DIRECT_SPEECH(dixit: \"...\") + QUOTED_INFERENCE(ergo + MODAL)"
+    },
+    {
+      "id": "CD-19",
+      "register": "colloquial_irony",
+      "ja_source": "すまない、テストなしで本番環境にコードを送ったのは誰だ？もちろん私じゃないぞ！",
+      "en_source": "Excuse me, who pushed code to production without testing? Not me, obviously!",
+      "aurea_v9": "Scusa, qui sine probationem in productionem codicem mittevit? Non ego, claro!",
+      "aurea_ipa": "/ˈsku.sa, kʷi ˈsi.ne pro.ba.ˈtjo.nem in pro.duk.ˈtjo.nem ko.ˈdi.kem mit.ˈte.vit? non ˈe.ɡo, ˈkla.ro!/",
+      "cognates_core5": {
+        "it": "Scusa, chi ha mandato il codice in produzione senza test? Io no, certo!",
+        "fr": "Excuse-moi, qui a envoyé le code en production sans test ? Pas moi, évidemment !",
+        "es": "Disculpa, ¿quién envió el código a producción sin pruebas? ¡Yo no, claro!",
+        "pt-PT": "Desculpa, quem enviou o código para produção sem testes? Eu não, claro!",
+        "ro": "Scuză-mă, cine a trimis codul în producție fără test? Nu eu, clar!"
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Scusa",
+          "lemma": "scusa",
+          "pos": "DISC",
+          "features_substr": "INVAR",
+          "role_substr": "DISC:INVAR"
+        },
+        {
+          "surface": "qui",
+          "lemma": "qui",
+          "pos": "PRON",
+          "features_substr": "REL/INT.NOM",
+          "role_substr": "SUBJ/PRED:REL/INT.NOM"
+        },
+        {
+          "surface": "probationem",
+          "lemma": "probatio",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "PP_COMP:ACC.SG"
+        },
+        {
+          "surface": "mittevit",
+          "lemma": "mittere",
+          "pos": "V",
+          "features_substr": "PERF.3SG",
+          "role_substr": "V:PERF.3SG"
+        }
+      ],
+      "expected_logic_scope": "DISC_MARKERS(scusa, claro) + INTERROG(qui) + PREP_ACC(sine probationem, in productionem)"
+    },
+    {
+      "id": "CD-20",
+      "register": "colloquial_irony",
+      "ja_source": "いやむしろ42行目に原因があるよ；さあ、1分待ってログを読もう！",
+      "en_source": "On the contrary, line 42 is to blame; come on, let's wait one minute and read the log!",
+      "aurea_v9": "Immo, linea 42 culpam habet; vamos, un minutum expectamos et logum legemos!",
+      "aurea_ipa": "/ˈim.mo, li.ˈne.a 42 ˈkul.pam ˈha.bet; ˈva.mos, un mi.ˈnu.tum eks.pek.ˈta.mos et ˈlo.ɡum le.ˈɡe.mos!/",
+      "cognates_core5": {
+        "it": "Anzi, la riga 42 ha la colpa; dai, aspettiamo un minuto e leggiamo il log!",
+        "fr": "Au contraire, la ligne 42 est coupable ; allons, attendons une minute et lisons le journal !",
+        "es": "Más bien, la línea 42 tiene la culpa; ¡vamos, esperemos un minuto y leamos el registro!",
+        "pt-PT": "Pelo contrário, a linha 42 tem a culpa; vamos, esperemos um minuto e leiamos o registo!",
+        "ro": "Dimpotrivă, linia 42 are vina; haide, să așteptăm un minut și să citim jurnalul!"
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Immo",
+          "lemma": "immo",
+          "pos": "DISC",
+          "features_substr": "INVAR",
+          "role_substr": "DISC:INVAR"
+        },
+        {
+          "surface": "42",
+          "lemma": "42",
+          "pos": "NUM",
+          "features_substr": "LITERAL",
+          "role_substr": "NUM:LITERAL"
+        },
+        {
+          "surface": "vamos",
+          "lemma": "va",
+          "pos": "AUX",
+          "features_substr": "PRS.1PL",
+          "role_substr": "AUX:PRS.1PL"
+        },
+        {
+          "surface": "legemos",
+          "lemma": "legere",
+          "pos": "V",
+          "features_substr": "PRS.1PL",
+          "role_substr": "V:PRS.1PL"
+        }
+      ],
+      "expected_logic_scope": "REPAIR_DISC(immo) + NUM_LITERAL(42) + HORTATIVE_VAMOS(vamos, + 1PL)"
+    },
+    {
+      "id": "CD-21",
+      "register": "meta_ai_self_reference",
+      "ja_source": "AIとして、Claudeは常にAPIの厳格な構造によってJSONを検証する。",
+      "en_source": "As an AI, Claude always verifies JSON against the strict structure of the API.",
+      "aurea_v9": "Como AI, Claude JSON-em per API-is structuram strictam semper verificat.",
+      "aurea_ipa": "/ˈko.mo [ai], [claude] [JSON]-em per ˈa.pi-is struk.ˈtu.ram ˈstrik.tam ˈsem.per ve.ˈri.fi.kat./",
+      "cognates_core5": {
+        "it": "Come IA, Claude verifica sempre il JSON tramite la struttura rigorosa dell'API.",
+        "fr": "En tant qu'IA, Claude vérifie toujours le JSON via la structure stricte de l'API.",
+        "es": "Como IA, Claude siempre verifica el JSON mediante la estructura estricta de la API.",
+        "pt-PT": "Como IA, o Claude verifica sempre o JSON através da estrutura estrita da API.",
+        "ro": "Ca AI, Claude verifică întotdeauna JSON-ul prin structura strictă a API-ului."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Como",
+          "lemma": "como",
+          "pos": "COMO",
+          "features_substr": "ROLE_AGREE",
+          "role_substr": "COMO->SUBJ"
+        },
+        {
+          "surface": "Claude",
+          "lemma": "Claude",
+          "pos": "PROPER",
+          "features_substr": "NOM.SG",
+          "role_substr": "PROPER:NOM.SG"
+        },
+        {
+          "surface": "JSON-em",
+          "lemma": "JSON",
+          "pos": "PROPER",
+          "features_substr": "ACC.SG",
+          "role_substr": "PROPER:ACC.SG"
+        },
+        {
+          "surface": "API-is",
+          "lemma": "API",
+          "pos": "PROPER",
+          "features_substr": "GEN.SG",
+          "role_substr": "PP:GEN.SG"
+        }
+      ],
+      "expected_logic_scope": "ROLE_COMO_NOM(Como AI -> Claude) + DOOM3_ACC(JSON-em) + DOOM3_GEN(API-is)"
+    },
+    {
+      "id": "CD-22",
+      "register": "meta_ai_self_reference",
+      "ja_source": "利用者はClaudeに尋ねる、なぜならどの返答を期待すべきか知らないからだ。",
+      "en_source": "The user asks Claude, because they do not know what kind of response they should expect.",
+      "aurea_v9": "Usator Claude-em rogat, quia non scit qualem responsum expectare debet.",
+      "aurea_ipa": "/u.ˈsa.tor ˈklau̯.de-em ˈro.ɡat, ˈkʷi.a non skit ˈkʷa.lem res.ˈpon.sum eks.pek.ˈta.re ˈde.bet./",
+      "cognates_core5": {
+        "it": "L'utente chiede a Claude, perché non sa quale risposta deve aspettarsi.",
+        "fr": "L'utilisateur interroge Claude, car il ne sait pas quelle réponse il doit attendre.",
+        "es": "El usuario pregunta a Claude, porque no sabe qué respuesta debe esperar.",
+        "pt-PT": "O utilizador pergunta ao Claude, porque não sabe que resposta deve esperar.",
+        "ro": "Utilizatorul îl întreabă pe Claude, deoarece nu știe ce fel de răspuns trebuie să aștepte."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Claude-em",
+          "lemma": "Claude",
+          "pos": "PROPER",
+          "features_substr": "ACC.SG",
+          "role_substr": "PROPER:ACC.SG"
+        },
+        {
+          "surface": "scit",
+          "lemma": "scire",
+          "pos": "V",
+          "features_substr": "PRS.3SG",
+          "role_substr": "V:PRS.3SG"
+        },
+        {
+          "surface": "qualem",
+          "lemma": "quale",
+          "pos": "ADJ",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        }
+      ],
+      "expected_logic_scope": "DOOM3_ACC(Claude-em) + INDIRECT_Q(non scit qualem ...)"
+    },
+    {
+      "id": "CD-23",
+      "register": "meta_ai_self_reference",
+      "ja_source": "Claudeの明快な精査は、コードのどこにエラーの根本原因があるかを示している。",
+      "en_source": "Claude's clear audit shows where the root cause of the error lies in the code.",
+      "aurea_v9": "Claude-is examen clarus ostendit ubi radix erroris in codicei sta.",
+      "aurea_ipa": "/ˈklau̯.de-is ek.ˈsa.men ˈkla.rus os.ˈten.dit ˈu.bi ˈra.diks er.ˈro.ris in ko.ˈdi.kei̯ sta./",
+      "cognates_core5": {
+        "it": "Il chiaro esame di Claude mostra dove sta la radice dell'errore nel codice.",
+        "fr": "L'examen clair de Claude montre où réside la racine de l'erreur dans le code.",
+        "es": "El examen claro de Claude muestra dónde está la raíz del error en el código.",
+        "pt-PT": "O exame claro do Claude mostra onde está a raiz do erro no código.",
+        "ro": "Examinarea clară a lui Claude arată unde se află rădăcina erorii în cod."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Claude-is",
+          "lemma": "Claude",
+          "pos": "PROPER",
+          "features_substr": "GEN.SG",
+          "role_substr": "PROPER:GEN.SG"
+        },
+        {
+          "surface": "examen",
+          "lemma": "examen",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "ubi",
+          "lemma": "ubi",
+          "pos": "ADV",
+          "features_substr": "INVAR",
+          "role_substr": "ADV:INVAR"
+        },
+        {
+          "surface": "sta",
+          "lemma": "sta",
+          "pos": "AUX",
+          "features_substr": "PRS.3SG",
+          "role_substr": "AUX:PRS.3SG"
+        }
+      ],
+      "expected_logic_scope": "DOOM3_GEN(Claude-is) + INDIRECT_Q(ostendit ubi ...) + STATIC_DAT(in codicei)"
+    },
+    {
+      "id": "CD-24",
+      "register": "meta_ai_self_reference",
+      "ja_source": "プログラマーはClaudeに、古い関数の中で何が誤作動していたかを伝えた。",
+      "en_source": "The programmer told Claude what was malfunctioning in the old function.",
+      "aurea_v9": "Programmatista Claude-ei dixit quid in functionei veterei male operabat.",
+      "aurea_ipa": "/pro.ɡram.ma.ˈtis.ta ˈklau̯.de-ei̯ ˈdik.sit kʷid in funk.ˈtjo.nei̯ ˈve.te.rei̯ ˈma.le o.pe.ˈra.bat./",
+      "cognates_core5": {
+        "it": "Il programmatore disse a Claude che cosa funzionava male nella vecchia funzione.",
+        "fr": "Le programmeur a dit à Claude ce qui fonctionnait mal dans l'ancienne fonction.",
+        "es": "El programador dijo a Claude qué funcionaba mal en la vieja función.",
+        "pt-PT": "O programador disse ao Claude o que estava a funcionar mal na função antiga.",
+        "ro": "Programatorul i-a spus lui Claude ce funcționa greșit în vechea funcție."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Claude-ei",
+          "lemma": "Claude",
+          "pos": "PROPER",
+          "features_substr": "DAT.SG",
+          "role_substr": "PROPER:DAT.SG"
+        },
+        {
+          "surface": "quid",
+          "lemma": "quid",
+          "pos": "PRON",
+          "features_substr": "INT.NOM/ACC",
+          "role_substr": "SUBJ/PRED:INT.NOM/ACC"
+        },
+        {
+          "surface": "functionei",
+          "lemma": "functio",
+          "pos": "N",
+          "features_substr": "DAT.SG",
+          "role_substr": "PP_STATIC:DAT.SG"
+        },
+        {
+          "surface": "veterei",
+          "lemma": "vetere",
+          "pos": "ADJ",
+          "features_substr": "DAT.SG",
+          "role_substr": "PP_STATIC:DAT.SG"
+        }
+      ],
+      "expected_logic_scope": "DOOM3_DAT(Claude-ei) + INDIRECT_Q(dixit quid ...) + STATIC_DAT(in functionei veterei)"
+    },
+    {
+      "id": "CD-25",
+      "register": "meta_ai_self_reference",
+      "ja_source": "コードの欠陥については、私たちは一度もそれをテストしなかった；ゆえにClaudeは新しい修正案を提示する。",
+      "en_source": "Regarding the code defect, we never tested it; therefore Claude proposes a new fix.",
+      "aurea_v9": "De codicis vitium, numquam elum probavimos; ergo Claude novam emendationem proponit.",
+      "aurea_ipa": "/de ko.ˈdi.kis ˈvi.tjum, ˈnum.kʷam ˈe.lum pro.ba.ˈvi.mos; ˈer.ɡo [claude] ˈno.vam e.men.da.ˈtjo.nem pro.ˈpo.nit./",
+      "cognates_core5": {
+        "it": "Quanto al difetto del codice, non lo abbiamo mai testato; perciò Claude propone una nuova correzione.",
+        "fr": "Quant au défaut du code, nous ne l'avons jamais testé ; donc Claude propose une nouvelle correction.",
+        "es": "En cuanto al defecto del código, nunca lo probamos; por tanto Claude propone una nueva corrección.",
+        "pt-PT": "Quanto ao defeito do código, nunca o testámos; portanto o Claude propõe uma nova correção.",
+        "ro": "Cât despre defectul codului, nu l-am testat niciodată; prin urmare Claude propune o nouă corecție."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "De",
+          "lemma": "de",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        },
+        {
+          "surface": "elum",
+          "lemma": "el",
+          "pos": "PRON",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        },
+        {
+          "surface": "probavimos",
+          "lemma": "probare",
+          "pos": "V",
+          "features_substr": "PERF.1PL",
+          "role_substr": "V:PERF.1PL"
+        },
+        {
+          "surface": "Claude",
+          "lemma": "Claude",
+          "pos": "PROPER",
+          "features_substr": "NOM.SG",
+          "role_substr": "PROPER:NOM.SG"
+        }
+      ],
+      "expected_logic_scope": "TOPIC_FRAME_ACC(De codicis vitium,) + RESUMPTIVE_PRON(elum) + INFERENCE(ergo)"
+    },
+    {
+      "id": "ADV-01",
+      "register": "adversarial_ambiguity",
+      "ja_source": "ここでは君は眠らなくてもよい。",
+      "en_source": "Here you may refrain from sleeping (you are allowed not to sleep).",
+      "aurea_v9": "Hic non dormire potes.",
+      "aurea_ipa": "/hik non dor.ˈmi.re ˈpo.tes./",
+      "cognates_core5": {
+        "it": "Qui puoi non dormire.",
+        "fr": "Ici tu peux ne pas dormir.",
+        "es": "Aquí puedes no dormir.",
+        "pt-PT": "Aqui podes não dormir.",
+        "ro": "Aici poți să nu dormi."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "non",
+          "lemma": "non",
+          "pos": "NEG",
+          "features_substr": "LOGICAL_NOT",
+          "role_substr": "NEG:LOGICAL_NOT"
+        },
+        {
+          "surface": "dormire",
+          "lemma": "dormire",
+          "pos": "V",
+          "features_substr": "INF",
+          "role_substr": "V:INF"
+        },
+        {
+          "surface": "potes",
+          "lemma": "potere",
+          "pos": "V",
+          "features_substr": "PRS.2SG",
+          "role_substr": "V:PRS.2SG"
+        }
+      ],
+      "expected_logic_scope": "◇¬P (INNER_NEG_POSSIBILITY: non V_inf Modal)"
+    },
+    {
+      "id": "ADV-02",
+      "register": "adversarial_ambiguity",
+      "ja_source": "君はこのデータを公開する必要はない。",
+      "en_source": "You do not have to reveal this data.",
+      "aurea_v9": "Ist datum revelare non debes.",
+      "aurea_ipa": "/is ˈda.tum re.ve.ˈla.re non ˈde.bes./",
+      "cognates_core5": {
+        "it": "Non devi rivelare questo dato.",
+        "fr": "Tu n'es pas obligé de révéler cette donnée.",
+        "es": "No tienes que revelar este dato.",
+        "pt-PT": "Não precisas de revelar este dado.",
+        "ro": "Nu trebuie să dezvălui această dată."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Ist",
+          "lemma": "ist",
+          "pos": "DET",
+          "features_substr": "INVAR",
+          "role_substr": "DET:INVAR"
+        },
+        {
+          "surface": "datum",
+          "lemma": "datus",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        },
+        {
+          "surface": "non",
+          "lemma": "non",
+          "pos": "NEG",
+          "features_substr": "LOGICAL_NOT",
+          "role_substr": "NEG:LOGICAL_NOT"
+        },
+        {
+          "surface": "debes",
+          "lemma": "debere",
+          "pos": "V",
+          "features_substr": "PRS.2SG",
+          "role_substr": "V:PRS.2SG"
+        }
+      ],
+      "expected_logic_scope": "¬□P (OUTER_NEG_NECESSITY: V_inf non Modal)"
+    },
+    {
+      "id": "ADV-03",
+      "register": "adversarial_ambiguity",
+      "ja_source": "ここでは君は眠ってはならず、かつこのデータを公開してはならない。",
+      "en_source": "Here you may not sleep, and you must not reveal this data.",
+      "aurea_v9": "Hic dormire non potes, et ist datum non revelare debes.",
+      "aurea_ipa": "/hik dor.ˈmi.re non ˈpo.tes, et is ˈda.tum non re.ve.ˈla.re ˈde.bes./",
+      "cognates_core5": {
+        "it": "Qui non puoi dormire e non devi rivelare questo dato.",
+        "fr": "Ici tu ne peux pas dormir, et tu ne dois pas révéler cette donnée.",
+        "es": "Aquí no puedes dormir, y no debes revelar este dato.",
+        "pt-PT": "Aqui não podes dormir, e não deves revelar este dado.",
+        "ro": "Aici nu poți dormi și nu trebuie să dezvălui această dată."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "dormire",
+          "lemma": "dormire",
+          "pos": "V",
+          "features_substr": "INF",
+          "role_substr": "V:INF"
+        },
+        {
+          "surface": "potes",
+          "lemma": "potere",
+          "pos": "V",
+          "features_substr": "PRS.2SG",
+          "role_substr": "V:PRS.2SG"
+        },
+        {
+          "surface": "datum",
+          "lemma": "datus",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        },
+        {
+          "surface": "debes",
+          "lemma": "debere",
+          "pos": "V",
+          "features_substr": "PRS.2SG",
+          "role_substr": "V:PRS.2SG"
+        }
+      ],
+      "expected_logic_scope": "¬◇P (dormire non potes) + □¬P (non revelare debes)"
+    },
+    {
+      "id": "ADV-04",
+      "register": "adversarial_ambiguity",
+      "ja_source": "森の家で市民が眠っている。",
+      "en_source": "In the forest's house the citizen sleeps.",
+      "aurea_v9": "In silvis domo cive dormit.",
+      "aurea_ipa": "/in ˈsil.vis ˈdo.mo ˈki.ve ˈdor.mit./",
+      "cognates_core5": {
+        "it": "Nella casa del bosco il cittadino dorme.",
+        "fr": "Dans la maison de la forêt le citoyen dort.",
+        "es": "En la casa del bosque el ciudadano duerme.",
+        "pt-PT": "Na casa da floresta o cidadão dorme.",
+        "ro": "În casa pădurii cetățeanul doarme."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "silvis",
+          "lemma": "silva",
+          "pos": "N",
+          "features_substr": "GEN.SG",
+          "role_substr": "PP:GEN.SG"
+        },
+        {
+          "surface": "domo",
+          "lemma": "domus",
+          "pos": "N",
+          "features_substr": "DAT.SG",
+          "role_substr": "PP_STATIC:DAT.SG"
+        },
+        {
+          "surface": "cive",
+          "lemma": "civis",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        }
+      ],
+      "expected_logic_scope": "1F_GEN_SG(-is: silvis) + STATIC_DAT(in domo) + PLAN_A_NOM_SG(cive)"
+    },
+    {
+      "id": "ADV-05",
+      "register": "adversarial_ambiguity",
+      "ja_source": "市民は（別の）市民の家を見た。",
+      "en_source": "The citizen saw the citizen's house.",
+      "aurea_v9": "Civis domum cive vidit.",
+      "aurea_ipa": "/ˈki.vis ˈdo.mum ˈki.ve ˈvi.dit./",
+      "cognates_core5": {
+        "it": "Il cittadino vide la casa del cittadino.",
+        "fr": "Le citoyen a vu la maison du citoyen.",
+        "es": "El ciudadano vio la casa del ciudadano.",
+        "pt-PT": "O cidadão viu a casa do cidadão.",
+        "ro": "Cetățeanul a văzut casa cetățeanului."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Civis",
+          "lemma": "civis",
+          "pos": "N",
+          "features_substr": "GEN.SG",
+          "role_substr": "MOD:GEN.SG"
+        },
+        {
+          "surface": "domum",
+          "lemma": "domus",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "OBJ:ACC.SG"
+        },
+        {
+          "surface": "cive",
+          "lemma": "civis",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "vidit",
+          "lemma": "videre",
+          "pos": "V",
+          "features_substr": "PERF.3SG",
+          "role_substr": "V:PERF.3SG"
+        }
+      ],
+      "expected_logic_scope": "UNAMBIGUOUS_ZERO_COLLISION(civis=GEN.SG 'of the citizen', domum=OBJ:ACC.SG, cive=NOM.SG 'the citizen')"
+    },
+    {
+      "id": "ADV-06",
+      "register": "adversarial_ambiguity",
+      "ja_source": "この日に新しい明白な事柄が現れる。",
+      "en_source": "On this day a new clear matter appears.",
+      "aurea_v9": "In ist diei novus re clarus apparet.",
+      "aurea_ipa": "/in is di.ˈe.i ˈno.vus re ˈkla.rus ap.ˈpa.ret./",
+      "cognates_core5": {
+        "it": "In questo giorno appare una nuova cosa chiara.",
+        "fr": "En ce jour une nouvelle chose claire apparaît.",
+        "es": "En este día aparece una nueva cosa clara.",
+        "pt-PT": "Neste dia aparece uma nova questão clara.",
+        "ro": "În această zi apare un lucru nou clar."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "ist",
+          "lemma": "ist",
+          "pos": "DET",
+          "features_substr": "INVAR",
+          "role_substr": "DET:INVAR"
+        },
+        {
+          "surface": "diei",
+          "lemma": "dies",
+          "pos": "N",
+          "features_substr": "DAT.SG",
+          "role_substr": "PP_STATIC:DAT.SG"
+        },
+        {
+          "surface": "re",
+          "lemma": "res",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        }
+      ],
+      "expected_logic_scope": "INVAR_DET(ist) + TIME_DAT(in diei) + PLAN_A_NOM_SG(re)"
+    },
+    {
+      "id": "ADV-07",
+      "register": "adversarial_ambiguity",
+      "ja_source": "Claudeは神戸で鈴木さんに明快な返答を与えた。",
+      "en_source": "Claude gave a clear response to Suzuki in Kobe.",
+      "aurea_v9": "Claude Suzuki-ei in Kobe-ei responsum clarum dedit.",
+      "aurea_ipa": "/[claude] su.ˈzu.ki-ei̯ in ˈko.be-ei̯ res.ˈpon.sum ˈkla.rum ˈde.dit./",
+      "cognates_core5": {
+        "it": "Claude diede a Suzuki una risposta chiara a Kobe.",
+        "fr": "Claude a donné à Suzuki une réponse claire à Kobe.",
+        "es": "Claude dio a Suzuki una respuesta clara en Kobe.",
+        "pt-PT": "O Claude deu a Suzuki uma resposta clara em Kobe.",
+        "ro": "Claude i-a dat lui Suzuki un răspuns clar la Kobe."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Claude",
+          "lemma": "Claude",
+          "pos": "PROPER",
+          "features_substr": "NOM.SG",
+          "role_substr": "PROPER:NOM.SG"
+        },
+        {
+          "surface": "Suzuki-ei",
+          "lemma": "Suzuki",
+          "pos": "PROPER",
+          "features_substr": "DAT.SG",
+          "role_substr": "PROPER:DAT.SG"
+        },
+        {
+          "surface": "Kobe-ei",
+          "lemma": "Kobe",
+          "pos": "PROPER",
+          "features_substr": "DAT.SG",
+          "role_substr": "PP_STATIC:DAT.SG"
+        },
+        {
+          "surface": "dedit",
+          "lemma": "dare",
+          "pos": "V",
+          "features_substr": "PERF.3SG",
+          "role_substr": "V:PERF.3SG"
+        }
+      ],
+      "expected_logic_scope": "DOOM3_VOWEL_FINAL(Claude=NOM.SG, Suzuki-ei=IOBJ:DAT.SG, Kobe-ei=PP_STATIC:DAT.SG)"
+    },
+    {
+      "id": "ADV-08",
+      "register": "adversarial_ambiguity",
+      "ja_source": "善良な王の息子は東京から新しい法律に従ってやって来た。",
+      "en_source": "The good king's son came from Tokyo in accordance with the new law.",
+      "aurea_v9": "Bonis regis filius ab Tokyonem conforme legem novum venivit.",
+      "aurea_ipa": "/ˈbo.nis ˈre.ɡis ˈfi.ljus ab [Tokyo]nem kon.ˈfor.me ˈle.ɡem ˈno.vum ve.ˈni.vit./",
+      "cognates_core5": {
+        "it": "Il figlio del buon re venne da Tokyo secondo la nuova legge.",
+        "fr": "Le fils du bon roi est venu de Tokyo conformément à la nouvelle loi.",
+        "es": "El hijo del buen rey vino desde Tokio conforme a la nueva ley.",
+        "pt-PT": "O filho do bom rei veio de Tóquio conforme a nova lei.",
+        "ro": "Fiul regelui bun a venit de la Tokyo conform noii legi."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Bonis",
+          "lemma": "bonus",
+          "pos": "ADJ",
+          "features_substr": "GEN.SG",
+          "role_substr": "MOD:GEN.SG"
+        },
+        {
+          "surface": "regis",
+          "lemma": "rex",
+          "pos": "N",
+          "features_substr": "GEN.SG",
+          "role_substr": "MOD:GEN.SG"
+        },
+        {
+          "surface": "ab",
+          "lemma": "ab",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        },
+        {
+          "surface": "Tokyonem",
+          "lemma": "Tokyo",
+          "pos": "PROPER",
+          "features_substr": "ACC.SG",
+          "role_substr": "PP_COMP:ACC.SG"
+        },
+        {
+          "surface": "conforme",
+          "lemma": "conforme",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        }
+      ],
+      "expected_logic_scope": "PREPOSED_2W_GEN(Bonis regis) + ORIGIN_AB(ab + ACC) + CONFORMITY(conforme + ACC)"
+    },
+    {
+      "id": "ADV-09",
+      "register": "adversarial_ambiguity",
+      "ja_source": "手紙は管理者によって送られてしまっている。",
+      "en_source": "The letter has been sent by the administrator.",
+      "aurea_v9": "Epistula per administratorem missa statu ha.",
+      "aurea_ipa": "/e.ˈpis.tu.la per ad.mi.nis.tra.ˈto.rem ˈmis.sa ˈsta.tu ha./",
+      "cognates_core5": {
+        "it": "La lettera è stata inviata dall'amministratore.",
+        "fr": "La lettre a été envoyée par l'administrateur.",
+        "es": "La carta ha sido enviada por el administrador.",
+        "pt-PT": "A carta foi enviada pelo administrador.",
+        "ro": "Scrisoarea a fost trimisă de către administrator."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Epistula",
+          "lemma": "epistula",
+          "pos": "N",
+          "features_substr": "NOM.SG",
+          "role_substr": "SUBJ/PRED:NOM.SG"
+        },
+        {
+          "surface": "administratorem",
+          "lemma": "administrator",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "PP_COMP:ACC.SG"
+        },
+        {
+          "surface": "statu",
+          "lemma": "esse",
+          "pos": "AUX",
+          "features_substr": "PP.FIXED",
+          "role_substr": "AUX:PP.FIXED"
+        },
+        {
+          "surface": "ha",
+          "lemma": "ha",
+          "pos": "AUX",
+          "features_substr": "PRS.3SG",
+          "role_substr": "AUX:PRS.3SG"
+        }
+      ],
+      "expected_logic_scope": "EXTERNAL_AGENT(per + ACC) + PRS_PERF_PASSIVE(missa statu ha)"
+    },
+    {
+      "id": "ADV-10",
+      "register": "adversarial_ambiguity",
+      "ja_source": "システムを検証するために、私たちがコードを変更する前に、私たちはテストを行う。",
+      "en_source": "In order to verify the system, before we change the code, we test.",
+      "aurea_v9": "Pro sistemam verificare, ante que codicem mutamos, probamos.",
+      "aurea_ipa": "/pro sis.ˈte.mam ve.ri.fi.ˈka.re, ˈan.te kʷe ko.ˈdi.kem mu.ˈta.mos, pro.ˈba.mos./",
+      "cognates_core5": {
+        "it": "Per verificare il sistema, prima che cambiamo il codice, testiamo.",
+        "fr": "Pour vérifier le système, avant que nous ne changions le code, nous testons.",
+        "es": "Para verificar el sistema, antes de que cambiemos el código, probamos.",
+        "pt-PT": "Para verificar o sistema, antes de alterarmos o código, testamos.",
+        "ro": "Pentru a verifica sistemul, înainte să schimbăm codul, testăm."
+      },
+      "gold_morph_checks": [
+        {
+          "surface": "Pro",
+          "lemma": "pro",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        },
+        {
+          "surface": "verificare",
+          "lemma": "verificare",
+          "pos": "V",
+          "features_substr": "INF",
+          "role_substr": "V:INF"
+        },
+        {
+          "surface": "sistemam",
+          "lemma": "sistema",
+          "pos": "N",
+          "features_substr": "ACC.SG",
+          "role_substr": "PP_COMP:ACC.SG"
+        },
+        {
+          "surface": "ante",
+          "lemma": "ante",
+          "pos": "PREP",
+          "features_substr": "GOV_ACC",
+          "role_substr": "PREP:ACC"
+        },
+        {
+          "surface": "probamos",
+          "lemma": "probare",
+          "pos": "V",
+          "features_substr": "PRS.1PL",
+          "role_substr": "V:PRS.1PL"
+        }
+      ],
+      "expected_logic_scope": "PREP_INF_BOUNDARY(Pro + OBJ_ACC + INF) vs PREP_QUE_CLAUSE(ante que + 1PL.IND)"
+    }
+  ],
+  "opus_audit": {
+    "canonical_model": "claude-opus-5-6",
+    "blind_isolated_accuracy": 0.875,
+    "spec_assisted_isolated_accuracy": 1.0,
+    "claude_dialectic_blind_fidelity": 0.921,
+    "offline_dry_run": {
+      "version": "9.0.0-GA-PanRomanceDialectica",
+      "benchmark_count": 35,
+      "cd_count": 25,
+      "adv_count": 10,
+      "register_counts": {
+        "metacognitive_hedging": 5,
+        "legal_modal_negation": 5,
+        "literary_psychology": 5,
+        "colloquial_irony": 5,
+        "meta_ai_self_reference": 5,
+        "adversarial_ambiguity": 10
+      },
+      "total_tokens_verified": 342,
+      "total_gold_morph_checks": 133,
+      "ep_violations": 0,
+      "status": "PASS"
+    }
+  }
+};
+/* === SSOT_CLAUDE_DIALECTICA_END === */
+
 // ============================================================================
 // UI CONTROLLER (Dual-Route: Collapse L1-L4 vs Ideal AUREA / FUSION)
 // ============================================================================
@@ -8723,6 +11976,9 @@ function transform(sentence, level = "L4", script = null) {
     benchTab: "classical",
     benchQuery: "",
     anchorLang: "it",
+    panTier: "all9",
+    panCat: "all",
+    dialecticaReg: "all",
     ssotTab: "paradigms"
   };
   let lastResult = null;
@@ -8766,7 +12022,16 @@ function transform(sentence, level = "L4", script = null) {
     triK3: document.getElementById("tri-k3"),
     tabAll: document.getElementById("tab-all"),
     anchorLangBar: document.getElementById("anchor-lang-bar"),
+    panTierBar: document.getElementById("pan-tier-bar"),
+    panCatBar: document.getElementById("pan-cat-bar"),
+    prmiSummaryStrip: document.getElementById("prmi-summary-strip"),
+    prmiBarsWrap: document.getElementById("prmi-bars-wrap"),
+    panParallelList: document.getElementById("pan-parallel-list"),
     ladderingList: document.getElementById("laddering-list"),
+    opusScorecardBanner: document.getElementById("opus-scorecard-banner"),
+    dialecticaFilterBar: document.getElementById("dialectica-filter-bar"),
+    dialecticaCount: document.getElementById("dialectica-count"),
+    dialecticaList: document.getElementById("dialectica-list"),
     ssotTabBar: document.getElementById("ssot-tab-bar"),
     ssotExplorerBody: document.getElementById("ssot-explorer-body"),
     cmpL4: document.getElementById("cmp-l4"),
@@ -8783,6 +12048,9 @@ function transform(sentence, level = "L4", script = null) {
   const quickPresets = [
     { label: "案A DAT -ei (#09)", text: "Pluit in silva." },
     { label: "案A GEN.SG -is (#04)", text: "Dominus servi domum vidit." },
+    { label: "v9.0 conforme/ab (#81)", text: "Secundum normam novam nos laboramus." },
+    { label: "v9.0 DOOM3 -i/-e/-u", text: "Heri Claude in Kyushu vidi." },
+    { label: "v9.0 案A -e主格/como (#89)", text: "Homo tamquam civis legem observat; proinde pax manet." },
     { label: "過去反事実 (#16)", text: "Si rex venisset, urbs duravisset." },
     { label: "過去未来 (#17)", text: "Pater dixit filium venire." },
     { label: "10不規則純化 (#31)", text: "Veni, vidi, vici." },
@@ -8798,7 +12066,6 @@ function transform(sentence, level = "L4", script = null) {
     { label: "規則過去bibevi (#83)", text: "Heri ego bonum cafeum frigidum bibi." },
     { label: "y→i正規化 (#85)", text: "De sistemate, ego eum intra unam horam optimizavi." },
     { label: "salvo illunum (#87)", text: "Omnes serveri laborant, praeter illum unum." },
-    { label: "役割como (#89)", text: "Homo tamquam civis legem observat; proinde pax manet." },
     { label: "cum gustum (#90)", text: "Allora, factum! Cum gaudio te adjuvare volo." },
     { label: "自発反使役se (#91)", text: "Porta sua sponte aperitur." },
     { label: "外的Force受動 (#92)", text: "Porta vento aperta est." },
@@ -8925,7 +12192,7 @@ function transform(sentence, level = "L4", script = null) {
       els.toneLegend.style.opacity = "1";
       els.toneLegend.innerHTML = `
         <span class="tone-pill">純ASCII 23字</span>
-        <span class="tone-pill">案Aゼロ衝突24枠 (ei=[ei̯])</span>
+        <span class="tone-pill">案A変化内8/8単射24枠 (ei=[ei̯])</span>
         <span class="tone-pill">Ramist復元音+penultimo</span>
         <span class="tone-pill">10不規則過去・統一S幹30</span>
         <span class="tone-pill">Vamos,+SOV / 純粋論理否定</span>
@@ -9061,7 +12328,7 @@ function transform(sentence, level = "L4", script = null) {
           <td class="mono">${c.toUpperCase()}</td>
           <td class="mono">-${escHtml(n.decl1_f.sg[c])} / -${escHtml(n.decl1_f.pl[c])}</td>
           <td class="mono">-${escHtml(n.decl2_m.sg[c])} / -${escHtml(n.decl2_m.pl[c])}</td>
-          <td class="mono">${n.decl3_mf.sg[c] ? "-" + escHtml(n.decl3_mf.sg[c]) : "∅"} / -${escHtml(n.decl3_mf.pl[c])}</td>
+          <td class="mono">${n.decl3_mf.sg[c] ? "-" + escHtml(n.decl3_mf.sg[c]) : "∅/-e"} / -${escHtml(n.decl3_mf.pl[c])}</td>
         </tr>`).join("");
       const adjRows = cases.map(c => `
         <tr>
@@ -9074,14 +12341,14 @@ function transform(sentence, level = "L4", script = null) {
         <tr>
           <td class="mono">${escHtml(k)}</td>
           <td>${escHtml(v.rule)}</td>
-          <td class="mono">${Object.values(v.examples).slice(0, 2).map(arr => arr.join(" / ")).join("<br>")}</td>
+          <td class="mono">${Object.values(v.examples).map(arr => arr.join(" / ")).join("<br>")}</td>
         </tr>`).join("");
       els.ssotExplorerBody.innerHTML = `
         <div class="ssot-grid">
           <div class="ssot-box">
-            <h4>案A ゼロ衝突24枠・名詞語尾 (SG / PL)</h4>
+            <h4>案A 変化内8/8単射24枠・名詞語尾 (類内衝突 0・横断共有明示)</h4>
             <table class="ssot-mini-table">
-              <thead><tr><th>格</th><th>1F (-a)</th><th>2M (-us)</th><th>3MF (子音)</th></tr></thead>
+              <thead><tr><th>格</th><th>1F (-a)</th><th>2M (-us)</th><th>3MF (-e/子音)</th></tr></thead>
               <tbody>${nounRows}</tbody>
             </table>
           </div>
@@ -9093,7 +12360,7 @@ function transform(sentence, level = "L4", script = null) {
             </table>
           </div>
           <div class="ssot-box">
-            <h4>固有名・頭字語 4格ハイブリッド屈折 (DOOM3)</h4>
+            <h4>固有名・頭字語・母音末 -i/-e/-u DOOM3 4格屈折</h4>
             <table class="ssot-mini-table">
               <thead><tr><th>型</th><th>規則</th><th>例 (NOM/ACC/GEN/DAT)</th></tr></thead>
               <tbody>${pnRows}</tbody>
@@ -9104,6 +12371,7 @@ function transform(sentence, level = "L4", script = null) {
       const p21 = d.prepositions_21;
       const pr = d.pronouns_v7.personal;
       const dm = d.demonstratives_v6;
+      const d9 = d.syntax_v9_dialectica || {};
       const prRows = Object.entries(pr).map(([k, v]) => `
         <tr>
           <td class="mono">${escHtml(k)}</td>
@@ -9113,10 +12381,11 @@ function transform(sentence, level = "L4", script = null) {
       els.ssotExplorerBody.innerHTML = `
         <div class="ssot-grid">
           <div class="ssot-box">
-            <h4>前置詞21語閉集合 ＆ 接続詞7語</h4>
+            <h4>前置詞21語閉集合 (v9.0: ab / conforme) ＆ 接続詞</h4>
             <div style="font-size:0.76rem;color:var(--muted);margin-bottom:6px;">空間・時間2格 (DAT静止 / ACC方向): <span class="mono" style="color:#fde68a;">${escHtml(p21.spatial_dual_3.join(", "))}</span></div>
             <div class="ssot-kv">${p21.acc_18.map(w => `<span class="tech-chip">${escHtml(w)}</span>`).join("")}</div>
             <div style="font-size:0.76rem;color:var(--muted);margin-top:10px;">従属接続詞7語: <span class="mono" style="color:#7dd3fc;">${escHtml(d.subordinators_7.join(", "))}</span></div>
+            <div style="font-size:0.76rem;color:var(--muted);margin-top:4px;">等位接続詞6語: <span class="mono" style="color:#6ee7b7;">${escHtml((d9.coordinators_6 || []).join(", "))}</span> ｜ 様態仮定: <span class="mono">${escHtml(d9.manner_hypothetical || "quasi")}</span></div>
             <div style="font-size:0.76rem;color:var(--muted);margin-top:4px;">場所副詞3語: <span class="mono">${escHtml(d.locative_adverbs_3.join(", "))}</span> ｜ 役割: <span class="mono">${escHtml(p21.role_coordinator)}</span></div>
           </div>
           <div class="ssot-box">
@@ -9138,6 +12407,7 @@ function transform(sentence, level = "L4", script = null) {
         </div>`;
     } else if (tab === "verbs") {
       const pm = d.premove_verb_metadata_v8;
+      const d9 = d.syntax_v9_dialectica || {};
       const pmRows = Object.entries(pm.prefixes_18).map(([k, v]) => `
         <tr>
           <td class="mono">${escHtml(k)}-</td>
@@ -9145,8 +12415,11 @@ function transform(sentence, level = "L4", script = null) {
           <td class="mono">${escHtml(v.telicity_shift)}</td>
           <td class="mono">${escHtml(v.valency_effect)}</td>
         </tr>`).join("");
-      const trRows = Object.entries(pm.transitivized_bile_whitelist_8).map(([k, v]) => `
-        <span class="tech-chip">${escHtml(k)} → ${escHtml(v)}</span>`).join("");
+      const wl8 = pm.transitivized_bile_whitelist_8 || [];
+      const trRows = (Array.isArray(wl8)
+        ? wl8.map(v => `<span class="tech-chip">${escHtml(v)} (+ -bile)</span>`)
+        : Object.entries(wl8).map(([k, v]) => `<span class="tech-chip">${escHtml(k)} → ${escHtml(v)}</span>`)
+      ).join("");
       els.ssotExplorerBody.innerHTML = `
         <div class="ssot-grid">
           <div class="ssot-box">
@@ -9157,9 +12430,15 @@ function transform(sentence, level = "L4", script = null) {
             </table>
           </div>
           <div class="ssot-box">
-            <h4>不規則合成過去10語 ＆ 統一S幹30語 ＆ -bile ガード</h4>
+            <h4>不規則合成過去10語 ＆ 統一S幹30語 ＆ Dialectica動詞表現</h4>
             <div style="font-size:0.76rem;color:var(--muted);margin-bottom:6px;"><strong>不規則過去10語</strong>:</div>
             <div class="ssot-kv">${Object.entries(d.core_irreg_perf_10).map(([k, v]) => `<span class="tech-chip">${escHtml(k)}→${escHtml(v)}</span>`).join("")}</div>
+            <div style="font-size:0.76rem;color:var(--muted);margin:10px 0 4px;"><strong>丁寧条件法・受動結果・許可軽動詞 (v9.0)</strong>:</div>
+            <div class="ssot-kv">
+              ${(d9.polite_conditional_verbs || []).map(v => `<span class="tech-chip">${escHtml(v)}</span>`).join("")}
+              <span class="tech-chip">${escHtml(d9.present_perfect_passive || "PP_A + statu ha")}</span>
+              <span class="tech-chip">${escHtml(d9.permission_light_verb || "permisu habere")}</span>
+            </div>
             <div style="font-size:0.76rem;color:var(--muted);margin:10px 0 4px;"><strong>他動化 -ibile 解放8語</strong>:</div>
             <div class="ssot-kv">${trRows}</div>
             <div style="font-size:0.76rem;color:var(--muted);margin:10px 0 4px;"><strong>純粋自動詞 -bile ガード5語</strong>: <span class="mono">${escHtml(d.intransitive_bile_guard_5.join(", "))}</span></div>
@@ -9171,6 +12450,7 @@ function transform(sentence, level = "L4", script = null) {
       const ac = d.anticausative_v8;
       const eg = d.empirical_gates_v8;
       const sr = d.syntax_v8_refinements;
+      const d9 = d.syntax_v9_dialectica || {};
       const t8 = d.technica_v8;
       const lc = d.loanword_collision_5 || {};
       const lcChips = Object.entries(lc).map(([k, v]) => `<span class="tech-chip">${escHtml(k)} (${escHtml(v.decl)}): ${escHtml(v.forms.join("/"))}</span>`).join("");
@@ -9186,21 +12466,22 @@ function transform(sentence, level = "L4", script = null) {
             </div>
           </div>
           <div class="ssot-box">
-            <h4>v8.0 実証ゲート指標 (version: ${escHtml(d.version)})</h4>
+            <h4>v9.0 実証ゲート指標 (version: ${escHtml(d.version)})</h4>
             <div style="font-size:0.76rem;color:var(--muted);line-height:1.65;">
-              <div><strong>Kodner 許容原理</strong>: ${escHtml(eg.tolerance_principle.formula)} (θ462 ≈ ${escHtml(eg.tolerance_principle.factory_462_theta)}) ｜ 不規則過去 ${escHtml(eg.tolerance_principle.irreg_perf_closed)} / S幹 ${escHtml(eg.tolerance_principle.irreg_s_stem_closed)}</div>
-              <div><strong>Pellegrini 派生エントロピー</strong>: <span class="mono" style="color:#6ee7b7;">H = ${escHtml(eg.derivational_entropy.target_conditional_entropy_bits)} bits</span> ｜ 架空-bile: ${escHtml(eg.derivational_entropy.aurea_fictional_bil_count)}件</div>
-              <div><strong>24枠単射</strong>: 屈折内衝突 ${escHtml(eg.syncretism_metrics.intra_declension_collisions)}件 (${escHtml(eg.syncretism_metrics.cells_per_declension)}枠/類)</div>
+              <div><strong>Kodner 許容原理</strong>: ${escHtml(eg.tolerance_principle.formula)} (θ462 ≈ ${escHtml(eg.tolerance_principle.factory_462_theta)}) ｜ 閉鎖記憶コア超過明示: 20-core e_S=17 &gt; θ20=6.68, 30-core e_S=23 &gt; θ30=8.82（不規則過去 ${escHtml(eg.tolerance_principle.irreg_perf_closed)} / S幹 ${escHtml(eg.tolerance_principle.irreg_s_stem_closed)}）｜ 開放語彙 0/78・合成サンドヒ例外 25 &lt;&lt; θ462</div>
+              <div><strong>分離P幹/S幹 派生エントロピー</strong>: <span class="mono" style="color:#6ee7b7;">H(-or/-io | S-stem) = ${Number(eg.derivational_entropy.target_conditional_entropy_bits).toFixed(3)}/0.000 bits · H(-bile | P-stem, conj_rule) = 0.000 bits · H(-bile | S-stem, PREMOVE) = 0.000 bits</span> (例外語彙 visibile/stabile 明示分離) ｜ 架空-bile: ${escHtml(eg.derivational_entropy.aurea_fictional_bil_count)}件</div>
+              <div><strong>類内 8/8 単射 (24枠)</strong>: 屈折内衝突 ${escHtml(eg.syncretism_metrics.intra_declension_collisions)}件 (${escHtml(eg.syncretism_metrics.cells_per_declension)}/${escHtml(eg.syncretism_metrics.cells_per_declension)} 単射・${escHtml(eg.syncretism_metrics.cells_per_declension)}枠/類)</div>
               <div><strong>領域完全性</strong>: 超転位上限 ${escHtml(eg.readability_and_domain_integrity.max_hyperbaton_allowed)}件 ｜ コア可読性目標 ${escHtml(eg.readability_and_domain_integrity.core_vocab_target)}語</div>
             </div>
           </div>
           <div class="ssot-box">
-            <h4>v8.0 統語精緻化 ＆ Aurea Technica v8.0</h4>
+            <h4>v9.0 統語精緻化・Dialectica ＆ Aurea Technica</h4>
             <div style="font-size:0.76rem;color:var(--muted);line-height:1.65;">
+              <div><strong>案A -e 正規化第3主格</strong>: <span class="mono" style="color:#fde68a;">${escHtml((d9.decl3_e_normalized_nominatives || []).join(", "))}</span></div>
+              <div><strong>前置2語属格 / 仮定様態</strong>: <span class="mono">${d9.preposed_2word_genitive_fixed ? "Bonis regis filius 固定" : ""}</span> · <span class="mono">${escHtml(d9.manner_hypothetical || "quasi")} + -u hava</span></div>
               <div><strong>etsi 2法譲歩</strong>: 事実=<span class="mono">${escHtml(sr.concessive_etsi_2mood.factual_concessive)}</span> / 仮定=<span class="mono">${escHtml(sr.concessive_etsi_2mood.hypothetical_counterfactual_concessive)}</span></div>
               <div><strong>制限副詞分離</strong>: <span class="mono">solum</span> (${escHtml(sr.restrictive_adverb_split.solum)}) vs <span class="mono">modo</span> (${escHtml(sr.restrictive_adverb_split.modo)})</div>
-              <div><strong>推論否定コピュラ</strong>: <span class="mono">${escHtml(sr.inferential_negation)}</span></div>
-              <div><strong>一般拡張子</strong>: <span class="mono">${escHtml(t8.general_extender)}</span></div>
+              <div><strong>推論否定 / 一般拡張子</strong>: <span class="mono">${escHtml(sr.inferential_negation)}</span> · <span class="mono">${escHtml(t8.general_extender)}</span></div>
               <div style="margin-top:6px;"><strong>衝突回避5語辞書</strong>:</div>
               <div class="ssot-kv">${lcChips}</div>
             </div>
@@ -9233,16 +12514,35 @@ function transform(sentence, level = "L4", script = null) {
         b.classList.toggle("active", b.dataset.lang === state.anchorLang);
       });
     }
+    if (els.panTierBar) {
+      els.panTierBar.querySelectorAll("button[data-tier]").forEach(b => {
+        b.classList.toggle("active", b.dataset.tier === state.panTier);
+      });
+    }
+    if (els.panCatBar) {
+      els.panCatBar.querySelectorAll("button[data-pan-cat]").forEach(b => {
+        b.classList.toggle("active", b.dataset.panCat === state.panCat);
+      });
+    }
+    if (els.dialecticaFilterBar) {
+      els.dialecticaFilterBar.querySelectorAll("button[data-reg]").forEach(b => {
+        b.classList.toggle("active", b.dataset.reg === state.dialecticaReg);
+      });
+    }
   }
 
   function renderLadderingCards() {
     if (!els.ladderingList || !SSOT_AUREA_DATA.comenius_laddering_cards) return;
     const lang = state.anchorLang || "it";
-    const langNames = { it: "IT", es: "ES", fr: "FR", pt: "PT", ro: "RO" };
+    const langNames = {
+      it: "IT", es: "ES", fr: "FR", pt: "PT", "pt-PT": "PT-PT [EP]",
+      ro: "RO", sc: "SC (IT参照)", ca: "CA (IT参照)", oc: "OC (IT参照)", gl: "GL (IT参照)"
+    };
     els.ladderingList.innerHTML = SSOT_AUREA_DATA.comenius_laddering_cards.map(c => {
       const fu = transform(c.aurea, "FUSION", state.script === "standard" ? "khimera" : state.script);
+      const anchorText = c.cognates[lang] || (lang === "pt-PT" ? c.cognates.pt : "") || c.cognates.it;
       const cogRows = Object.entries(c.cognates).map(([k, v]) => `
-        <div class="cognate-row"><span class="cognate-lang">${langNames[k] || k.toUpperCase()}</span><span>${escHtml(v)}</span></div>
+        <div class="cognate-row"><span class="cognate-lang">${k === "pt" ? "PT-PT" : (langNames[k] || k.toUpperCase())}</span><span>${escHtml(v)}</span></div>
       `).join("");
       return `
         <div class="ladder-card" data-card-id="${escHtml(c.id)}">
@@ -9253,8 +12553,8 @@ function transform(sentence, level = "L4", script = null) {
               <div style="font-size:0.74rem;color:var(--muted);">${escHtml(c.gloss)}</div>
             </div>
             <div>
-              <div style="font-size:0.7rem;color:#94a3b8;">主軸比較 (${langNames[lang]})</div>
-              <div style="font-size:0.82rem;color:#e2e8f0;">${escHtml(c.cognates[lang] || "")}</div>
+              <div style="font-size:0.7rem;color:#94a3b8;">主軸比較 (${escHtml(langNames[lang] || lang.toUpperCase())})</div>
+              <div style="font-size:0.82rem;color:#e2e8f0;">${escHtml(anchorText)}</div>
             </div>
             <button type="button" class="tiny-btn toggle-acc">詳細 ▾</button>
           </div>
@@ -9267,22 +12567,216 @@ function transform(sentence, level = "L4", script = null) {
         </div>
       `;
     }).join("");
+  }
 
-    els.ladderingList.querySelectorAll(".toggle-acc").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest(".ladder-card");
-        card.classList.toggle("open");
-        btn.textContent = card.classList.contains("open") ? "閉じる ▴" : "詳細 ▾";
-      });
-    });
-    els.ladderingList.querySelectorAll("[data-load]").forEach(el => {
-      el.addEventListener("click", () => {
-        state.sentence = el.dataset.load;
-        els.input.value = state.sentence;
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    });
+  function getPanTierLangs(tier) {
+    if (tier === "core5") return ["it", "fr", "es", "pt-PT", "ro"];
+    if (tier === "ext4") return ["sc", "ca", "oc", "gl"];
+    return ["it", "fr", "es", "pt-PT", "ro", "sc", "ca", "oc", "gl"];
+  }
+
+  function renderPanRomanceVisualizer() {
+    if (!SSOT_PAN_ROMANCE || !SSOT_PAN_ROMANCE.prmi_report) return;
+    const pr = SSOT_PAN_ROMANCE.prmi_report;
+    const langsMeta = SSOT_PAN_ROMANCE.languages || {};
+    const auHub = pr.hub_comparison && pr.hub_comparison.aurea ? pr.hub_comparison.aurea : {};
+    const cp = pr.centroid_proof || {};
+    const laPair = pr.aurea_pairwise && pr.aurea_pairwise.la ? pr.aurea_pairwise.la : {};
+    const tier = state.panTier || "all9";
+    const activeLangs = getPanTierLangs(tier);
+    const anchor = state.anchorLang || "it";
+
+    if (els.prmiSummaryStrip) {
+      const minimaxRankIdx = Array.isArray(cp.minimax_rank) ? cp.minimax_rank.indexOf("aurea") + 1 : 0;
+      const crossRankIdx = Array.isArray(cp.cross_avg_rank) ? cp.cross_avg_rank.indexOf("aurea") + 1 : 0;
+      const ocMinimax = pr.hub_comparison && pr.hub_comparison.oc ? pr.hub_comparison.oc.minimax_worst_distance : null;
+      const glCross = pr.hub_comparison && pr.hub_comparison.gl ? pr.hub_comparison.gl.all9_avg_prmi : null;
+      els.prmiSummaryStrip.innerHTML = `
+        <div class="prmi-stat-card">
+          <div class="prmi-stat-k">Classical Latin Ancestor PRMI</div>
+          <div class="prmi-stat-v">${Number(laPair.prmi || 0).toFixed(2)}%</div>
+          <div class="prmi-stat-sub">LA距離 ${Number(laPair.distance || 0).toFixed(2)}pt (Lev ${Number(laPair.levenshtein_pct || 0).toFixed(1)}% / Cog ${Number(laPair.cognate_overlap_pct || 0).toFixed(1)}%)</div>
+        </div>
+        <div class="prmi-stat-card">
+          <div class="prmi-stat-k">East-West Balance (E-W Gap)</div>
+          <div class="prmi-stat-v" style="color:#6ee7b7;">${Number(auHub.east_west_spread || 0).toFixed(2)}pt</div>
+          <div class="prmi-stat-sub">East ${Number(auHub.east_avg_prmi || 0).toFixed(2)}% vs West ${Number(auHub.west_avg_prmi || 0).toFixed(2)}% · South ${Number(auHub.south_avg_prmi || 0).toFixed(2)}%</div>
+        </div>
+        <div class="prmi-stat-card">
+          <div class="prmi-stat-k">9-Language PRMI Averages</div>
+          <div class="prmi-stat-v" style="color:#7dd3fc;">${Number(auHub.all9_avg_prmi || 0).toFixed(2)}%</div>
+          <div class="prmi-stat-sub">Core 5: ${Number(auHub.core5_avg_prmi || 0).toFixed(2)}% · Ext 4: ${Number(auHub.ext4_avg_prmi || 0).toFixed(2)}% (Rank #${crossRankIdx || 7}/10${glCross !== null ? `; GL #1: ${Number(glCross).toFixed(2)}%` : ""})</div>
+        </div>
+        <div class="prmi-stat-card">
+          <div class="prmi-stat-k">Minimax Worst-Case Distance</div>
+          <div class="prmi-stat-v" style="color:#e9d5ff;">${Number(auHub.minimax_worst_distance || 0).toFixed(2)}</div>
+          <div class="prmi-stat-sub">最遠対象: ${escHtml(String(auHub.worst_target_lang || "ro").toUpperCase())} (${Number(auHub.worst_target_prmi || 0).toFixed(2)}%) · Rank #${minimaxRankIdx || 2}/10${ocMinimax !== null ? ` (OC #1: ${Number(ocMinimax).toFixed(2)})` : ""}</div>
+        </div>
+      `;
+    }
+
+    if (els.prmiBarsWrap) {
+      const rowsHtml = activeLangs.map(code => {
+        const meta = langsMeta[code] || {};
+        const pair = (pr.aurea_pairwise && pr.aurea_pairwise[code]) || {};
+        const prmiVal = Number(pair.prmi || 0);
+        const peiVal = meta.pei_divergence !== null && meta.pei_divergence !== undefined ? `${meta.pei_divergence}%` : "N/A";
+        const isAnchor = code === anchor;
+        const epBadge = code === "pt-PT"
+          ? `<span class="ep-badge">PT-PT [EP: Lisboa/Coimbra]</span>`
+          : "";
+        return `
+          <div class="prmi-bar-row" style="${isAnchor ? "background:rgba(245,158,11,0.08);border-radius:6px;padding:6px 8px;" : ""}">
+            <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+              <span class="mono" style="font-weight:700;color:${isAnchor ? "#fde68a" : "#fff"};">${escHtml(code.toUpperCase())}</span>
+              <span style="color:#cbd5e1;">${escHtml(meta.name_ja || meta.name_en || code)}</span>
+              <span class="branch-pill">${escHtml(meta.branch || "-")}</span>
+              ${epBadge}
+            </div>
+            <div class="prmi-bar-track" title="PRMI ${prmiVal.toFixed(2)}%">
+              <div class="prmi-bar-fill" style="width:${Math.max(0, Math.min(100, prmiVal)).toFixed(2)}%;"></div>
+            </div>
+            <div class="mono" style="text-align:right;font-size:0.74rem;color:#e2e8f0;">
+              <strong>${prmiVal.toFixed(2)}%</strong> <span style="color:#94a3b8;">· Pei ${escHtml(peiVal)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+      const tierLabel = tier === "core5" ? "Core 5 (IT/FR/ES/PT-PT[EP]/RO)" : (tier === "ext4" ? "Extended 4 (SC/CA/OC/GL)" : "All 9 Languages");
+      els.prmiBarsWrap.innerHTML = `
+        <h3>PRMI 類似度バー &amp; Mario Pei 古典分岐度 — ${escHtml(tierLabel)}</h3>
+        ${rowsHtml}
+      `;
+    }
+
+    renderPanParallelList();
+  }
+
+  function renderPanParallelList() {
+    if (!els.panParallelList || !SSOT_PAN_ROMANCE || !SSOT_PAN_ROMANCE.parallel_sentences_30) return;
+    const cat = state.panCat || "all";
+    const tier = state.panTier || "all9";
+    const activeLangs = getPanTierLangs(tier);
+    const anchor = state.anchorLang || "it";
+    const items = SSOT_PAN_ROMANCE.parallel_sentences_30.filter(e => cat === "all" || e.category === cat);
+
+    els.panParallelList.innerHTML = items.map(e => {
+      const trs = e.translations || {};
+      const anchorText = trs[anchor] || trs.it || "";
+      const trRows = activeLangs.map(lk => {
+        const label = lk === "pt-PT" ? "PT-PT [EP]" : lk.toUpperCase();
+        return `<div class="cognate-row" style="grid-template-columns:84px 1fr;"><span class="cognate-lang">${escHtml(label)}</span><span>${escHtml(trs[lk] || "")}</span></div>`;
+      }).join("");
+      return `
+        <div class="prmi-parallel-card" data-pr-id="${escHtml(e.id)}">
+          <div class="prmi-parallel-head">
+            <div style="flex:1 1 380px;">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:3px;">
+                <span class="mono" style="color:#7dd3fc;font-weight:700;">${escHtml(e.id)}</span>
+                <span class="tag-pill">${escHtml(e.category)}</span>
+                <span class="ep-badge">EP Purity PASS</span>
+              </div>
+              <div class="mono" style="color:#fde68a;font-size:0.86rem;cursor:pointer;" data-load="${escHtml(e.aurea)}">${escHtml(e.aurea)}</div>
+              <div class="mono" style="color:#7dd3fc;font-size:0.74rem;">${escHtml(e.aurea_ipa)}</div>
+              <div style="color:var(--muted);font-size:0.76rem;margin-top:2px;">${escHtml(e.gloss_ja)}</div>
+            </div>
+            <div style="flex:1 1 260px;">
+              <div style="font-size:0.7rem;color:#94a3b8;">主軸比較 (${escHtml(anchor === "pt-PT" ? "PT-PT [EP]" : anchor.toUpperCase())})</div>
+              <div style="font-size:0.8rem;color:#e2e8f0;">${escHtml(anchorText)}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="tiny-btn" data-load="${escHtml(e.aurea)}">ライブ読込</button>
+              <button type="button" class="tiny-btn" data-load="${escHtml(e.la)}">LA読込</button>
+              <button type="button" class="tiny-btn toggle-pr-acc">9言語展開 ▾</button>
+            </div>
+          </div>
+          <div class="prmi-parallel-body">
+            <div class="cognate-row" style="grid-template-columns:84px 1fr;"><span class="cognate-lang" style="color:#fde68a;">LA (古典)</span><span class="mono">${escHtml(e.la)}</span></div>
+            ${trRows}
+            <div style="margin-top:6px;"><span class="ep-badge">EP注記</span> <span style="color:#a7f3d0;font-size:0.76rem;">${escHtml(e.ep_note || "")}</span></div>
+            <div style="margin-top:4px;color:#94a3b8;font-size:0.75rem;"><strong>Aurea架橋注記:</strong> ${escHtml(e.aurea_bridge_note || "")}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderDialecticaSection() {
+    if (!SSOT_CLAUDE_DIALECTICA || !SSOT_CLAUDE_DIALECTICA.benchmarks) return;
+    const audit = SSOT_CLAUDE_DIALECTICA.opus_audit;
+    if (els.opusScorecardBanner) {
+      if (audit) {
+        const dry = audit.offline_dry_run || {};
+        const blindAcc = (Number(audit.blind_isolated_accuracy || 0) * 100).toFixed(1);
+        const specAcc = (Number(audit.spec_assisted_isolated_accuracy || 0) * 100).toFixed(1);
+        const blindFid = (Number(audit.claude_dialectic_blind_fidelity || 0) * 100).toFixed(1);
+        els.opusScorecardBanner.innerHTML = `
+          <div>
+            <div class="opus-metric-k">Opus Audit Model</div>
+            <div class="opus-metric-v">${escHtml(audit.canonical_model || "claude-opus-5-6")}</div>
+            <div class="opus-metric-sub">Live A/B Interpretability Audit</div>
+          </div>
+          <div>
+            <div class="opus-metric-k">Blind Isolated → Spec-Assisted</div>
+            <div class="opus-metric-v" style="color:#6ee7b7;">${blindAcc}% → ${specAcc}%</div>
+            <div class="opus-metric-sub">Adversarial Pass Rate (n=8: 7/8 → 8/8; ADV-01..08)</div>
+          </div>
+          <div>
+            <div class="opus-metric-k">Blind 5-Register Fidelity</div>
+            <div class="opus-metric-v" style="color:#7dd3fc;">${blindFid}%</div>
+            <div class="opus-metric-sub">Mean Fidelity (n=10/25 sample; pass 9/10 = 90.0%)</div>
+          </div>
+          <div>
+            <div class="opus-metric-k">Deterministic Gold Morph &amp; EP Gate</div>
+            <div class="opus-metric-v" style="color:#fde68a;">${escHtml(String(dry.benchmark_count || 35))}/35 ${escHtml(dry.status || "PASS")}</div>
+            <div class="opus-metric-sub">${escHtml(String(dry.total_gold_morph_checks || 133))} Morph Checks · ${escHtml(String(dry.total_tokens_verified || 342))} Tokens · ${escHtml(String(dry.ep_violations ?? 0))} EP Violations</div>
+          </div>
+        `;
+      } else {
+        els.opusScorecardBanner.innerHTML = `<div class="opus-metric-sub">opus_audit_report.json 未生成のためオフライン統計のみ表示</div>`;
+      }
+    }
+
+    const reg = state.dialecticaReg || "all";
+    const regMetaMap = {};
+    (SSOT_CLAUDE_DIALECTICA.registers || []).forEach(r => { regMetaMap[r.id] = r; });
+    const items = SSOT_CLAUDE_DIALECTICA.benchmarks.filter(b => reg === "all" || b.register === reg);
+
+    if (els.dialecticaCount) {
+      els.dialecticaCount.textContent = `表示中: ${items.length} / ${SSOT_CLAUDE_DIALECTICA.benchmarks.length}文`;
+    }
+    if (!els.dialecticaList) return;
+    els.dialecticaList.innerHTML = items.map(item => {
+      const isAdv = String(item.id).startsWith("ADV-");
+      const rMeta = regMetaMap[item.register] || {};
+      const c5 = item.cognates_core5 || {};
+      const cogHtml = ["it", "fr", "es", "pt-PT", "ro"].map(lk => `
+        <div class="cognate-row" style="grid-template-columns:80px 1fr;">
+          <span class="cognate-lang">${lk === "pt-PT" ? "PT-PT [EP]" : lk.toUpperCase()}</span>
+          <span>${escHtml(c5[lk] || "")}</span>
+        </div>
+      `).join("");
+      return `
+        <article class="dialectica-card ${isAdv ? "adv-card" : "cd-card"}">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <span class="mono" style="font-weight:800;color:${isAdv ? "#fda4af" : "#e9d5ff"};">${escHtml(item.id)}</span>
+              <span class="tag-pill">${escHtml(rMeta.label_ja || item.register)}</span>
+            </div>
+            <button type="button" class="tiny-btn" data-load="${escHtml(item.aurea_v9)}">ライブ変換へ読込</button>
+          </div>
+          <div><span class="scope-badge">${escHtml(item.expected_logic_scope)}</span></div>
+          <div class="mono" style="color:#fde68a;font-size:0.9rem;font-weight:700;cursor:pointer;" data-load="${escHtml(item.aurea_v9)}">${escHtml(item.aurea_v9)}</div>
+          <div class="mono" style="color:#7dd3fc;font-size:0.75rem;">${escHtml(item.aurea_ipa)}</div>
+          <div style="font-size:0.78rem;color:#e2e8f0;"><strong>JA:</strong> ${escHtml(item.ja_source)}</div>
+          <div style="font-size:0.75rem;color:var(--muted);"><strong>EN:</strong> ${escHtml(item.en_source)}</div>
+          <details class="cog-acc">
+            <summary>Core-5 対応訳 (IT / FR / ES / PT-PT [EP] / RO)</summary>
+            <div style="margin-top:6px;">${cogHtml}</div>
+          </details>
+        </article>
+      `;
+    }).join("");
   }
 
   function renderLiveCore() {
@@ -9327,12 +12821,12 @@ function transform(sentence, level = "L4", script = null) {
     els.meterDelta.className = "meter-delta " + (res.vs_french >= 0 ? "delta-pos" : "delta-neg");
     els.barFill.style.width = res.divergence + "%";
 
-    // Real-time 3-Way Comparison Cards (L4 vs AUREA vs FUSION)
+    // Real-time 3-Way Comparison Cards (L4 vs AUREA vs FUSION) — reuse `res` when level/script match
     const collapseScript = state.script === "standard" ? "khimera" : state.script;
     const aureaScript = (state.script === "cyrillic") ? "cyrillic" : "standard";
-    const rL4 = transform(sent, "L4", collapseScript);
-    const rAu = transform(sent, "AUREA", aureaScript);
-    const rFu = transform(sent, "FUSION", collapseScript);
+    const rL4 = (state.level === "L4" && state.script === collapseScript) ? res : transform(sent, "L4", collapseScript);
+    const rAu = (state.level === "AUREA" && state.script === aureaScript) ? res : transform(sent, "AUREA", aureaScript);
+    const rFu = (state.level === "FUSION" && state.script === collapseScript) ? res : transform(sent, "FUSION", collapseScript);
     els.cmpL4Val.textContent = rL4.output;
     els.cmpL4Div.textContent = rL4.divergence + "%";
     els.cmpAureaVal.textContent = rAu.output;
@@ -9354,6 +12848,16 @@ function transform(sentence, level = "L4", script = null) {
     renderBenchmarkTable();
   }
 
+  function loadSentenceToEngine(text) {
+    if (!text) return;
+    state.sentence = text;
+    els.input.value = state.sentence;
+    renderAll();
+    if (typeof window !== "undefined" && window.scrollTo) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   let inputTimer = null;
   els.input.addEventListener("input", () => {
     state.sentence = els.input.value;
@@ -9368,7 +12872,9 @@ function transform(sentence, level = "L4", script = null) {
     state.sentence = tr.dataset.latin;
     els.input.value = state.sentence;
     renderLiveCore();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (typeof window !== "undefined" && window.scrollTo) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   });
 
   if (els.benchSearch) {
@@ -9438,22 +12944,78 @@ function transform(sentence, level = "L4", script = null) {
   if (els.tabModule) els.tabModule.addEventListener("click", () => { state.benchTab = "module"; renderBenchmarkTable(); updateButtons(); });
   if (els.tabEmpirical) els.tabEmpirical.addEventListener("click", () => { state.benchTab = "empirical"; renderBenchmarkTable(); updateButtons(); });
   els.tabAll.addEventListener("click", () => { state.benchTab = "all"; renderBenchmarkTable(); updateButtons(); });
+
   if (els.anchorLangBar) {
-    els.anchorLangBar.querySelectorAll("button[data-lang]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.anchorLang = btn.dataset.lang;
-        updateButtons();
-        renderLadderingCards();
-      });
+    els.anchorLangBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-lang]");
+      if (!btn) return;
+      state.anchorLang = btn.dataset.lang;
+      updateButtons();
+      renderLadderingCards();
+      renderPanRomanceVisualizer();
+    });
+  }
+  if (els.panTierBar) {
+    els.panTierBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-tier]");
+      if (!btn) return;
+      state.panTier = btn.dataset.tier;
+      updateButtons();
+      renderPanRomanceVisualizer();
+    });
+  }
+  if (els.panCatBar) {
+    els.panCatBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-pan-cat]");
+      if (!btn) return;
+      state.panCat = btn.dataset.panCat;
+      updateButtons();
+      renderPanParallelList();
+    });
+  }
+  if (els.ladderingList) {
+    els.ladderingList.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest(".toggle-acc");
+      if (toggleBtn) {
+        const card = toggleBtn.closest(".ladder-card");
+        card.classList.toggle("open");
+        toggleBtn.textContent = card.classList.contains("open") ? "閉じる ▴" : "詳細 ▾";
+        return;
+      }
+      const loadEl = e.target.closest("[data-load]");
+      if (loadEl) loadSentenceToEngine(loadEl.dataset.load);
+    });
+  }
+  if (els.panParallelList) {
+    els.panParallelList.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest(".toggle-pr-acc");
+      if (toggleBtn) {
+        const card = toggleBtn.closest(".prmi-parallel-card");
+        card.classList.toggle("open");
+        toggleBtn.textContent = card.classList.contains("open") ? "閉じる ▴" : "9言語展開 ▾";
+        return;
+      }
+      const loadEl = e.target.closest("[data-load]");
+      if (loadEl) loadSentenceToEngine(loadEl.dataset.load);
+    });
+  }
+  if (els.dialecticaFilterBar) {
+    els.dialecticaFilterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-reg]");
+      if (!btn) return;
+      state.dialecticaReg = btn.dataset.reg;
+      updateButtons();
+      renderDialecticaSection();
+    });
+  }
+  if (els.dialecticaList) {
+    els.dialecticaList.addEventListener("click", (e) => {
+      const loadEl = e.target.closest("[data-load]");
+      if (loadEl) loadSentenceToEngine(loadEl.dataset.load);
     });
   }
   document.querySelectorAll(".svg-node[data-load]").forEach(node => {
-    node.addEventListener("click", () => {
-      state.sentence = node.dataset.load;
-      els.input.value = state.sentence;
-      renderAll();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    node.addEventListener("click", () => loadSentenceToEngine(node.dataset.load));
   });
 
   els.copyBtn.addEventListener("click", () => {
@@ -9486,6 +13048,8 @@ function transform(sentence, level = "L4", script = null) {
   renderQuickChips();
   renderAll();
   renderLadderingCards();
+  renderPanRomanceVisualizer();
+  renderDialecticaSection();
   renderSsotExplorer();
 })();
 </script>

@@ -285,7 +285,7 @@ v5.2 の「全形容詞第1/2変化強制と `-alis/-bilis` 例外防壁の矛�
      - **外来動詞の2ルート（全ロマンス共通則）**: 即席・未帰化語は軽動詞 `facere / dare`＋原形（`login facere, backup facere, click dare`）、定着技術動詞は **第1活用 `-are`** へ編入（`optimizare, clicare, formatare`）。
   2. **無屈折語彙（固有名詞・製品名専用パススルー層）**: 人名・地名・ブランド・製品名（`Tanaka, Tokyo, Shinjuku, Python, iPhone`）のみ原綴・無屈折で保持する。格は対格=無標（有生曖昧時のみ `ad` 任意）、属格=`de`、与格=`ad` とする（`pe` 廃止）。形容詞が付く場合は形容詞側が性・数・格を代理標示する（例：`novum iPhone`）。
 - **軽動詞ファクトリー（4種へ圧縮）**: **`facere`**（実行：`pausam facere, login facere`）、**`habere`**（保有・維持：`licentiam habere, curam habere`）、**`dare`**（付与：`licentiam dare`）、**`capere`**（開始・受容：`initium capere`）。`tenere / ponere` は上記へ統合。
-- **前置詞・接頭辞＋基本動詞の合成語彙体系**: コア基本動詞20語 × 接頭辞18種（単一162語＋2段複合300語＝全462語）および `-tio / -tor / -bile / -nte / -tus` 連鎖派生の一覧は [AUREA_V6_VERB_DERIVATION_LEXICON.md](AUREA_V6_VERB_DERIVATION_LEXICON.md) を参照。
+- **前置詞・接頭辞＋基本動詞の合成語彙体系**: コア基本動詞20語 × 接頭辞18種（単一162語＋2段複合300語＝全462語）および `-tio / -tor / -bile / -nte / -tus` 連鎖派生の一覧は [AUREA_V6_VERB_DERIVATION_LEXICON.md](../AUREA_V6_VERB_DERIVATION_LEXICON.md) を参照。
 - **日常談話標識（13語・復元音整合）**: `salve, vale, ecce, claro, bene, quaeso, gratias, scusa, allora, dunque, tamen, veramente, immo`（`queso → quaeso`、`veremente → veramente`、`haha` 削除）。
 - **エラスムス日常修復層（v6.0 完全正規化）**:
   - 挨拶：`Quid agis?`, `Quota hora est?`, `Ut vales?`, `Bene sto.`（`me habeo` 廃止）
@@ -313,7 +313,7 @@ v5.2 の「全形容詞第1/2変化強制と `-alis/-bilis` 例外防壁の矛�
 ## 9. Fusion 分離 ＆ L1–L4 ゼロ回帰負債からの独立ロードマップ
 
 1. **SSOT・仕様書の完全分割**: `AUREA_SPECIFICATION.md` / `aurea_spec_data.json` から Fusion（F01–F04）を分離し、独立仕様 `FUSION_SPECIFICATION.md` ＆ `fusion_spec_data.json` として別管理する。
-2. **L1–L4 ゼロ回帰制約の解除**: `Cataclysmic Latin L1–L4` の80文ゼロ回帰テストは崩壊ルート専用として維持し、Aurea Romana v6.0 は独立した90文ベンチマーク（[AUREA_V6_BENCHMARK_90.md](AUREA_V6_BENCHMARK_90.md)）で独自検証する。
+2. **L1–L4 ゼロ回帰制約の解除**: `Cataclysmic Latin L1–L4` の80文ゼロ回帰テストは崩壊ルート専用として維持し、Aurea Romana v6.0 は独立した90文ベンチマーク（[AUREA_V6_BENCHMARK_90.md](../AUREA_V6_BENCHMARK_90.md)）で独自検証する。
 3. **分離先 Fusion v6.0 への同期提言**: 呼格廃止に連動した**4声調化**（主中/対低/属昇/与降）、基礎語幹限定単音節化（借用・派生2音節上限）、証拠性接語2極化、前置複数接語 `s=`、否定/禁止 `n-V` 統一、Aktionsart 接頭辞廃止、キリル/NFC の外部実装層隔離。
 
 ---

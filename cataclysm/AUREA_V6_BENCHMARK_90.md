@@ -1,4 +1,4 @@
-# Aurea Romana v9.0 GA 全110文ベンチマーク正本（Pan-Romance Dialectica・案A完全刷新・ゼロ衝突24枠・110/110冪等）
+# Aurea Romana v9.0 GA 全110文ベンチマーク正本（Pan-Romance Dialectica・案A完全刷新・案A変化内8/8単射24枠・110/110冪等）
 
 本書は、[AUREA_SPECIFICATION.md](AUREA_SPECIFICATION.md)（`v9.0.0-GA-PanRomanceDialectica`）および [grammar_engine.py](grammar_engine.py) / [cataclysmic_latin_grammar_lab.html](../docs/cataclysmic_latin_grammar_lab.html) と **100% 機械一致し、かつ全110文で `T(T(x)) == T(x)` 冪等性および [aurea_morph_analyzer.py](aurea_morph_analyzer.py) 100% LR(1) ラウンドトリップ解析を満たす全110文ベンチマーク正本** である。
 

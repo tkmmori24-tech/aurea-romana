@@ -1095,8 +1095,8 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "forms": [
         "fotografia",
         "fotografiam",
-        "fotografis",
-        "fotografei"
+        "fotografiis",
+        "fotografiei"
       ],
       "avoids": "clipped foto"
     },
@@ -1105,8 +1105,8 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "forms": [
         "metrovia",
         "metroviam",
-        "metrovis",
-        "metrovei"
+        "metroviis",
+        "metroviei"
       ],
       "avoids": "metrum (meter)"
     },
@@ -2555,7 +2555,7 @@ RULES_META: List[Dict[str, Any]] = [
 
 AUREA_STAGES: List[Dict[str, Any]] = [
     {"id": 1, "code": "A1", "name": "Clause Typing & Proper-Noun 4-Case",     "name_ja": "節解析・固有名4格屈折・積極4格同化",                "min_level": "AUREA",  "rules": ["A01", "A02"]},
-    {"id": 2, "code": "A2", "name": "Voice 8-Cell, Plan-A 24 & Dual Prep",    "name_ja": "動作受動8枠・案Aゼロ衝突24枠・空間/時間2格",     "min_level": "AUREA",  "rules": ["A03", "A04"]},
+    {"id": 2, "code": "A2", "name": "Voice 8-Cell, Plan-A 24 & Dual Prep",    "name_ja": "動作受動8枠・案A変化内8/8単射24枠・空間/時間2格",     "min_level": "AUREA",  "rules": ["A03", "A04"]},
     {"id": 3, "code": "A3", "name": "TAM, 10-Irreg, Vamos, & Pure-Neg SOV",   "name_ja": "不規則10語・勧誘小辞Vamos,・純粋論理否定SOV",    "min_level": "AUREA",  "rules": ["A05", "A06"]},
     {"id": 4, "code": "A4", "name": "Pure ASCII 23, Restored G2P & Cyrillic", "name_ja": "純ASCII23字・Ramist復元G2P(ei)・復元音キリル",  "min_level": "AUREA",  "rules": ["A07", "A08"]},
     {"id": 5, "code": "F1", "name": "C2-Promotion, Plural -s & 5-Tone",       "name_ja": "単音節C2昇格・複数-s・5声調格",                "min_level": "FUSION", "rules": ["F01", "F02"]},
@@ -2566,7 +2566,7 @@ AUREA_RULES_META: List[Dict[str, Any]] = [
     {"id": "A01", "num": 1, "stage": 1, "min_level": "AUREA", "weight": 4, "name": "Clause Segmentation & Modality Typing", "name_ja": "節分割・構文分類 (条件/勧誘Vamos,/推量forsan/伝聞/関係先行詞直後)"},
     {"id": "A02", "num": 2, "stage": 1, "min_level": "AUREA", "weight": 5, "name": "2-Tier Lexicon & Proper 4-Case",        "name_ja": "2層語彙解決 (固有名4格ハイブリッド屈折・積極4格同化・衝突5語辞書)"},
     {"id": "A03", "num": 3, "stage": 2, "min_level": "AUREA", "weight": 6, "name": "Voice (8-Cell Passive) & Causative",    "name_ja": "動作受動8枠(est/fuit)・結果状態sta・per+ACC・使役与格昇格"},
-    {"id": "A04", "num": 4, "stage": 2, "min_level": "AUREA", "weight": 6, "name": "Plan-A Zero-Collision 24 & Time DAT",   "name_ja": "案Aゼロ衝突24枠・所有詞A類屈折・空間/時間in+DAT・前置詞21語"},
+    {"id": "A04", "num": 4, "stage": 2, "min_level": "AUREA", "weight": 6, "name": "Plan-A Intra-Declension 8/8 Bijective 24 & Time DAT",   "name_ja": "案A変化内8/8単射24枠・所有詞A類屈折・空間/時間in+DAT・前置詞21語"},
     {"id": "A05", "num": 5, "stage": 3, "min_level": "AUREA", "weight": 7, "name": "Unified 2-Stem, 10-Irreg & Vamos,",     "name_ja": "不規則過去10語・統一S幹30語・勧誘小辞Vamos,・ha(h保持)・軽動詞3種"},
     {"id": "A06", "num": 6, "stage": 3, "min_level": "AUREA", "weight": 5, "name": "Flexible SOV, Zero-Subj & Pure Neg",    "name_ja": "柔軟SOV・ゼロ主語・Vamos,文頭・否定一致廃止(純粋論理否定non)"},
     {"id": "A07", "num": 7, "stage": 4, "min_level": "AUREA", "weight": 4, "name": "Pure ASCII 23-Letter Orthography",      "name_ja": "純ASCII 23字正書法 (y→i/ch→c/j統一・鋭アクセント廃止)"},

@@ -1041,8 +1041,8 @@
       "forms": [
         "fotografia",
         "fotografiam",
-        "fotografis",
-        "fotografei"
+        "fotografiis",
+        "fotografiei"
       ],
       "avoids": "clipped foto"
     },
@@ -1051,8 +1051,8 @@
       "forms": [
         "metrovia",
         "metroviam",
-        "metrovis",
-        "metrovei"
+        "metroviis",
+        "metroviei"
       ],
       "avoids": "metrum (meter)"
     },

@@ -22,10 +22,10 @@
 **Fusion（フュージョン）** は、`AUREA` の骨格（SOV・冠詞ゼロ・人称不定詞・推量法・固有名詞保護）を保ったまま、Cataclysmic Latin `L4` の単音節化・**5声調格変化**・**証拠性接語**・**複数 `-s/=s`**・**C2-Promotion** を重ねた極限進化ルートである。
 
 > 本仕様は **D01–D100（10分野統合）＋ v5.0（7領域拡張）＋ v5.1（スラブ語20要素比較監査・純正DNA 4モジュール）＋ v5.2（中世・近世ラテン語100テーマ審査：ランク S/A/B 厳選採用・ランク C 却下）** を統合し、既存の崩壊ルート `Cataclysmic Latin L1–L4` および全80文ベースラインとの完全非破壊・無矛盾を確認した最新版である。  
-> SSOT データ源 [aurea_spec_data.json](aurea_spec_data.json) と [sync_engine_data.py](sync_engine_data.py) により Python / HTML-JS へ自動同期される。  
-> - **知的レジスター ＆ ドキュメント運用テンプレート別冊（ランク B 隔離）**: [AUREA_TECHNICA_APPENDIX.md](AUREA_TECHNICA_APPENDIX.md)
-> - **図解付き監査報告書・長文サンプル**: [aurea_romana_v5_1_report.html](../docs/aurea_romana_v5_1_report.html)
-> - **インタラクティブ文法実験室（90文・コメニウスSVG・5言語ラダリング）**: [cataclysmic_latin_grammar_lab.html](../docs/cataclysmic_latin_grammar_lab.html)
+> SSOT データ源 [aurea_spec_data.json](../aurea_spec_data.json) と [sync_engine_data.py](../sync_engine_data.py) により Python / HTML-JS へ自動同期される。  
+> - **知的レジスター ＆ ドキュメント運用テンプレート別冊（ランク B 隔離）**: [AUREA_TECHNICA_APPENDIX.md](../AUREA_TECHNICA_APPENDIX.md)
+> - **図解付き監査報告書・長文サンプル**: [aurea_romana_v5_1_report.html](../../docs/aurea_romana_v5_1_report.html)
+> - **インタラクティブ文法実験室（90文・コメニウスSVG・5言語ラダリング）**: [cataclysmic_latin_grammar_lab.html](../../docs/cataclysmic_latin_grammar_lab.html)
 
 ---
 
@@ -43,7 +43,7 @@
 | **8. 音韻・発音・正書法** | **完全1文字1音（例外ゼロ・黙字ゼロ）の Aurea Standard**：`c=[k]`, `g=[ɡ]`, `sc=[sk]`, `gn=[ɡn]`, `h=[h]`、次末強勢（`-ía` と倒数第3のみ鋭アクセント）、中世3大音韻衝突（`ae→e`, `h`脱落, `ti→[tsi]`）を完全封印 | `amicae [amikae̯]` ≠ `amice [amike]`。エラスムス復元音韻論により G2P・TTS 分岐ゼロ |
 | **9. Fusion 衝突解消** | **ベースライン5声調厳守**（主中/対低/属昇/与降/呼完高）＋証拠性 `=vi/=ke/=ra/=ze` ＆ `=ne`、複数 `-s/=s`、C2-Promotion、否定 `n-V` / 禁止 `ne-V`、Aktionsart 接頭辞保持 | 音声言語ルートとしての純度を保持（ASCII子音速記への `Fusion` 命名流用は却下） |
 | **10. v5.1 純正DNA 4モジュール** | **①与格経験者＋非人称法助 (`licet/necesse`) ②不定代名詞3分類 (`-dam/-piam/-libet`) ③Aktionsart 5接頭辞 (`sub/ex/per/re/super`)＋前方分離交替 (`A [P-V] ⇄ [P A] V`) ④存在否定属格 (`non ihabet → -is`)** | スラブ語20要素監査で10項目を却下し純粋ラテン系DNAを維持 |
-| **11. v5.2 レジスター隔離 ＆ コメニウス学習層** | **ランク S コア**（20語目 `secundum`・軽動詞6種・形容詞サンドイッチ・エラスムス日常修復・3層SOV・実用憲章）、**ランク A UI**（コメニウスSVG・5言語ラダリング3層アコーディオン）、**ランク B 隔離付録**（[AUREA_TECHNICA_APPENDIX.md](AUREA_TECHNICA_APPENDIX.md)）、**90文ベンチマーク（2,160ケース100%パリティ）** | 日常口語（*Aurea Cotidiana*）と知的仕様書（*Aurea Technica*）を層別分離し、ロマンス的魅力と論理的精密性を両立 |
+| **11. v5.2 レジスター隔離 ＆ コメニウス学習層** | **ランク S コア**（20語目 `secundum`・軽動詞6種・形容詞サンドイッチ・エラスムス日常修復・3層SOV・実用憲章）、**ランク A UI**（コメニウスSVG・5言語ラダリング3層アコーディオン）、**ランク B 隔離付録**（[AUREA_TECHNICA_APPENDIX.md](../AUREA_TECHNICA_APPENDIX.md)）、**90文ベンチマーク（2,160ケース100%パリティ）** | 日常口語（*Aurea Cotidiana*）と知的仕様書（*Aurea Technica*）を層別分離し、ロマンス的魅力と論理的精密性を両立 |
 
 ---
 
@@ -107,7 +107,7 @@
 - **3層語彙モデル（Tier 番号は v5.0/v5.1 を厳守）**:
   1. **Tier 1（固有保護）**: `Tanaka`, `Kenji`, `Tokyo`, `Shinjuku`, `Python`, `iPhone`, `Visa` 等。大文字原綴を全正書法で保持し、対格 `pe`・与格 `a`・属格 `de` を前置。
   2. **Tier 2（帰化借用）**: `hotelus/hotelum`, `busus/busum`, `serverus/serverum`, `croissantus`, `ramenus`, `sushius`, `cafea`。外来動詞は第1変化 `-are`（不自然な `-are` 化を避ける場合は軽動詞ファクトリーを使用）。
-  3. **Tier 3（現代造語コア40語・主格 `-us` 統一）**: IT 12語・仕事経済 10語・移動生活 10語・SNS感情 8語（[aurea_spec_data.json](aurea_spec_data.json) を SSOT とする）。
+  3. **Tier 3（現代造語コア40語・主格 `-us` 統一）**: IT 12語・仕事経済 10語・移動生活 10語・SNS感情 8語（[aurea_spec_data.json](../aurea_spec_data.json) を SSOT とする）。
 - **軽動詞ファクトリー 6種（v5.2 ランク S 追加・現代ロマンス共通心臓部）**:
   - **`facere`**（実行・動作生成：`pausam facere`, `telelaborem facere`, `login facere`）
   - **`habere`**（状態・保有：`licentiam habere`, `tempum habere`）
@@ -142,7 +142,7 @@
   - **挨拶・時間**: `Quid agis?`, `Quota hora est?`, `Ut vales?`, `Bene me habeo.`
   - **会話修復 4スロット**: ①聴取確認 `Itera, queso.` / ②意味照会 `Hoc quid sibi volet?` / ③誤り上書き `Immo, [訂正句]` / ④即座の言い換え `id est / scilicet`
   - **チャット・日常リアクション**: `Intellexi.`（了解）, `Factum.`（対応済）, `Gratum!`（助かる）, `Libenter.`（喜んで）, `Nihil est.`（どういたしまして）, `Mane!`（待って）, `Euge!`（ナイス）, `Optime!`（最高）
-  - **口語リズム上限**: 日常会話・チャットは **1文12語以内・従属節1階層まで** を目安とし、書き言葉・仕様書レジスター（[AUREA_TECHNICA_APPENDIX.md](AUREA_TECHNICA_APPENDIX.md)）と明確に分離する。
+  - **口語リズム上限**: 日常会話・チャットは **1文12語以内・従属節1階層まで** を目安とし、書き言葉・仕様書レジスター（[AUREA_TECHNICA_APPENDIX.md](../AUREA_TECHNICA_APPENDIX.md)）と明確に分離する。
 
 ### 3.3 疑問・伝聞・否定・v5.1 純正DNA 4モジュール（完全保持）
 - 文末 `ne`（Yes/No）・文末 `ke`（伝聞）、関係詞 `qui/quem/cuis/cui`、**相関否定 `nec`（`neque → nec` 1音節統一・伊西葡型位置依存：動詞前は `non` 不要 `puer nec librum habet.`、動詞右外置時のみ `non son nec A, nec B`）**、否定代名詞の否定一致 `non`、直接禁止 `non + 命令`。
@@ -194,7 +194,7 @@
 
 # Aurea Technica — 知的レジスター ＆ ドキュメント運用テンプレート別冊 (`AUREA_TECHNICA_APPENDIX.md`, v5.2)
 
-本書は **Aurea Romana v5.2** の**日常ロマンス語コア**（[AUREA_SPECIFICATION.md](AUREA_SPECIFICATION.md)）の軽快さ・親しみやすさ・ロマンス連続性を一切損なわないよう、**ランク B（書き言葉・技術仕様・学術議論・開発運用テンプレート）** を独立レイヤーとして隔離定義した公式付録である。
+本書は **Aurea Romana v5.2** の**日常ロマンス語コア**（[AUREA_SPECIFICATION.md](../AUREA_SPECIFICATION.md)）の軽快さ・親しみやすさ・ロマンス連続性を一切損なわないよう、**ランク B（書き言葉・技術仕様・学術議論・開発運用テンプレート）** を独立レイヤーとして隔離定義した公式付録である。
 
 > **基本分離原則**:
 > 1. 日常会話（*Aurea Cotidiana*）では現行ロマンス談話標識14語（`allora, dunque, scusa, queso, veremente` 等）と軽動詞ファクトリーを優先する。
@@ -281,7 +281,7 @@
   - 継続状態（`in 〜`）：`In progressu`, `In examine`, `In suspenso`
   - 優先度・未達（`-ndum`）：`Urgens` (P0), `Cito` (P1), `Ordinarium` (P2), `Differendum` (Backlog), `Faciendum` (TODO), `Verificandum` (要検証)
 - **Git コミット / Changelog / PR**:
-  - Commit: `[ADD|CORR|MUT|DEL|OPT|DOC](scope): [対象-ACC] [動詞]`（SOV）
+  - Commit: `[ADD|CORR|MUT|DEL|OPT|DOC](<scope>): [対象-ACC] [動詞]`（SOV）
   - Changelog (*Tabula Mutationum*): `ADDITA` / `CORRECTA` / `DELETA`
   - PR Review: `Q.`（質問）、`EM.`（修正提案）、`NB.`（注意）、`PROBO`（承認・LGTM）
 - **欄外注記プレフィクス（Glossa Ordinaria）**:
