@@ -667,7 +667,9 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
     ],
     "ui_diphthong_closed_2": [
       "cui",
-      "huic"
+      "huic",
+      "alicui",
+      "cuilibet"
     ],
     "eu_diphthong_roots_7": [
       "europa",
@@ -723,7 +725,21 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "maria",
       "paria",
       "varia",
-      "varias"
+      "varias",
+      "filosofia",
+      "filosofiam",
+      "filosofiis",
+      "filosofiei",
+      "teoria",
+      "teoriam",
+      "energia",
+      "energiam",
+      "strategia",
+      "strategiam",
+      "analogia",
+      "analogiam",
+      "metodologia",
+      "metodologiam"
     ],
     "antepenult_lexicon": [
       "dominus",
@@ -998,9 +1014,19 @@ SSOT_AUREA_DATA: Dict[str, Any] = json.loads(r'''
       "fluminis",
       "fluminei",
       "flumini",
-      "flumines"
+      "flumines",
+      "examinei",
+      "nominem",
+      "nominis",
+      "nominei",
+      "filosoficus",
+      "filosofica",
+      "logica",
+      "logicam",
+      "comprendere",
+      "restituere"
     ],
-    "productive_bile_stress_rule": "Productive -bil(e|em|es|is|ei|i|ibus) adjectives stress the antepenult (-'V.bi.le / -'V.bi.lem / -'bi.li.bus)",
+    "productive_bile_stress_rule": "Productive -bil(e|em|es|is|ei|i|ibus) adjectives always stress the vowel immediately preceding -bi- (-'V.bi.le / -'V.bi.lem / -'V.bi.li.bus)",
     "conditional_stress_rule": "Conditional endings -ia/-ias/-iat/-iamos/-iates/-iant always stress i as hiatus [ˈi.a...]",
     "ill_ist_sandhi": {
       "before_vowel": {
@@ -4336,12 +4362,20 @@ def render_tokens_with_script(tokens: List[Token], script: str, mode: str = "AUR
     return unicodedata.normalize("NFC", " ".join(parts))
 
 
+AUREA_UI_DIPHTHONG_CLOSED: set = set(SSOT_AUREA_DATA["phonology_v7"].get("ui_diphthong_closed_2", ["cui", "huic"]))
 AUREA_EU_ROOTS_7: Tuple[str, ...] = tuple(SSOT_AUREA_DATA["phonology_v7"]["eu_diphthong_roots_7"])
 AUREA_HIATUS_EXCEPTIONS: set = set(SSOT_AUREA_DATA["phonology_v7"]["hybrid_glide_hiatus_exceptions"])
 AUREA_NON_COND_IA: set = set(SSOT_AUREA_DATA["phonology_v7"]["non_conditional_ia_nouns"])
 AUREA_ANTEPENULT_SET: set = set(SSOT_AUREA_DATA["phonology_v7"]["antepenult_lexicon"])
 AUREA_COND_RE = re.compile(r"^(?:[a-z]+(?:ar|er|ir)|[a-z]*ferr|hav|ser|fuer|star)(ia|ias|iat|iamos|iates|iant)$")
+_STRESSED_IA_NOUN_RE = re.compile(
+    r"^(?:[a-z]+(?:sof|log|graf|nom|metr|tom|pat|fob|terap|crac|iatr)"
+    r"|teor|energ|strateg|armon|harmon|iron|agon|melod|poes|fantas|terap"
+    r"|pizzer|librer|galler|bater|batter|cafeter|gelater)(ia|iam|ias|iae|iei|iis)$"
+)
+_RE_EI_HIATUS_RE = re.compile(r"^(?:re(?:in|ir|im|ig|it|id|il)|meis$|deis$)")
 AUREA_BILE_RE = re.compile(r"^[a-z]*[aeiou]bil(?:e|em|es|is|ei|i|ibus)$")
+_BILE_DAT_PL_RE = re.compile(r"^[a-z]*[aeiou]bilibus$")
 AUREA_MUTA_SET = {"p", "b", "t", "d", "k", "ɡ", "f"}
 AUREA_LIQ_SET = {"r", "l"}
 
@@ -4355,7 +4389,8 @@ def _word_to_aurea_syllables(word: str) -> Tuple[List[str], int]:
         return [word], -1
 
     m_cond = None if w in AUREA_NON_COND_IA else AUREA_COND_RE.match(w)
-    cond_i_pos = m_cond.start(1) if m_cond else -1
+    m_ia = _STRESSED_IA_NOUN_RE.match(w)
+    cond_i_pos = m_cond.start(1) if m_cond else (m_ia.start(1) if m_ia else -1)
     is_eu_diph = any(w.startswith(r) for r in AUREA_EU_ROOTS_7)
 
     # 1. Segment into (kind: "V"|"C", ipa_str, is_cond_i: bool)
@@ -4405,12 +4440,17 @@ def _word_to_aurea_syllables(word: str) -> Tuple[List[str], int]:
                 has_prev_vowel = True
                 i += 2
                 continue
-            if pair == "ui" and w not in AUREA_HIATUS_EXCEPTIONS and (not nxt2 or nxt2 not in vowels):
+            if pair == "ui" and w in AUREA_UI_DIPHTHONG_CLOSED:
                 segs.append(("V", "ui̯", False))
                 has_prev_vowel = True
                 i += 2
                 continue
-            if pair == "ei" and w not in AUREA_HIATUS_EXCEPTIONS:
+            if (
+                pair == "ei"
+                and w not in AUREA_HIATUS_EXCEPTIONS
+                and w not in ("meis", "deis")
+                and not (i == 1 and _RE_EI_HIATUS_RE.match(w))
+            ):
                 segs.append(("V", "ei̯", False))
                 has_prev_vowel = True
                 i += 2
@@ -4488,12 +4528,18 @@ def _word_to_aurea_syllables(word: str) -> Tuple[List[str], int]:
 
     syl_strs = ["".join(s) for s in syls]
 
-    # 3. Italian-style penultimo stress + productive -bil(...) & antepenult lexicon + conditional -ia stress
+    # 3. Italian-style penultimo stress + productive -bil(...) & antepenult lexicon + conditional/-ia stress
     if num_syl <= 1:
         return syl_strs, -1
     if cond_syl_idx != -1:
         stress_idx = cond_syl_idx
-    elif num_syl >= 3 and (w in AUREA_ANTEPENULT_SET or AUREA_BILE_RE.match(w)):
+    elif num_syl >= 4 and _BILE_DAT_PL_RE.match(w):
+        stress_idx = num_syl - 4
+    elif num_syl >= 3 and (
+        w in AUREA_ANTEPENULT_SET
+        or AUREA_BILE_RE.match(w)
+        or (syl_strs[-2].endswith("u") and syl_strs[-1] in ("i", "is", "it"))
+    ):
         stress_idx = num_syl - 3
     else:
         stress_idx = num_syl - 2

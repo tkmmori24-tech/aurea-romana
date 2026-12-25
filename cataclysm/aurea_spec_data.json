@@ -613,7 +613,9 @@
     ],
     "ui_diphthong_closed_2": [
       "cui",
-      "huic"
+      "huic",
+      "alicui",
+      "cuilibet"
     ],
     "eu_diphthong_roots_7": [
       "europa",
@@ -669,7 +671,21 @@
       "maria",
       "paria",
       "varia",
-      "varias"
+      "varias",
+      "filosofia",
+      "filosofiam",
+      "filosofiis",
+      "filosofiei",
+      "teoria",
+      "teoriam",
+      "energia",
+      "energiam",
+      "strategia",
+      "strategiam",
+      "analogia",
+      "analogiam",
+      "metodologia",
+      "metodologiam"
     ],
     "antepenult_lexicon": [
       "dominus",
@@ -944,9 +960,19 @@
       "fluminis",
       "fluminei",
       "flumini",
-      "flumines"
+      "flumines",
+      "examinei",
+      "nominem",
+      "nominis",
+      "nominei",
+      "filosoficus",
+      "filosofica",
+      "logica",
+      "logicam",
+      "comprendere",
+      "restituere"
     ],
-    "productive_bile_stress_rule": "Productive -bil(e|em|es|is|ei|i|ibus) adjectives stress the antepenult (-'V.bi.le / -'V.bi.lem / -'bi.li.bus)",
+    "productive_bile_stress_rule": "Productive -bil(e|em|es|is|ei|i|ibus) adjectives always stress the vowel immediately preceding -bi- (-'V.bi.le / -'V.bi.lem / -'V.bi.li.bus)",
     "conditional_stress_rule": "Conditional endings -ia/-ias/-iat/-iamos/-iates/-iant always stress i as hiatus [ˈi.a...]",
     "ill_ist_sandhi": {
       "before_vowel": {

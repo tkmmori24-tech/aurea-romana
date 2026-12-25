@@ -65,34 +65,128 @@ def _conditional_entropy_bits(mapping_counts: Dict[str, Counter]) -> float:
 
 
 # ============================================================================
-# GATE 1: KODNER (2022) TOLERANCE PRINCIPLE
+# GATE 1: KODNER (2022) TOLERANCE PRINCIPLE (HONEST SAME-GRANULARITY AUDIT)
 # ============================================================================
 
 def verify_gate1_kodner_tolerance(ssot: Dict) -> None:
     tp_spec = ssot["empirical_gates_v8"]["tolerance_principle"]
-    e_perf = len(vf.CORE_IRREG_PERF_10)
-    e_s = len(vf.UNIFIED_IRREG_S_STEMS_30)
-    assert e_perf == tp_spec["irreg_perf_closed"] == 10, f"Expected 10 irregular perfects, got {e_perf}"
-    assert e_s == tp_spec["irreg_s_stem_closed"] == 30, f"Expected 30 irregular S-stems, got {e_s}"
+    e_perf_closed = len(vf.CORE_IRREG_PERF_10)
+    e_s_closed = len(vf.UNIFIED_IRREG_S_STEMS_30)
+    assert e_perf_closed == tp_spec["irreg_perf_closed"] == 10, f"Expected 10 irregular perfects, got {e_perf_closed}"
+    assert e_s_closed == tp_spec["irreg_s_stem_closed"] == 30, f"Expected 30 irregular S-stems, got {e_s_closed}"
 
-    for _n_label, n_val in (("lexicon_462", 462), ("core_1690", 1690), ("extended_2970", 2970)):
-        theta = n_val / math.log(n_val)
-        assert e_perf < theta, f"Tolerance Principle violated for perfect at N={n_val}: {e_perf} >= {theta:.2f}"
-        assert e_s < theta, f"Tolerance Principle violated for S-stem at N={n_val}: {e_s} >= {theta:.2f}"
-        if n_val == 462:
-            assert abs(theta - tp_spec["factory_462_theta"]) < 0.15, (
-                f"SSOT factory_462_theta mismatch: computed={theta:.2f}, ssot={tp_spec['factory_462_theta']}"
-            )
-        elif n_val == 1690:
-            assert abs(theta - tp_spec["factory_1690_theta"]) < 0.25, (
-                f"SSOT factory_1690_theta mismatch: computed={theta:.2f}, ssot={tp_spec['factory_1690_theta']}"
-            )
-
+    # Verify SSOT reference theta values
     theta_462 = 462 / math.log(462)
     theta_1690 = 1690 / math.log(1690)
+    theta_2970 = 2970 / math.log(2970)
+    assert abs(theta_462 - tp_spec["factory_462_theta"]) < 0.15, (
+        f"SSOT factory_462_theta mismatch: computed={theta_462:.2f}, ssot={tp_spec['factory_462_theta']}"
+    )
+    assert abs(theta_1690 - tp_spec["factory_1690_theta"]) < 0.25, (
+        f"SSOT factory_1690_theta mismatch: computed={theta_1690:.2f}, ssot={tp_spec['factory_1690_theta']}"
+    )
+
+    # 1a. Same-granularity Level A: Base closed core-root inventory (N=20 core, N=30 extended)
+    # Honest report:
+    # - Within the 20/30 combinatoric factory roots, irregular S-stems (17/20 core, 23/30 extended)
+    #   exceed theta_20 (~6.68) / theta_30 (~8.82): they are memorized closed sets, NOT inferred productive rules.
+    # - For irregular perfects, 6 of the 10 closed irregular perfects lie in the 20/30 factory root table
+    #   (6 < theta_20=6.68 < theta_30=8.82), while all 10 global irregular perfects exceed theta_20/theta_30.
+    core20_factory = vf.AureaVerbFactory(include_extended=False)
+    ext30_factory = vf.AureaVerbFactory(include_extended=True)
+    assert len(core20_factory.verbs) == 20 and len(ext30_factory.verbs) == 30
+    theta_20 = 20 / math.log(20)
+    theta_30 = 30 / math.log(30)
+    e_perf_in_20 = sum(1 for k in core20_factory.verbs if k in vf.CORE_IRREG_PERF_10)
+    e_s_in_20 = sum(1 for k in core20_factory.verbs if k in vf.UNIFIED_IRREG_S_STEMS_30)
+    e_perf_in_30 = sum(1 for k in ext30_factory.verbs if k in vf.CORE_IRREG_PERF_10)
+    e_s_in_30 = sum(1 for k in ext30_factory.verbs if k in vf.UNIFIED_IRREG_S_STEMS_30)
+    assert e_perf_in_20 == 6 and e_s_in_20 == 17, f"Unexpected 20-core irregular counts: {(e_perf_in_20, e_s_in_20)}"
+    assert e_perf_in_30 == 6 and e_s_in_30 == 23, f"Unexpected 30-core irregular counts: {(e_perf_in_30, e_s_in_30)}"
+    assert e_perf_in_30 < theta_30 and e_perf_closed > theta_30
+    assert e_s_in_20 > theta_20 and e_s_in_30 > theta_30, (
+        "Closed base core roots must honestly classify irregular S-stems as memorized sets rather than Tolerance-passing cohorts"
+    )
+
+    # 1b. Same-granularity Level B: Empirical open-class regular verbs in SSOT & engine lexicon + unprefixed break-even
+    ssot_coinage_verbs = [
+        w for grp in ssot["tier3_coinages_40"].values() for w in grp
+        if w.endswith(("are", "ere", "ire"))
+    ]
+    engine_open_verbs = sorted({
+        info["inf"]
+        for info in ge.LEXICON.values()
+        if info.get("pos") == "V"
+        and isinstance(info.get("inf"), str)
+        and info["inf"].endswith(("are", "ere", "ire"))
+        and info["inf"] not in vf.UNIFIED_IRREG_S_STEMS_30
+        and info["inf"] not in vf.CORE_IRREG_PERF_10
+    } | set(ssot_coinage_verbs))
+    assert len(ssot_coinage_verbs) >= 5 and len(engine_open_verbs) >= 20
+    e_open_irreg = sum(
+        1 for v_inf in engine_open_verbs
+        if v_inf in vf.CORE_IRREG_PERF_10 or v_inf in vf.UNIFIED_IRREG_S_STEMS_30
+    )
+    assert e_open_irreg == 0, f"Open-class verbs leaked into irregular tables: {e_open_irreg}"
+    # Exact unprefixed base-verb lexicon sizes where even the union (closed roots + regular base verbs) passes theta_N
+    n_breakeven_perf = next(n for n in range(11, 500) if e_perf_closed < n / math.log(n))
+    n_breakeven_s = next(n for n in range(31, 500) if e_s_closed < n / math.log(n))
+    assert n_breakeven_perf == 36 and n_breakeven_s == 151, (
+        f"Unexpected Tolerance break-even sizes: perf={n_breakeven_perf}, s_stem={n_breakeven_s}"
+    )
+
+    # 1c. Same-granularity Level C: Exact 462 Lexicon Cohort (162 single + 300 Tier-S depth-2), 1,690 Core & 2,970 Extended
+    lex_md_txt = (CATACLYSM_DIR / "AUREA_V6_VERB_DERIVATION_LEXICON.md").read_text(encoding="utf-8")
+    lex_singles = re.findall(
+        r"^\|\s*\*\*`([a-z]+)`\*\*[^|]*\|\s*`([a-z]+)\s*\+\s*([a-z]+)`\s*\|",
+        lex_md_txt,
+        re.M,
+    )
+    lex_compounds = re.findall(
+        r"^\|\s*\*\*`([a-z]+)`\*\*[^|]*\|\s*`([a-z]+)\s*\+\s*([a-z]+)\s*\+\s*([a-z]+)`\s*\|",
+        lex_md_txt,
+        re.M,
+    )
+    assert len(lex_singles) == 162 and len(lex_compounds) == 300
+    cohort_462 = [core20_factory.make(p1, core, None) for _exp, p1, core in lex_singles] + [
+        core20_factory.make(p1, core, p2) for _exp, p2, p1, core in lex_compounds
+    ]
+    verbs_1690 = core20_factory.mass_generate(depths=(1, 2), tiers=("S", "A"))
+    verbs_2970 = ext30_factory.mass_generate(depths=(1, 2), tiers=("S", "A"))
+    assert len(cohort_462) == 462 and len(verbs_1690) == 1690 and len(verbs_2970) == 2970
+
+    def _derived_irreg_ratios(cohort: List[vf.GeneratedVerb]) -> tuple:
+        n_tot = len(cohort)
+        # Note: prefixed dare compounds (addere->addevi, tradere->tradevi) regularize to -evi!
+        n_irreg_perf = sum(
+            1 for gv in cohort
+            if gv.core in vf.CORE_IRREG_PERF_10 and gv.core != "dare"
+        )
+        n_irreg_s = sum(1 for gv in cohort if gv.core in vf.UNIFIED_IRREG_S_STEMS_30)
+        return n_irreg_perf, n_irreg_perf / n_tot, n_irreg_s, n_irreg_s / n_tot
+
+    ip_462, rp_462, is_462, rs_462 = _derived_irreg_ratios(cohort_462)
+    ip_1690, rp_1690, is_1690, rs_1690 = _derived_irreg_ratios(verbs_1690)
+    ip_2970, rp_2970, is_2970, rs_2970 = _derived_irreg_ratios(verbs_2970)
+    assert 0 < ip_462 < is_462 <= 462 and is_462 > theta_462
+    assert 0 < ip_1690 < is_1690 <= 1690 and ip_1690 > theta_1690 and is_1690 > theta_1690
+    assert 0 < ip_2970 < is_2970 <= 2970 and is_2970 > theta_2970
+
+    # Prefix-composition rule itself: only INNER_SPECIAL_OVERRIDES deviate from regular sandhi + root-stem inheritance
+    e_sandhi_overrides = len(vf.INNER_SPECIAL_OVERRIDES)
+    assert e_sandhi_overrides < theta_462 < theta_1690 < theta_2970, (
+        f"Prefix sandhi override count {e_sandhi_overrides} exceeded theta_462={theta_462:.2f}"
+    )
+
     print(
-        f"[PASS] Gate 1 (Kodner 2022 Tolerance Principle): "
-        f"e_perf={e_perf}, e_S={e_s} << theta_462={theta_462:.2f} << theta_1690={theta_1690:.2f} (100% productive)."
+        f"[PASS] Gate 1 (Kodner 2022 Honest Same-Granularity Audit): "
+        f"closed memorized roots (20-core e_perf={e_perf_in_20}<theta_20={theta_20:.2f}, e_S={e_s_in_20}>theta_20; "
+        f"30-core e_perf={e_perf_in_30}<theta_30={theta_30:.2f} [global={e_perf_closed}], e_S={e_s_in_30}>theta_30 [global={e_s_closed}]); "
+        f"empirical open-class verbs e_irreg={e_open_irreg}/{len(engine_open_verbs)} (base break-even N>={n_breakeven_perf}/{n_breakeven_s}); "
+        f"prefix-expanded root-inherited ratios 462={ip_462}/462 ({rp_462:.1%}) & {is_462}/462 ({rs_462:.1%}), "
+        f"1690={ip_1690}/1690 ({rp_1690:.1%}) & {is_1690}/1690 ({rs_1690:.1%}), "
+        f"2970={ip_2970}/2970 ({rp_2970:.1%}) & {is_2970}/2970 ({rs_2970:.1%}); "
+        f"sandhi overrides={e_sandhi_overrides} << theta_462={theta_462:.2f}."
     )
 
 
@@ -107,29 +201,68 @@ def verify_gate2_derivational_entropy_and_premove(ssot: Dict) -> None:
 
     or_counts: Dict[str, Counter] = defaultdict(Counter)
     io_counts: Dict[str, Counter] = defaultdict(Counter)
-    bile_counts: Dict[str, Counter] = defaultdict(Counter)
+    pstem_bile_counts: Dict[tuple, Counter] = defaultdict(Counter)
+    premove_sstem_bile_counts: Dict[str, Counter] = defaultdict(Counter)
+    lexicalized_vis_count = 0
 
     for gv in all_verbs:
         s_stem = gv.pp_stem
         d_or = gv.derivations["noun_agent_M"]
         d_io = gv.derivations["noun_action_F"]
         d_bile = gv.derivations["adj_potential_B"]
-        # Check deterministic affixation rule relative to S-stem
-        or_suffix = d_or[len(s_stem):] if d_or.startswith(s_stem) else "IRREG"
-        io_suffix = d_io[len(s_stem):] if d_io.startswith(s_stem) else "IRREG"
-        or_counts[s_stem][or_suffix] += 1
-        io_counts[s_stem][io_suffix] += 1
+
+        # Strict affixation checks relative to S-stem (NO dummy fallback bucket!)
+        assert d_or.startswith(s_stem), f"Agent noun {d_or!r} does not start with S-stem {s_stem!r} on {gv.verb}"
+        assert d_io.startswith(s_stem), f"Action noun {d_io!r} does not start with S-stem {s_stem!r} on {gv.verb}"
+        or_counts[s_stem][d_or[len(s_stem):]] += 1
+        io_counts[s_stem][d_io[len(s_stem):]] += 1
 
         if d_bile != "—":
-            bile_suffix = d_bile[len(s_stem):] if d_bile.startswith(s_stem) else "IRREG"
-            bile_counts[s_stem][bile_suffix] += 1
+            if gv.core in vf.INTRANSITIVE_CORES_5:
+                # Domain 2B: PREMOVE transitivized motion compounds derive -bile from unified S-stem + -ibile
+                assert gv.premove.get("valency_class") == "transitive_via_preverb", (
+                    f"Intransitive compound {gv.verb} has -bile={d_bile!r} without PREMOVE transitivization"
+                )
+                assert d_bile.startswith(s_stem), (
+                    f"PREMOVE -bile {d_bile!r} does not start with S-stem {s_stem!r} on {gv.verb}"
+                )
+                premove_sstem_bile_counts[s_stem][d_bile[len(s_stem):]] += 1
+            elif gv.core == "videre":
+                # Explicit lexicalized stem: videre -> visibile (pref + vis + ibile)
+                lex_p_stem = s_stem  # pref + "vis"
+                assert d_bile.startswith(lex_p_stem), (
+                    f"Lexicalized videre compound {gv.verb} failed vis- stem rule: {d_bile!r}"
+                )
+                pstem_bile_counts[(lex_p_stem, "LEX_VIS")][d_bile[len(lex_p_stem):]] += 1
+                lexicalized_vis_count += 1
+            else:
+                # Domain 2A: General transitive verbs derive -bile from P-stem + (-abile if conj 1 else -ibile)
+                p_stem = gv.verb[:-2] if gv.verb.endswith("ferre") else gv.verb[:-3]
+                conj_rule = "CONJ1_ARE" if gv.conj == "1" else "NON_CONJ1"
+                assert d_bile.startswith(p_stem), (
+                    f"General transitive -bile {d_bile!r} does not start with P-stem {p_stem!r} on {gv.verb}"
+                )
+                suf = d_bile[len(p_stem):]
+                expected_suf = "abile" if conj_rule == "CONJ1_ARE" else "ibile"
+                assert suf == expected_suf, f"Unexpected P-stem -bile suffix on {gv.verb}: got {suf!r}, exp {expected_suf!r}"
+                pstem_bile_counts[(p_stem, conj_rule)][suf] += 1
+
+    # Account explicitly for standalone lexicalized base adjectives videre -> visibile and stare -> stabile
+    analyzer = ama.AureaMorphAnalyzer()
+    for lex_adj in ("visibile", "stabile"):
+        tok_lex = analyzer.analyze_token(lex_adj)
+        assert (tok_lex.lemma, tok_lex.pos) == (lex_adj, "ADJ"), f"Lexicalized -bile adjective missing: {tok_lex}"
+    pstem_bile_counts[("st", "LEX_STA")]["abile"] += 1
+    assert lexicalized_vis_count > 0 and len(premove_sstem_bile_counts) > 0
 
     h_or = _conditional_entropy_bits(or_counts)
     h_io = _conditional_entropy_bits(io_counts)
-    h_bile = _conditional_entropy_bits(bile_counts)
+    h_bile_pstem = _conditional_entropy_bits(pstem_bile_counts)
+    h_bile_premove = _conditional_entropy_bits(premove_sstem_bile_counts)
     assert h_or == 0.0, f"Non-zero entropy H(-or | S-stem) = {h_or:.6f}"
     assert h_io == 0.0, f"Non-zero entropy H(-io | S-stem) = {h_io:.6f}"
-    assert h_bile == 0.0, f"Non-zero entropy H(-bile | S-stem, eligible) = {h_bile:.6f}"
+    assert h_bile_pstem == 0.0, f"Non-zero entropy H(-bile | P-stem, conj_rule) = {h_bile_pstem:.6f}"
+    assert h_bile_premove == 0.0, f"Non-zero entropy H(-bile | S-stem, PREMOVE) = {h_bile_premove:.6f}"
 
     # Verify 0 fictional WFL -bile on pure intransitive base verbs & un-transitivized compounds
     for base_v in vf.INTRANSITIVE_CORES_5:
@@ -179,8 +312,10 @@ def verify_gate2_derivational_entropy_and_premove(ssot: Dict) -> None:
 
     print(
         f"[PASS] Gate 2 (Pellegrini 2026 & Farina PREMOVE 2026): "
-        f"H(-or/-io/-bile | S-stem) = {h_or:.3f}/{h_io:.3f}/{h_bile:.3f} bits across {len(all_verbs):,} verbs; "
-        f"0 fictional WFL -bile; 8/8 PREMOVE transitivized compounds unlocked."
+        f"H(-or/-io | S-stem) = {h_or:.3f}/{h_io:.3f} bits; "
+        f"H(-bile | P-stem, conj_rule) = {h_bile_pstem:.3f} bits (incl. lexicalized videre->visibile, stare->stabile); "
+        f"H(-bile | S-stem, PREMOVE) = {h_bile_premove:.3f} bits across {len(all_verbs):,} verbs; "
+        f"0 fictional WFL -bile; 8/8 PREMOVE transitivized bases unlocked."
     )
 
 
@@ -212,9 +347,50 @@ def verify_gate3_plan_a_zero_collision_and_metasyncretism(ssot: Dict) -> None:
     assert dat_sg_by_cls["nouns_24_paradigm.decl3_mf"] == "ei"
     assert dat_sg_by_cls["nouns_24_paradigm.decl2_m"] == "o"
 
+    # Synthesize all 8 cells on real representative lemmas and assert 8/8 intra-paradigm distinctness
+    rep_nouns = (
+        ("puella", "1F", None),
+        ("silva", "1F", None),
+        ("filia", "1F", None),
+        ("servus", "2M", None),
+        ("liber", "2M", None),
+        ("tempus", "2M", None),
+        ("filius", "2M", None),
+        ("rex", "3MF", "reg"),
+        ("miles", "3MF", "milit"),
+    )
+    rep_adjs = (
+        ("bonus", "A_M"),
+        ("bona", "A_F"),
+        ("forte", "B"),
+    )
+    synthesized: Dict[str, Dict[str, str]] = {}
+    for lem, decl, st in rep_nouns:
+        p = ama.inflect_noun(lem, decl, stem=st)
+        assert len(p) == 8 and len(set(p.values())) == 8, (
+            f"Intra-paradigm collision on {lem} ({decl}): {p}"
+        )
+        synthesized[lem] = p
+    for lem, acls in rep_adjs:
+        p = ama.inflect_adjective(lem, acls)
+        assert len(p) == 8 and len(set(p.values())) == 8, (
+            f"Intra-paradigm collision on {lem} ({acls}): {p}"
+        )
+        synthesized[lem] = p
+
+    # Explicit cross-lemma overlap check on shared-stem 1F/2M pair (filia / filius)
+    filia_forms = set(synthesized["filia"].values())
+    filius_forms = set(synthesized["filius"].values())
+    cross_overlap = filia_forms & filius_forms
+    assert cross_overlap == {"filiis", "filiibus"}, (
+        f"Unexpected cross-lemma overlap between filia (1F) and filius (2M): {cross_overlap}"
+    )
+
     print(
         "[PASS] Gate 3 (Storme / Ainsworth / LRFG Plan-A 24-Cell): "
-        "0/24 intra-declension collisions; cross-declension metasyncretism GEN.SG=-is, DAT.PL=-ibus, 1F/3MF DAT.SG=-ei verified."
+        "8/8 intra-paradigm distinctness verified across 12 representative lemmas "
+        "(puella, silva, filia, servus, liber, tempus, filius, rex, miles, bonus, bona, forte); "
+        "intentional cross-lemma metasyncretism filia/filius shares only GEN.SG=filiis & DAT.PL=filiibus."
     )
 
 
@@ -259,7 +435,7 @@ def verify_gate4_empirical_syntax_and_domain_integrity(ssot: Dict) -> None:
     discontinuous_count = 0
     analyzer = ama.AureaMorphAnalyzer()
     for b in ge.ALL_BENCHMARKS:
-        target = b.get("aurea_v8_ga") or b["aurea_v7_ga"]
+        target = b.get("aurea_v9_ga") or b.get("aurea_v8_ga") or b["aurea_v7_ga"]
         toks = ge.tokenize_latin(target)
         # Check within each clause that no attributive ACC adjective is separated from its ACC noun by a NOM subject or finite V
         for cl, _sep in ge.split_aurea_clauses(toks):
@@ -275,7 +451,7 @@ def verify_gate4_empirical_syntax_and_domain_integrity(ssot: Dict) -> None:
     # 4f. 750-core vocabulary readability profile & Uban (2026) Romance stability anchors
     unique_lemmas: Set[str] = set()
     for b in ge.ALL_BENCHMARKS:
-        target = b.get("aurea_v8_ga") or b["aurea_v7_ga"]
+        target = b.get("aurea_v9_ga") or b.get("aurea_v8_ga") or b["aurea_v7_ga"]
         for tok in analyzer.analyze_sentence(target):
             unique_lemmas.add(tok.lemma.lower())
     assert len(unique_lemmas) <= 750, f"110-benchmark vocabulary exceeded 750-core ceiling: {len(unique_lemmas)}"
@@ -300,7 +476,7 @@ def verify_gate5_gf_and_backoff_analyzer() -> None:
     total_tokens = 0
     unresolved = 0
     for b in ge.ALL_BENCHMARKS:
-        target = b.get("aurea_v8_ga") or b["aurea_v7_ga"]
+        target = b.get("aurea_v9_ga") or b.get("aurea_v8_ga") or b["aurea_v7_ga"]
         rows = analyzer.analyze_sentence(target)
         assert rows, f"Empty analysis for #{b['id']}: {target!r}"
         for row in rows:
@@ -388,15 +564,163 @@ def verify_gate5_gf_and_backoff_analyzer() -> None:
             f"BUG-4 / SSOT regression on {tok!r}: got {at}"
         )
 
+    # 5c. 45+ Explicit Gold (lemma, pos, features, resolved_role) Assertions (Wave 0 P0 13-bug suite)
+    def _assert_sent_gold(sentence: str, expected_by_surface: Dict[str, tuple]) -> int:
+        parsed = {t.surface: t for t in analyzer.analyze_sentence(sentence)}
+        checked = 0
+        for surf, exp4 in expected_by_surface.items():
+            assert surf in parsed, f"Surface {surf!r} missing from {sentence!r}"
+            t = parsed[surf]
+            got4 = (t.lemma, t.pos, t.features, t.resolved_role)
+            assert got4 == exp4, f"Gold mismatch on {surf!r} in {sentence!r}: got={got4}, exp={exp4}"
+            checked += 1
+        return checked
+
+    gold_count = 0
+    # Bug 1, 5, 6, 7: 2M 8 nouns (#01 librum, #62 tempum, #71 frigum), bare 30 cores (#08 cadit, #15 currit),
+    # 1F -ei (#09 silvei -> silva), comma reset, and PP+O NP boundary (#110 aquam -> OBJ:ACC.SG)
+    gold_count += _assert_sent_gold("Puer librum legit.", {
+        "Puer": ("puer", "N", "NOM.SG", "SUBJ/PRED:NOM.SG"),
+        "librum": ("liber", "N", "ACC.SG", "OBJ:ACC.SG"),
+        "legit": ("legere", "V", "PRS.3SG", "V:PRS.3SG"),
+    })
+    gold_count += _assert_sent_gold("Folius cadit et folii cadunt.", {
+        "cadit": ("cadere", "V", "PRS.3SG", "V:PRS.3SG"),
+        "cadunt": ("cadere", "V", "PRS.3PL", "V:PRS.3PL"),
+    })
+    gold_count += _assert_sent_gold("In silvei pluit.", {
+        "In": ("in", "PREP", "SPATIAL_DUAL(DAT/ACC)", "PREP:SPATIAL"),
+        "silvei": ("silva", "N", "DAT.SG", "PP_STATIC:DAT.SG"),
+        "pluit": ("pluere", "V", "PRS.3SG", "V:PRS.3SG"),
+    })
+    gold_count += _assert_sent_gold("Puer celeremente currit.", {
+        "currit": ("currere", "V", "PRS.3SG", "V:PRS.3SG"),
+    })
+    gold_count += _assert_sent_gold("Si el tempum habitu hava, ventu haviat.", {
+        "tempum": ("tempus", "N", "ACC.SG", "OBJ:ACC.SG"),
+    })
+    gold_count += _assert_sent_gold("Hodie frigum sentio, et dormire volo.", {
+        "frigum": ("frigus", "N", "ACC.SG", "OBJ:ACC.SG"),
+        "sentio": ("sentire", "V", "PRS.1SG", "V:PRS.1SG"),
+    })
+    gold_count += _assert_sent_gold("Bonis regis filius cum manum frigidum aquam bibit.", {
+        "manum": ("manus", "N", "ACC.SG", "PP_COMP:ACC.SG"),
+        "frigidum": ("frigidus", "ADJ", "ACC.SG", "PP_COMP:ACC.SG"),
+        "aquam": ("aqua", "N", "ACC.SG", "OBJ:ACC.SG"),
+        "bibit": ("bibere", "V", "PRS.3SG", "V:PRS.3SG"),
+    })
+    gold_count += _assert_sent_gold("Cum amicum, librum legevi.", {
+        "amicum": ("amicus", "N", "ACC.SG", "PP_COMP:ACC.SG"),
+        "librum": ("liber", "N", "ACC.SG", "OBJ:ACC.SG"),
+        "legevi": ("legere", "V", "PERF.1SG", "V:PERF.1SG"),
+    })
+    gold_count += _assert_sent_gold("Multos instrumentos habemos, per exemplum Pythonem, SQL-em, et cetera.", {
+        "exemplum": ("exemplus", "N", "ACC.SG", "PP_COMP:ACC.SG"),
+        "Pythonem": ("Python", "PROPER", "ACC.SG", "PROPER:ACC.SG"),
+        "SQL-em": ("SQL", "PROPER", "ACC.SG", "PROPER:ACC.SG"),
+    })
+
+    # Bug 6: Consonant-final -on proper nouns (Washingtonem, Londonem, Canonem) vs _O_FINAL_PROPER_BASES (Tokyonem)
+    gold_count += _assert_sent_gold("In Tokyonei Washingtonem, Londonem et Canonem visitavi.", {
+        "Tokyonei": ("Tokyo", "PROPER", "DAT.SG", "PP_STATIC:DAT.SG"),
+        "Washingtonem": ("Washington", "PROPER", "ACC.SG", "PROPER:ACC.SG"),
+        "Londonem": ("London", "PROPER", "ACC.SG", "PROPER:ACC.SG"),
+        "Canonem": ("Canon", "PROPER", "ACC.SG", "PROPER:ACC.SG"),
+    })
+
+    # Bug 4: Compound cardinal numerals before proper-noun precheck
+    gold_count += _assert_sent_gold("Triginta-quinque militi et viginti-tres pueri decem-un libros habent.", {
+        "Triginta-quinque": ("triginta-quinque", "NUM", "INVAR", "NUM:INVAR"),
+        "viginti-tres": ("viginti-tres", "NUM", "INVAR", "NUM:INVAR"),
+        "decem-un": ("decem-un", "NUM", "INVAR", "NUM:INVAR"),
+    })
+
+    # Bug 3: All 6 §2.2 extra adverbs + ferre paradigm + 10 irregular perfect 2sg/2pl + edere/discere + bare cores
+    gold_count += _assert_sent_gold("Saepe etiam adhuc paene tunc ubique panem edo et Pythonem disco.", {
+        "Saepe": ("saepe", "ADV", "INVAR", "ADV:INVAR"),
+        "etiam": ("etiam", "ADV", "INVAR", "ADV:INVAR"),
+        "adhuc": ("adhuc", "ADV", "INVAR", "ADV:INVAR"),
+        "paene": ("paene", "ADV", "INVAR", "ADV:INVAR"),
+        "tunc": ("tunc", "ADV", "INVAR", "ADV:INVAR"),
+        "ubique": ("ubique", "ADV", "INVAR", "ADV:INVAR"),
+        "panem": ("panis", "N", "ACC.SG", "OBJ:ACC.SG"),
+        "edo": ("edere", "V", "PRS.1SG", "V:PRS.1SG"),
+        "Pythonem": ("Python", "PROPER", "ACC.SG", "PROPER:ACC.SG"),
+        "disco": ("discere", "V", "PRS.1SG", "V:PRS.1SG"),
+    })
+    gold_count += _assert_sent_gold(
+        "Fero, fers, fert, feremos, feretes, ferunt; ferebat; tuli, tulis, tulit; ferre ferria, ferriat; fere, latu ho!",
+        {
+            "Fero": ("ferre", "V", "PRS.1SG", "V:PRS.1SG"),
+            "fers": ("ferre", "V", "PRS.2SG", "V:PRS.2SG"),
+            "fert": ("ferre", "V", "PRS.3SG", "V:PRS.3SG"),
+            "feremos": ("ferre", "V", "PRS.1PL", "V:PRS.1PL"),
+            "feretes": ("ferre", "V", "PRS.2PL", "V:PRS.2PL"),
+            "ferunt": ("ferre", "V", "PRS.3PL", "V:PRS.3PL"),
+            "ferebat": ("ferre", "V", "IMPF.3SG", "V:IMPF.3SG"),
+            "tuli": ("ferre", "V", "PERF.1SG", "V:PERF.1SG"),
+            "tulis": ("ferre", "V", "PERF.2SG", "V:PERF.2SG"),
+            "tulit": ("ferre", "V", "PERF.3SG", "V:PERF.3SG"),
+            "ferre": ("ferre", "V", "INF", "V:INF"),
+            "ferria": ("ferre", "V", "COND.1SG", "V:COND.1SG"),
+            "ferriat": ("ferre", "V", "COND.3SG", "V:COND.3SG"),
+            "fere": ("ferre", "V", "IMP.2SG", "V:IMP.2SG"),
+            "latu": ("ferre", "V", "PP.FIXED", "V:PP.FIXED"),
+        },
+    )
+    for p2sg, p2pl, plem, ppos in (
+        ("fecis", "fecites", "facere", "V"),
+        ("dixis", "dixites", "dicere", "V"),
+        ("habuis", "habuites", "habere", "V"),
+        ("stetis", "stetites", "stare", "V"),
+        ("tulis", "tulites", "ferre", "V"),
+        ("voluis", "voluites", "volere", "V"),
+        ("vicis", "vicites", "vincere", "V"),
+        ("fuis", "fuites", "esse", "AUX"),
+        ("dedis", "dedites", "dare", "V"),
+        ("vidis", "vidites", "videre", "V"),
+    ):
+        gold_count += _assert_sent_gold(f"{p2sg}; {p2pl}.", {
+            p2sg: (plem, ppos, "PERF.2SG", f"{ppos}:PERF.2SG"),
+            p2pl: (plem, ppos, "PERF.2PL", f"{ppos}:PERF.2PL"),
+        })
+    gold_count += _assert_sent_gold("Rex vocem et cordem agit.", {
+        "vocem": ("vox", "N", "ACC.SG", "OBJ:ACC.SG"),
+        "cordem": ("cor", "N", "ACC.SG", "OBJ:ACC.SG"),
+        "agit": ("agere", "V", "PRS.3SG", "V:PRS.3SG"),
+    })
+
+    # Bug 2: Personal genitives mei/tui/sui/nostri/vostri primary PRON + POSS M.NOM.PL in alt_analyses + no *nostrus/*vostrus
+    for p_form, p_lem, p_feat, poss_lem in (
+        ("mei", "ego", "GEN.SG", "meus"),
+        ("tui", "tu", "GEN.SG", "tuus"),
+        ("sui", "se", "REFL.GEN", "suus"),
+        ("nostri", "nos", "GEN.PL", "noster"),
+        ("vostri", "vos", "GEN.PL", "voster"),
+    ):
+        tok_p = analyzer.analyze_token(p_form)
+        assert (tok_p.lemma, tok_p.pos, tok_p.features) == (p_lem, "PRON", p_feat), (
+            f"Primary PRON analysis lost on {p_form}: {tok_p}"
+        )
+        assert (poss_lem, "POSS", "M.NOM.PL") in tok_p.alt_analyses, (
+            f"Secondary POSS:M.NOM.PL missing from alt_analyses on {p_form}: {tok_p.alt_analyses}"
+        )
+        gold_count += 1
+    assert "nostrus" not in analyzer.closed_lex and "vostrus" not in analyzer.closed_lex
+    assert analyzer.analyze_token("noster").features == "M.NOM.SG"
+    assert analyzer.analyze_token("voster").features == "M.NOM.SG"
+    assert gold_count >= 30
+
     print(
         f"[PASS] Gate 5 (GF Smart-Paradigm & Backoff Morph Analyzer): "
-        f"110/110 benchmarks ({total_tokens} tokens) 100% LR(1) resolved + bidirectional synthesis round-trip verified."
+        f"110/110 benchmarks ({total_tokens} tokens) 100% LR(1) resolved + "
+        f"{gold_count} explicit gold morph/role assertions + bidirectional synthesis verified."
     )
 
 
 def main() -> int:
     ssot = json.loads((CATACLYSM_DIR / "aurea_spec_data.json").read_text(encoding="utf-8"))
-    assert ssot["version"] == "8.0.0-GA-EmpiricalFoundations", f"Unexpected SSOT version: {ssot['version']}"
+    assert ssot["version"].startswith(("8.0.0", "9.0.0")), f"Unexpected SSOT version: {ssot['version']}"
     verify_gate1_kodner_tolerance(ssot)
     verify_gate2_derivational_entropy_and_premove(ssot)
     verify_gate3_plan_a_zero_collision_and_metasyncretism(ssot)

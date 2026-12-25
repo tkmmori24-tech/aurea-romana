@@ -130,8 +130,27 @@ def verify_orthography_and_g2p() -> None:
         ("referria", "re.fer.ˈri.a"),
         ("transitibilem", "tran.si.ˈti.bi.lem"),
         ("inventibilem", "in.ven.ˈti.bi.lem"),
-        ("transitibilibus", "tran.si.ti.ˈbi.li.bus"),
+        ("transitibilibus", "tran.si.ˈti.bi.li.bus"),
         ("fluminem", "ˈflu.mi.nem"),
+        # Wave 0 P0 G2P fixes (ui closed-set inversion, re+i/meis hiatus, -bilibus stress, Greek/-eria -ia, antepenult)
+        ("cui", "kui̯"),
+        ("huic", "hui̯k"),
+        ("alicui", "ˈa.li.kui̯"),
+        ("cuilibet", "ˈkui̯.li.bet"),
+        ("habui", "ˈha.bu.i"),
+        ("volui", "ˈvo.lu.i"),
+        ("reinvenire", "re.in.ve.ˈni.re"),
+        ("reilluminare", "re.il.lu.mi.ˈna.re"),
+        ("meis", "ˈme.is"),
+        ("stabilibus", "ˈsta.bi.li.bus"),
+        ("nominem", "ˈno.mi.nem"),
+        ("filosofia", "fi.lo.so.ˈfi.a"),
+        ("teoria", "te.o.ˈri.a"),
+        ("energia", "e.ner.ˈɡi.a"),
+        ("pizzeria", "piz.ze.ˈri.a"),
+        ("libreria", "li.bre.ˈri.a"),
+        ("galleria", "ɡal.le.ˈri.a"),
+        ("examinei", "ek.ˈsa.mi.nei̯"),
     ]
     for word, expected_ipa in exact_g2p_cases:
         got = ge.word_to_aurea_ipa(word)

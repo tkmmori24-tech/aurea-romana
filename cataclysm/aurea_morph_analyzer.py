@@ -47,6 +47,11 @@ _STRIP_HYPH_CASE_RE = re.compile(r"-(em|is|ei)$")
 _PROPER_HYPH_RE = re.compile(r"^([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)-(em|is|ei)$")
 _TOKEN_PUNCT_RE = re.compile(r"^([A-Za-z0-9-]+)([^A-Za-z0-9-]*)$")
 _NUM_LITERAL_RE = re.compile(r"^\d+(?:-\d+)*$")
+_COMPOUND_NUM_RE = re.compile(
+    r"^(?:decem|viginti|triginta|quadraginta|quinquaginta|sexaginta|septuaginta|octoginta|nonaginta)"
+    r"-(?:un|du|tres|quattuor|quinque|sex|septem|octo|novem)$",
+    re.IGNORECASE,
+)
 
 _REGULAR_2L_VERBS: Set[str] = {
     "habere", "debere", "timere", "manere", "valere", "sedere",
@@ -54,13 +59,38 @@ _REGULAR_2L_VERBS: Set[str] = {
     "videre", "tenere", "movere",
 }
 
+_KNOWN_4TH_CONJ_STEMS: Set[str] = {
+    "dorm", "sent", "aud", "fin", "part", "serv", "vest",
+    "nutr", "mun", "pun", "custod", "nesc", "obed", "aper", "ven", "sc",
+}
+
 _A_FINAL_PROPER_STEMS: Set[str] = {"tanak", "osak", "rom"}
+_O_FINAL_PROPER_BASES: Set[str] = {
+    "tokyo", "sato", "kyoto", "sapporo", "nagano", "hiro", "taro",
+    "jiro", "euro", "cairo", "chicago", "toronto", "sanfrancisco",
+}
+_KNOWN_PROPER_BASES: Set[str] = {
+    "washington", "python", "london", "canon", "boston", "berlin",
+    "paris", "madrid", "dublin", "lisbon", "newton", "clinton", "amazon",
+    "shinjuku",
+}
 _KNOWN_PROPER_SURFACES: Set[str] = {
     "sato", "satonem", "satonis", "satonei",
     "osaka", "osakam", "osakis", "osakei",
     "shinjuku", "euro",
     "roma", "romam", "romei", "romis",
 }
+
+_DECL3_DEFAULT_STEMS: Dict[str, str] = {
+    "rex": "reg", "pax": "pac", "lex": "leg", "nox": "noct", "vox": "voc",
+    "lux": "luc", "cor": "cord", "urbs": "urb", "miles": "milit",
+    "homo": "homin", "pater": "patr", "mater": "matr", "frater": "fratr",
+    "soror": "soror", "nomen": "nomin", "flumen": "flumin", "examen": "examin",
+    "civis": "civ", "dies": "di", "res": "r", "interrete": "interret",
+    "solutio": "solution", "statio": "station", "veritas": "veritat",
+    "caro": "carn", "panis": "pan", "avis": "av", "ovis": "ov", "hostis": "host",
+}
+_DECL2_PERSONAL_FEM_PAIRS: Set[str] = {"fili", "amic", "serv", "domin"}
 
 _VERB_RULES: Tuple[Tuple[str, str, str], ...] = (
     # Conditional
@@ -164,7 +194,16 @@ def inflect_noun(lemma: str, decl: str, stem: Optional[str] = None) -> Dict[str,
             st = lo
         tbl = ssot["nouns_24_paradigm"]["decl2_m"]
     elif decl == "3MF":
-        st = stem or (lo[:-2] if lo.endswith("is") else lo)
+        if stem:
+            st = stem
+        elif lo in _DECL3_DEFAULT_STEMS:
+            st = _DECL3_DEFAULT_STEMS[lo]
+        elif lo.endswith("io") and len(lo) > 3:
+            st = lo + "n"
+        elif lo.endswith("is"):
+            st = lo[:-2]
+        else:
+            st = lo
         tbl = ssot["nouns_24_paradigm"]["decl3_mf"]
     else:
         raise ValueError(f"Unsupported declension {decl!r}; expected '1F', '2M', or '3MF'")
@@ -186,22 +225,26 @@ def inflect_adjective(lemma: str, adj_class: str, stem: Optional[str] = None) ->
     """Synthesize all 8 zero-collision cells for an adjective (adj_class in {'A_M','A_F','B'})."""
     ssot = _load_ssot()
     lo = lemma.lower()
+    er_poss = {"noster": "nostr", "voster": "vostr"}
     if adj_class == "A_M":
-        st = stem or (lo[:-2] if lo.endswith("us") else lo)
+        st = stem or er_poss.get(lo) or (lo[:-2] if lo.endswith("us") else lo)
         tbl = ssot["adjectives_2class"]["class_a_m"]
     elif adj_class == "A_F":
-        st = stem or (lo[:-1] if lo.endswith("a") else (lo[:-2] if lo.endswith("us") else lo))
+        st = stem or er_poss.get(lo) or (lo[:-1] if lo.endswith("a") else (lo[:-2] if lo.endswith("us") else lo))
         tbl = ssot["adjectives_2class"]["class_a_f"]
     elif adj_class == "B":
         st = stem or (lo[:-1] if lo.endswith("e") else lo)
         tbl = ssot["adjectives_2class"]["class_b_mf"]
     else:
         raise ValueError(f"Unsupported adjective class {adj_class!r}; expected 'A_M', 'A_F', or 'B'")
-    return {
+    out = {
         f"{c.upper()}.{n.upper()}": st + tbl[n][c]
         for n in ("sg", "pl")
         for c in ("nom", "acc", "gen", "dat")
     }
+    if adj_class == "A_M" and lo in er_poss:
+        out["NOM.SG"] = lo
+    return out
 
 
 def _is_acronym_or_mixed(surface: str) -> bool:
@@ -340,6 +383,7 @@ class _LazyFactoryResolver:
     def __init__(self) -> None:
         self.factory = vf.AureaVerbFactory(include_extended=True)
         self.core_smart: Dict[str, Dict[str, Any]] = {}
+        self.core_form_map: Dict[str, Tuple[str, str, str, List[str]]] = {}
         self.core_tail_map: Dict[str, Set[str]] = {}
         self.core_inf_tail_map: Dict[str, Set[str]] = {}
         self.special_form_map: Dict[str, List[Tuple[str, str]]] = {}
@@ -376,7 +420,7 @@ class _LazyFactoryResolver:
         return out
 
     def _build_compact_tables(self) -> None:
-        # 1. Index 30 core verbs (for smart synthesis + prefixed-root reverse tail lookup)
+        # 1. Index 30 core verbs (depth=0 bare forms + smart synthesis + prefixed-root reverse tail lookup)
         for core_name, c in self.factory.verbs.items():
             pres, impf, perf, cond, impv, ger, pp_fixed, derivs = vf.conjugate_v6(
                 c.infinitive, c.stem, c.perf_1sg, c.pp_stem, c.deriv_tio_stem, c.conj, c
@@ -401,6 +445,39 @@ class _LazyFactoryResolver:
                 },
                 "derivations": dict(derivs),
             }
+            # Depth=0 bare 30 core conjugated forms & derivations
+            self.core_form_map.setdefault(c.infinitive, (c.infinitive, "V", "INF", [c.infinitive]))
+            self.core_form_map.setdefault(ger, (c.infinitive, "V", "GER", [ger[:-3], "ndo"]))
+            self.core_form_map.setdefault(pp_fixed, (c.infinitive, "V", "PP.FIXED", [c.pp_stem, "u"]))
+            for t_tag, tbl in (
+                ("PRS", pres),
+                ("IMPF", impf),
+                ("PERF", perf),
+                ("COND", cond),
+                ("IMP", impv),
+            ):
+                for p_key, form in tbl.items():
+                    self.core_form_map.setdefault(form, (c.infinitive, "V", f"{t_tag}.{p_key.upper()}", [form]))
+            act_n = derivs["noun_action_F"]
+            agt_n = derivs["noun_agent_M"]
+            pot_a = derivs["adj_potential_B"]
+            part_p = derivs["part_pres_B"]
+            self.core_form_map.setdefault(act_n, (act_n, "N", "NOM.SG", [c.deriv_tio_stem, "io"]))
+            self.core_form_map.setdefault(agt_n, (agt_n, "N", "NOM.SG", [c.deriv_tio_stem, "or"]))
+            self.core_form_map.setdefault(part_p, (part_p, "ADJ", "B.NOM.SG", [part_p[:-3], "nte"]))
+            if pot_a != "—":
+                b_suf = pot_a[-5:] if pot_a.endswith(("abile", "ibile")) else "bile"
+                self.core_form_map.setdefault(pot_a, (pot_a, "ADJ", "B.NOM.SG", [pot_a[: -len(b_suf)], b_suf]))
+            if not c.intransitive:
+                for pp_form, ft in (
+                    (c.pp_stem + "us", "PP.M.NOM.SG"),
+                    (c.pp_stem + "a", "PP.F.NOM.SG"),
+                    (c.pp_stem + "um", "PP.M.ACC.SG"),
+                    (c.pp_stem + "am", "PP.F.ACC.SG"),
+                ):
+                    self.core_form_map.setdefault(
+                        pp_form, (c.infinitive, "V", ft, [c.pp_stem, pp_form[len(c.pp_stem):]])
+                    )
             # Prefixed-root forms (used when p1+core does NOT hit INNER_SPECIAL_OVERRIDES)
             base_inf = c.prefixed_inf or c.infinitive
             base_stem = c.prefixed_stem or c.stem
@@ -498,6 +575,8 @@ class _LazyFactoryResolver:
         return cands
 
     def lookup_form(self, lo: str) -> Optional[Tuple[str, str, str, List[str]]]:
+        if lo in self.core_form_map:
+            return self.core_form_map[lo]
         hit = self._form_lookup_cache.get(lo, _MISS)
         if hit is not _MISS:
             return hit
@@ -676,6 +755,66 @@ class MorphAnalysis:
     tier: str                # T1_CLOSED | T2_PROPER | T3_VERB_FACTORY | T3_VERB_RULE | T3_ADV | T4_PLAN_A
     resolved_role: str = ""  # Filled by LR(1) clause resolver
     punct: str = ""
+    alt_analyses: List[Tuple[str, str, str]] = field(default_factory=list)
+
+
+def _perf6(perf_1sg: str) -> List[Tuple[str, str]]:
+    """Build all 6 synthetic perfect person-number cells from a 1sg form ending in -i."""
+    base = perf_1sg[:-1]
+    return [
+        (base + "i", "PERF.1SG"),
+        (base + "is", "PERF.2SG"),
+        (base + "it", "PERF.3SG"),
+        (base + "imos", "PERF.1PL"),
+        (base + "ites", "PERF.2PL"),
+        (base + "erunt", "PERF.3PL"),
+    ]
+
+
+def _cond6(inf: str) -> List[Tuple[str, str]]:
+    """Build all 6 pure-ASCII conditional cells from an infinitive ending in -e."""
+    cbase = inf[:-1]
+    return [
+        (cbase + "ia", "COND.1SG"),
+        (cbase + "ias", "COND.2SG"),
+        (cbase + "iat", "COND.3SG"),
+        (cbase + "iamos", "COND.1PL"),
+        (cbase + "iates", "COND.2PL"),
+        (cbase + "iant", "COND.3PL"),
+    ]
+
+
+def _impf6(theme_base: str) -> List[Tuple[str, str]]:
+    """Build all 6 imperfect cells from a thematic imperfect stem (e.g. 'fereb', 'stab', 'edeb')."""
+    return [
+        (theme_base + "am", "IMPF.1SG"),
+        (theme_base + "as", "IMPF.2SG"),
+        (theme_base + "at", "IMPF.3SG"),
+        (theme_base + "amos", "IMPF.1PL"),
+        (theme_base + "ates", "IMPF.2PL"),
+        (theme_base + "ant", "IMPF.3PL"),
+    ]
+
+
+def _stem_class_compatible(cls_tag: str, suf: str, d_hint: str) -> bool:
+    """Return whether a Plan-A nominal/adjectival suffix matches a known stem's declension class."""
+    if d_hint in ("ANY", "ALL"):
+        return True
+    if d_hint == "1F":
+        return cls_tag in ("1F", "A_F", "A")
+    if d_hint == "2M":
+        if suf == "um":
+            return cls_tag in ("2M", "A_M", "A", "3MF", "B")
+        return cls_tag in ("2M", "A_M", "A")
+    if d_hint == "1F/3MF":
+        return cls_tag in ("1F", "3MF", "A_F", "A", "B")
+    if d_hint == "3MF":
+        return cls_tag in ("3MF", "B")
+    if d_hint == "2M/3MF":
+        return cls_tag in ("2M", "3MF", "A_M", "A", "B")
+    if d_hint == "B/3MF":
+        return cls_tag in ("B", "3MF")
+    return True
 
 
 class AureaMorphAnalyzer:
@@ -684,14 +823,40 @@ class AureaMorphAnalyzer:
     def __init__(self) -> None:
         self.ssot = _load_ssot()
         self.closed_lex: Dict[str, Tuple[str, str, str, List[str]]] = {}
+        self.alt_closed_lex: Dict[str, List[Tuple[str, str, str]]] = {}
         self._factory_resolver = _get_factory_resolver()
         self.verb_form_index: Dict[str, Tuple[str, str, str, List[str]]] = self._factory_resolver._form_lookup_cache
         self.known_stems: Dict[str, Tuple[str, str, str]] = {}  # stem -> (lemma, pos, decl_or_cls)
         self._build_tier1_closed()
         self._build_tier4_stem_table()
 
-    def _add_closed(self, form: str, lemma: str, pos: str, feat: str, segs: Optional[List[str]] = None) -> None:
-        self.closed_lex[form.lower()] = (lemma, pos, feat, segs or [form.lower()])
+    def _add_closed(
+        self,
+        form: str,
+        lemma: str,
+        pos: str,
+        feat: str,
+        segs: Optional[List[str]] = None,
+        *,
+        prefer_override: bool = False,
+    ) -> None:
+        lo = form.lower()
+        if lo in self.closed_lex:
+            cur_lem, cur_pos, cur_feat, cur_segs = self.closed_lex[lo]
+            if (lemma, pos, feat) == (cur_lem, cur_pos, cur_feat):
+                return
+            alts = self.alt_closed_lex.setdefault(lo, [])
+            if prefer_override:
+                old_cand = (cur_lem, cur_pos, cur_feat)
+                if old_cand not in alts:
+                    alts.append(old_cand)
+                self.closed_lex[lo] = (lemma, pos, feat, segs or [lo])
+            else:
+                cand = (lemma, pos, feat)
+                if cand not in alts:
+                    alts.append(cand)
+            return
+        self.closed_lex[lo] = (lemma, pos, feat, segs or [lo])
 
     def _build_tier1_closed(self) -> None:
         # Prepositions (strict 21 closed set)
@@ -710,6 +875,17 @@ class AureaMorphAnalyzer:
         self._add_closed("i", "i", "CLIT", "EXISTENTIAL")
         self._add_closed("o", "o", "DISC", "VOC_EMPH")
 
+        # Locative, core, and §2.2 extra 6 adverbs (registered before discourse markers so 'bene' keeps ADV primary)
+        extra_adv_6 = tuple(self.ssot.get("technica_v8", {}).get("core_adverbs_extra_6", ()))
+        for adv in (
+            "hic", "illic", "ubi", "nunc", "heri", "cras", "hodie", "jam", "statim", "modo",
+            "semper", "numquam", "valde", "nimis", "paulo", "solum", "forsan", "probabiliter",
+            "bene", "male", "plus", "minus", "tam", "quam", "temporarie",
+            "saepe", "etiam", "adhuc", "paene", "tunc", "ubique",
+            *extra_adv_6,
+        ):
+            self._add_closed(adv, adv, "ADV", "INVAR")
+
         # Discourse markers (12) + general extender cetera + repair forms
         for dm in self.ssot["discourse_markers_12"]:
             self._add_closed(dm, dm, "DISC", "INVAR")
@@ -717,14 +893,6 @@ class AureaMorphAnalyzer:
         self._add_closed("cetera", "et cetera", "DISC", "GEN_EXTENDER")
         self._add_closed("id", "id est", "PRON", "NOM.SG")
         self._add_closed("hoc", "hoc", "PRON", "PROP.INVAR")
-
-        # Locative & core adverbs
-        for adv in (
-            "hic", "illic", "ubi", "nunc", "heri", "cras", "hodie", "jam", "statim", "modo",
-            "semper", "numquam", "valde", "nimis", "paulo", "solum", "forsan", "probabiliter",
-            "bene", "male", "plus", "minus", "tam", "quam", "temporarie",
-        ):
-            self._add_closed(adv, adv, "ADV", "INVAR")
 
         # Demonstratives (preposed invariable + contracted + standalone)
         for det in ("ist", "ill", "istun", "illun", "alique", "ambo", "cata"):
@@ -742,6 +910,7 @@ class AureaMorphAnalyzer:
                 self._add_closed(f, base, "PRON", ft)
 
         # Personal, reflexive, relative, interrogative, indefinite pronouns
+        # Registered BEFORE Class-A Possessives so mei/tui/sui/nostri/vostri retain PRON:GEN as primary!
         pron_rows = [
             ("ego", "ego", "NOM.SG"), ("me", "ego", "ACC.SG"), ("mei", "ego", "GEN.SG"), ("mihi", "ego", "DAT.SG"),
             ("tu", "tu", "NOM.SG"), ("te", "tu", "ACC.SG"), ("tui", "tu", "GEN.SG"), ("tibi", "tu", "DAT.SG"),
@@ -763,15 +932,15 @@ class AureaMorphAnalyzer:
         for f, lem, ft in pron_rows:
             self._add_closed(f, lem, "PRON", ft)
 
-        # Class-A Possessives (meus, tuus, suus, noster, voster)
+        # Class-A Possessives (meus, tuus, suus, noster, voster) — NO bogus *nostrus / *vostrus!
         for lem, st in (("meus", "me"), ("tuus", "tu"), ("suus", "su"), ("noster", "nostr"), ("voster", "vostr")):
             for ft, form in inflect_adjective(lem, "A_M", st).items():
-                self._add_closed(form, lem, "POSS", f"M.{ft}", [st, form[len(st):]])
+                if lem in ("noster", "voster") and ft == "NOM.SG":
+                    self._add_closed(lem, lem, "POSS", "M.NOM.SG", [lem])
+                else:
+                    self._add_closed(form, lem, "POSS", f"M.{ft}", [st, form[len(st):]])
             for ft, form in inflect_adjective(lem, "A_F", st).items():
-                if form not in self.closed_lex:
-                    self._add_closed(form, lem, "POSS", f"F.{ft}", [st, form[len(st):]])
-            if lem in ("noster", "voster"):
-                self._add_closed(lem, lem, "POSS", "M.NOM.SG", [lem])
+                self._add_closed(form, lem, "POSS", f"F.{ft}", [st, form[len(st):]])
 
         # Invariable cardinal numerals
         for num in (
@@ -810,80 +979,142 @@ class AureaMorphAnalyzer:
         self._add_closed("esse", "esse", "AUX", "INF")
         self._add_closed("statu", "esse", "AUX", "PP.FIXED")
 
-        # Core modal & irregular verbs (potere, volere, debere, ire, ferre, dare, facere, dicere, habere, videre, vincere)
+        # 5-word loanword collision dictionary (registered before dare/datus PP so noun 'datus/datum' stays primary)
+        for lem, info in self.ssot["loanword_collision_5"].items():
+            for cname, form in zip(("NOM.SG", "ACC.SG", "GEN.SG", "DAT.SG"), info["forms"]):
+                self._add_closed(
+                    form, lem, "N", cname,
+                    [lem, form[len(lem):]] if form.startswith(lem) and len(form) > len(lem) else [form],
+                )
+
+        # Core modal, irregular-perfect (all 10 full 6-person paradigms), ferre, stare, edere, discere & common 4th-conj verbs
         for lem, forms in [
             ("potere", [("potere", "INF"), ("poto", "PRS.1SG"), ("potes", "PRS.2SG"), ("potet", "PRS.3SG"),
                         ("potemos", "PRS.1PL"), ("potetes", "PRS.2PL"), ("potent", "PRS.3PL"),
-                        ("potebam", "IMPF.1SG"), ("potebat", "IMPF.3SG"), ("poteria", "COND.1SG"), ("poteriat", "COND.3SG")]),
+                        *_impf6("poteb"), *_perf6("potevi"), *_cond6("potere")]),
             ("volere", [("volere", "INF"), ("volo", "PRS.1SG"), ("voles", "PRS.2SG"), ("volet", "PRS.3SG"),
                         ("volemos", "PRS.1PL"), ("voletes", "PRS.2PL"), ("volent", "PRS.3PL"),
-                        ("volebam", "IMPF.1SG"), ("volebat", "IMPF.3SG"), ("volui", "PERF.1SG"), ("voluit", "PERF.3SG"),
-                        ("voleria", "COND.1SG"), ("voleriat", "COND.3SG")]),
+                        *_impf6("voleb"), *_perf6("volui"), *_cond6("volere"), ("volendo", "GER")]),
             ("debere", [("debere", "INF"), ("debo", "PRS.1SG"), ("debeo", "PRS.1SG"), ("debes", "PRS.2SG"), ("debet", "PRS.3SG"),
-                        ("debemos", "PRS.1PL"), ("debetes", "PRS.2PL"), ("debent", "PRS.3PL")]),
+                        ("debemos", "PRS.1PL"), ("debetes", "PRS.2PL"), ("debent", "PRS.3PL"),
+                        *_impf6("debeb"), *_perf6("debevi"), *_cond6("debere")]),
             ("ire", [("ire", "INF"), ("eo", "PRS.1SG"), ("is", "PRS.2SG"), ("it", "PRS.3SG"),
                      ("imos", "PRS.1PL"), ("ites", "PRS.2PL"), ("eunt", "PRS.3PL"),
-                     ("ivi", "PERF.1SG"), ("ivit", "PERF.3SG"), ("ivimos", "PERF.1PL"), ("iverunt", "PERF.3PL"),
-                     ("itu", "PP.FIXED"), ("endo", "GER")]),
+                     *_impf6("ib"), *_perf6("ivi"), *_cond6("ire"),
+                     ("ite", "IMP.2PL"), ("itu", "PP.FIXED"), ("endo", "GER")]),
+            ("ferre", [("ferre", "INF"), ("fero", "PRS.1SG"), ("fers", "PRS.2SG"), ("fert", "PRS.3SG"),
+                       ("feremos", "PRS.1PL"), ("feretes", "PRS.2PL"), ("ferunt", "PRS.3PL"),
+                       *_impf6("fereb"), *_perf6("tuli"), *_cond6("ferre"),
+                       ("fere", "IMP.2SG"), ("fer", "IMP.2SG"), ("ferete", "IMP.2PL"), ("ferendo", "GER"),
+                       ("latu", "PP.FIXED"), ("latus", "PP.M.NOM.SG"), ("lata", "PP.F.NOM.SG"),
+                       ("latum", "PP.M.ACC.SG"), ("latam", "PP.F.ACC.SG")]),
+            ("stare", [("stare", "INF"), ("sto", "PRS.1SG"), ("stas", "PRS.2SG"), ("sta", "PRS.3SG"),
+                       ("stamos", "PRS.1PL"), ("states", "PRS.2PL"), ("stan", "PRS.3PL"),
+                       *_impf6("stab"), *_perf6("steti"), *_cond6("stare"),
+                       ("sta", "IMP.2SG"), ("state", "IMP.2PL"), ("stando", "GER"), ("statu", "PP.FIXED")]),
             ("dare", [("dare", "INF"), ("do", "PRS.1SG"), ("das", "PRS.2SG"), ("dat", "PRS.3SG"),
                       ("damos", "PRS.1PL"), ("dates", "PRS.2PL"), ("dant", "PRS.3PL"),
-                      ("dedi", "PERF.1SG"), ("dedis", "PERF.2SG"), ("dedit", "PERF.3SG"),
-                      ("dedimos", "PERF.1PL"), ("dedites", "PERF.2PL"), ("dederunt", "PERF.3PL"),
-                      ("da", "IMP.2SG"), ("date", "IMP.2PL"), ("datu", "PP.FIXED")]),
+                      *_impf6("dab"), *_perf6("dedi"), *_cond6("dare"),
+                      ("date", "IMP.2PL"), ("dando", "GER"), ("datu", "PP.FIXED")]),
             ("habere", [("habere", "INF"), ("habeo", "PRS.1SG"), ("habes", "PRS.2SG"), ("habet", "PRS.3SG"),
                         ("habemos", "PRS.1PL"), ("habetes", "PRS.2PL"), ("habent", "PRS.3PL"),
-                        ("habui", "PERF.1SG"), ("habuit", "PERF.3SG"), ("habitu", "PP.FIXED")]),
+                        *_impf6("habeb"), *_perf6("habui"), *_cond6("habere"),
+                        ("habendo", "GER"), ("habitu", "PP.FIXED")]),
             ("videre", [("videre", "INF"), ("video", "PRS.1SG"), ("vides", "PRS.2SG"), ("videt", "PRS.3SG"),
                         ("videmos", "PRS.1PL"), ("videtes", "PRS.2PL"), ("vident", "PRS.3PL"),
-                        ("vidi", "PERF.1SG"), ("vidis", "PERF.2SG"), ("vidit", "PERF.3SG"),
-                        ("vidimos", "PERF.1PL"), ("vidites", "PERF.2PL"), ("viderunt", "PERF.3PL"),
-                        ("vide", "IMP.2SG"), ("videte", "IMP.2PL"), ("visu", "PP.FIXED")]),
+                        *_impf6("videb"), *_perf6("vidi"), *_cond6("videre"),
+                        ("vide", "IMP.2SG"), ("videte", "IMP.2PL"), ("videndo", "GER"), ("visu", "PP.FIXED")]),
             ("facere", [("facere", "INF"), ("facio", "PRS.1SG"), ("facis", "PRS.2SG"), ("facit", "PRS.3SG"),
                         ("facemos", "PRS.1PL"), ("facetes", "PRS.2PL"), ("faciunt", "PRS.3PL"),
-                        ("feci", "PERF.1SG"), ("fecit", "PERF.3SG"), ("fecimos", "PERF.1PL"), ("fecerunt", "PERF.3PL"),
-                        ("factu", "PP.FIXED"), ("factus", "PP.M.NOM.SG"), ("facta", "PP.F.NOM.SG")]),
+                        *_impf6("faceb"), *_perf6("feci"), *_cond6("facere"),
+                        ("face", "IMP.2SG"), ("facete", "IMP.2PL"), ("facendo", "GER"),
+                        ("factu", "PP.FIXED"), ("factus", "PP.M.NOM.SG"), ("facta", "PP.F.NOM.SG"),
+                        ("factum", "PP.M.ACC.SG"), ("factam", "PP.F.ACC.SG")]),
             ("dicere", [("dicere", "INF"), ("dico", "PRS.1SG"), ("dicis", "PRS.2SG"), ("dicit", "PRS.3SG"),
                         ("dicemos", "PRS.1PL"), ("dicetes", "PRS.2PL"), ("dicunt", "PRS.3PL"),
-                        ("dixi", "PERF.1SG"), ("dixit", "PERF.3SG"), ("diximos", "PERF.1PL"), ("dixerunt", "PERF.3PL"),
-                        ("dictu", "PP.FIXED")]),
+                        *_impf6("diceb"), *_perf6("dixi"), *_cond6("dicere"),
+                        ("dice", "IMP.2SG"), ("dicete", "IMP.2PL"), ("dicendo", "GER"), ("dictu", "PP.FIXED")]),
             ("vincere", [("vincere", "INF"), ("vinco", "PRS.1SG"), ("vincis", "PRS.2SG"), ("vincit", "PRS.3SG"),
-                         ("vici", "PERF.1SG"), ("vicit", "PERF.3SG"), ("victu", "PP.FIXED")]),
-            ("scire", [("scire", "INF"), ("scio", "PRS.1SG"), ("scis", "PRS.2SG"), ("scit", "PRS.3SG"), ("scimos", "PRS.1PL"), ("sciunt", "PRS.3PL")]),
+                         ("vincemos", "PRS.1PL"), ("vincetes", "PRS.2PL"), ("vincunt", "PRS.3PL"),
+                         *_impf6("vinceb"), *_perf6("vici"), *_cond6("vincere"),
+                         ("vince", "IMP.2SG"), ("vincete", "IMP.2PL"), ("vincendo", "GER"), ("victu", "PP.FIXED")]),
+            ("edere", [("edere", "INF"), ("edo", "PRS.1SG"), ("edis", "PRS.2SG"), ("edit", "PRS.3SG"),
+                       ("edemos", "PRS.1PL"), ("edetes", "PRS.2PL"), ("edunt", "PRS.3PL"),
+                       *_impf6("edeb"), *_perf6("edevi"), *_cond6("edere"),
+                       ("ede", "IMP.2SG"), ("edete", "IMP.2PL"), ("edendo", "GER"), ("editu", "PP.FIXED")]),
+            ("discere", [("discere", "INF"), ("disco", "PRS.1SG"), ("discis", "PRS.2SG"), ("discit", "PRS.3SG"),
+                         ("discemos", "PRS.1PL"), ("discetes", "PRS.2PL"), ("discunt", "PRS.3PL"),
+                         *_impf6("disceb"), *_perf6("discevi"), *_cond6("discere"),
+                         ("disce", "IMP.2SG"), ("discete", "IMP.2PL"), ("discendo", "GER"), ("discitu", "PP.FIXED")]),
+            ("scire", [("scire", "INF"), ("scio", "PRS.1SG"), ("scis", "PRS.2SG"), ("scit", "PRS.3SG"),
+                       ("scimos", "PRS.1PL"), ("scites", "PRS.2PL"), ("sciunt", "PRS.3PL"),
+                       *_impf6("scib"), *_perf6("scivi"), *_cond6("scire"), ("scitu", "PP.FIXED")]),
+            ("dormire", [("dormire", "INF"), ("dormio", "PRS.1SG"), ("dormis", "PRS.2SG"), ("dormit", "PRS.3SG"),
+                         ("dormimos", "PRS.1PL"), ("dormites", "PRS.2PL"), ("dormiunt", "PRS.3PL"),
+                         *_impf6("dormib"), *_perf6("dormivi"), *_cond6("dormire"), ("dormitu", "PP.FIXED")]),
+            ("sentire", [("sentire", "INF"), ("sentio", "PRS.1SG"), ("sentis", "PRS.2SG"), ("sentit", "PRS.3SG"),
+                         ("sentimos", "PRS.1PL"), ("sentites", "PRS.2PL"), ("sentiunt", "PRS.3PL"),
+                         *_impf6("sentib"), *_perf6("sentivi"), *_cond6("sentire"), ("sentitu", "PP.FIXED")]),
+            ("audire", [("audire", "INF"), ("audio", "PRS.1SG"), ("audis", "PRS.2SG"), ("audit", "PRS.3SG"),
+                        ("audimos", "PRS.1PL"), ("audites", "PRS.2PL"), ("audiunt", "PRS.3PL"),
+                        *_impf6("audib"), *_perf6("audivi"), *_cond6("audire"), ("auditu", "PP.FIXED")]),
+            ("finire", [("finire", "INF"), ("finio", "PRS.1SG"), ("finis", "PRS.2SG"), ("finit", "PRS.3SG"),
+                        ("finimos", "PRS.1PL"), ("finites", "PRS.2PL"), ("finiunt", "PRS.3PL"),
+                        *_impf6("finib"), *_perf6("finivi"), *_cond6("finire"), ("finitu", "PP.FIXED")]),
             ("pluere", [("pluere", "INF"), ("pluit", "PRS.3SG"), ("pluebat", "IMPF.3SG"), ("plueriat", "COND.3SG")]),
             ("venire", [("venire", "INF"), ("venio", "PRS.1SG"), ("venis", "PRS.2SG"), ("venit", "PRS.3SG"),
                         ("venimos", "PRS.1PL"), ("venites", "PRS.2PL"), ("veniunt", "PRS.3PL"),
-                        ("venivi", "PERF.1SG"), ("venivit", "PERF.3SG"), ("veniria", "COND.1SG"),
-                        ("venirias", "COND.2SG"), ("veniriat", "COND.3SG"), ("ventu", "PP.FIXED")]),
+                        *_impf6("venib"), *_perf6("venivi"), *_cond6("venire"), ("ventu", "PP.FIXED")]),
             ("bibere", [("bibere", "INF"), ("bibo", "PRS.1SG"), ("bibis", "PRS.2SG"), ("bibit", "PRS.3SG"),
-                        ("bibebam", "IMPF.1SG"), ("bibevi", "PERF.1SG"), ("bibevit", "PERF.3SG")]),
+                        ("bibemos", "PRS.1PL"), ("bibetes", "PRS.2PL"), ("bibunt", "PRS.3PL"),
+                        *_impf6("bibeb"), *_perf6("bibevi"), *_cond6("bibere"), ("bibitu", "PP.FIXED")]),
             ("legere", [("legere", "INF"), ("lego", "PRS.1SG"), ("legis", "PRS.2SG"), ("legit", "PRS.3SG"),
-                        ("legunt", "PRS.3PL"), ("legebat", "IMPF.3SG"), ("legevi", "PERF.1SG"), ("legevit", "PERF.3SG"),
+                        ("legemos", "PRS.1PL"), ("legetes", "PRS.2PL"), ("legunt", "PRS.3PL"),
+                        *_impf6("legeb"), *_perf6("legevi"), *_cond6("legere"),
                         ("lectu", "PP.FIXED"), ("legendus", "GERUNDIVE.M.NOM.SG"), ("legenda", "GERUNDIVE.F.NOM.SG")]),
             ("scribere", [("scribere", "INF"), ("scribo", "PRS.1SG"), ("scribis", "PRS.2SG"), ("scribit", "PRS.3SG"),
-                          ("scribendo", "GER"), ("scribevi", "PERF.1SG"), ("scribevit", "PERF.3SG"),
+                          ("scribemos", "PRS.1PL"), ("scribetes", "PRS.2PL"), ("scribunt", "PRS.3PL"),
+                          ("scribendo", "GER"), *_impf6("scribeb"), *_perf6("scribevi"), *_cond6("scribere"),
                           ("scriptu", "PP.FIXED"), ("scriptus", "PP.M.NOM.SG"), ("scripta", "PP.F.NOM.SG"),
                           ("scriptam", "PP.F.ACC.SG"), ("scriptum", "PP.M.ACC.SG")]),
             ("aperire", [("aperire", "INF"), ("aperio", "PRS.1SG"), ("aperis", "PRS.2SG"), ("aperit", "PRS.3SG"),
+                         ("aperimos", "PRS.1PL"), ("aperites", "PRS.2PL"), ("aperiunt", "PRS.3PL"),
+                         *_impf6("aperib"), *_perf6("aperivi"), *_cond6("aperire"),
                          ("apertu", "PP.FIXED"), ("apertus", "PP.M.NOM.SG"), ("aperta", "PP.F.NOM.SG")]),
-            ("mittere", [("mittere", "INF"), ("mitto", "PRS.1SG"), ("mittit", "PRS.3SG"),
-                         ("mittevi", "PERF.1SG"), ("mittevit", "PERF.3SG"), ("missu", "PP.FIXED")]),
+            ("mittere", [("mittere", "INF"), ("mitto", "PRS.1SG"), ("mittis", "PRS.2SG"), ("mittit", "PRS.3SG"),
+                         *_impf6("mitteb"), *_perf6("mittevi"), *_cond6("mittere"), ("missu", "PP.FIXED")]),
             ("intellegere", [("intellegere", "INF"), ("intellego", "PRS.1SG"), ("intellectu", "PP.FIXED")]),
         ]:
             for f, ft in forms:
                 self._add_closed(f, lem, "V", ft)
-
-        # 5-word loanword collision dictionary
-        for lem, info in self.ssot["loanword_collision_5"].items():
-            for cname, form in zip(("NOM.SG", "ACC.SG", "GEN.SG", "DAT.SG"), info["forms"]):
-                self._add_closed(form, lem, "N", cname, [lem, form[len(lem):]] if form.startswith(lem) and len(form) > len(lem) else [form])
+        # Ensure imperative 'da' (e.g. #54 'illum mihi da, quaeso') is primary V:IMP.2SG while retaining PREP in alt_analyses if present
+        self._add_closed("da", "dare", "V", "IMP.2SG", ["da"], prefer_override=True)
 
     def _build_tier4_stem_table(self) -> None:
-        # Irregular 3rd-declension NOM.SG and core nouns/adjectives
+        # 1. Irregular 2nd-declension masculine NOM.SG (4 -er closed + 4 former 3N -us -> 2M; Bug 1 fix)
+        decl2_irregular_nom = {
+            "tempus": ("tempus", "N", "NOM.SG", "temp"),
+            "corpus": ("corpus", "N", "NOM.SG", "corp"),
+            "opus": ("opus", "N", "NOM.SG", "op"),
+            "frigus": ("frigus", "N", "NOM.SG", "frig"),
+            "puer": ("puer", "N", "NOM.SG", "puer"),
+            "liber": ("liber", "N", "NOM.SG", "libr"),
+            "magister": ("magister", "N", "NOM.SG", "magistr"),
+            "ager": ("ager", "N", "NOM.SG", "agr"),
+        }
+        for form, (lem, pos, ft, stem) in decl2_irregular_nom.items():
+            self._add_closed(form, lem, pos, ft, [form])
+            self.known_stems[stem] = (lem, pos, "2M")
+
+        # 2. Genuine 3rd-declension NOM.SG and core 3MF stems
         irregular_3rd = {
             "rex": ("rex", "N", "NOM.SG", "reg"),
             "pax": ("pax", "N", "NOM.SG", "pac"),
             "lex": ("lex", "N", "NOM.SG", "leg"),
             "nox": ("nox", "N", "NOM.SG", "noct"),
+            "vox": ("vox", "N", "NOM.SG", "voc"),
+            "lux": ("lux", "N", "NOM.SG", "luc"),
+            "cor": ("cor", "N", "NOM.SG", "cord"),
             "urbs": ("urbs", "N", "NOM.SG", "urb"),
             "miles": ("miles", "N", "NOM.SG", "milit"),
             "homo": ("homo", "N", "NOM.SG", "homin"),
@@ -897,14 +1128,8 @@ class AureaMorphAnalyzer:
             "civis": ("civis", "N", "NOM.SG", "civ"),
             "dies": ("dies", "N", "NOM.SG", "di"),
             "res": ("res", "N", "NOM.SG", "r"),
-            "tempus": ("tempus", "N", "NOM.SG", "temp"),
-            "corpus": ("corpus", "N", "NOM.SG", "corp"),
-            "opus": ("opus", "N", "NOM.SG", "op"),
-            "frigus": ("frigus", "N", "NOM.SG", "frig"),
-            "puer": ("puer", "N", "NOM.SG", "puer"),
-            "liber": ("liber", "N", "NOM.SG", "libr"),
-            "magister": ("magister", "N", "NOM.SG", "magistr"),
-            "ager": ("ager", "N", "NOM.SG", "agr"),
+            "veritas": ("veritas", "N", "NOM.SG", "veritat"),
+            "caro": ("caro", "N", "NOM.SG", "carn"),
             "computator": ("computator", "N", "NOM.SG", "computator"),
             "administrator": ("administrator", "N", "NOM.SG", "administrator"),
             "telelabor": ("telelabor", "N", "NOM.SG", "telelabor"),
@@ -915,13 +1140,66 @@ class AureaMorphAnalyzer:
         for form, (lem, pos, ft, stem) in irregular_3rd.items():
             self._add_closed(form, lem, pos, ft, [form])
             self.known_stems[stem] = (lem, pos, "3MF")
+        for st3, lem3 in (("pan", "panis"), ("av", "avis"), ("ov", "ovis"), ("host", "hostis"), ("sal", "sal")):
+            self.known_stems.setdefault(st3, (lem3, "N", "3MF"))
 
-        # Class-B adjectives stems
+        # 3. Common 1F nominal stems (resolves -ei/-is/-ibus accurately, e.g. #09 silvei -> silva)
+        common_1f_nouns = (
+            "puella", "silva", "mensa", "sistema", "porta", "aqua", "epistula",
+            "norma", "hora", "fenestra", "via", "janua", "pausa", "licentia",
+            "cura", "minuta", "camera", "tabula", "regula", "fabula", "insula",
+            "littera", "forma", "vita", "terra", "lingua", "causa", "schola",
+            "familia", "historia", "filosofia", "teoria", "materia", "ferrovia",
+            "credicarta", "programmatista", "economista",
+        )
+        for lem1 in common_1f_nouns:
+            st1 = lem1[:-1]
+            self.known_stems[st1] = (lem1, "N", "1F")
+        # Protect NOM.SG 'porta' / 'forma' against Tier-3b 1st-conj 2sg imperative homographs (portare/formare)
+        self._add_closed("porta", "porta", "N", "NOM.SG", ["port", "a"])
+        self._add_closed("porta", "portare", "V", "IMP.2SG", ["porta"])
+        self._add_closed("forma", "forma", "N", "NOM.SG", ["form", "a"])
+        self._add_closed("forma", "formare", "V", "IMP.2SG", ["forma"])
+
+        # 4. Common 2M nominal stems (incl. former 4th-decl manus/domus -> 2M)
+        common_2m_stems = {
+            "fili": "filius", "serv": "servus", "domin": "dominus", "amic": "amicus",
+            "man": "manus", "dom": "domus", "vent": "ventus", "gladi": "gladius",
+            "lup": "lupus", "foli": "folius", "cael": "caelus", "discipul": "discipulus",
+            "aeroport": "aeroportus", "server": "serverus", "bus": "busus",
+            "hotel": "hotelus", "cafe": "cafeus", "bug": "bugus", "colloqui": "colloquius",
+            "supermercat": "supermercatus", "ocul": "oculus", "popul": "populus",
+            "numer": "numerus", "medic": "medicus", "aegrot": "aegrotus",
+            "gust": "gustus", "instrument": "instrumentus", "secret": "secretus",
+            "vin": "vinus", "ramen": "ramenus", "antebraci": "antebracius",
+            "exempl": "exemplus",
+        }
+        for st2, lem2 in common_2m_stems.items():
+            self.known_stems[st2] = (lem2, "N", "2M")
+
+        # 5. Common Class-A & Class-B adjective stems (enables exact ADJ POS for LR(1) PP+O boundary)
+        for a_adj in (
+            "bonus", "malus", "novus", "magnus", "parvus", "multus", "paucus",
+            "totus", "frigidus", "calidus", "rapidus", "clarus", "tecnicus",
+            "longus", "fessus", "completus",
+        ):
+            self.known_stems[a_adj[:-2]] = (a_adj, "ADJ", "A")
+
         for b_adj in ("forte", "legale", "felice", "vetere", "celere", "omne", "facile", "difficile",
                       "possibile", "visibile", "stabile", "inventibile", "transitibile", "percursibile",
                       "triste", "breve", "dulce", "utile", "grave", "grande", "simile", "retisociale"):
             st = b_adj[:-1]
             self.known_stems[st] = (b_adj, "ADJ", "B")
+
+    def _is_known_common_word(self, lo: str) -> bool:
+        if lo in self.closed_lex or self._factory_resolver.lookup_form(lo) is not None:
+            return True
+        for suf, _feat, d_hint in _PLAN_A_SUFFIXES:
+            if lo.endswith(suf) and len(lo) > len(suf):
+                st = lo[: -len(suf)]
+                if st in self.known_stems and _stem_class_compatible(self.known_stems[st][2], suf, d_hint):
+                    return True
+        return False
 
     def _analyze_proper(self, surface: str, is_sentence_start: bool) -> Optional[MorphAnalysis]:
         # DOOM3 hyphenated acronym/mixed proper noun: AI-em, SQL-em, iPhone-em, Wi-Fi-em
@@ -935,33 +1213,54 @@ class AureaMorphAnalyzer:
         if _is_acronym_or_mixed(surface) and any(ch.isalpha() for ch in surface):
             return MorphAnalysis(surface, surface, "PROPER", "NOM.SG", [surface], "T2_PROPER")
 
-        # Capitalized proper noun with k/w/y or known proper patterns (Tanaka/Tokyo/Sato/Python/Osaka/Roma)
+        if not surface or not surface[0].isupper():
+            return None
+
         lo = surface.lower()
         has_kwy = any(ch in lo for ch in "kwy")
-        is_known_proper = lo in _KNOWN_PROPER_SURFACES
-        if surface[0].isupper() and (has_kwy or is_known_proper):
-            # Explicit consonant-final -n proper nouns (e.g. Python -> Python+em/is/ei, NOT Pytho+nem)
-            if lo in ("pythonem", "pythonis", "pythonei"):
-                suf = lo[-2:]
-                cmap = {"em": "ACC.SG", "is": "GEN.SG", "ei": "DAT.SG"}
-                return MorphAnalysis(surface, surface[:-2], "PROPER", cmap[suf], [surface[:-2], suf], "T2_PROPER")
-            if lo.endswith(("onem", "onis", "onei")) and len(lo) >= 6:
-                base = surface[:-3]
-                suf = lo[-3:]
-                cmap = {"nem": "ACC.SG", "nis": "GEN.SG", "nei": "DAT.SG"}
-                return MorphAnalysis(surface, base, "PROPER", cmap[suf], [base, suf], "T2_PROPER")
+        is_known_proper = lo in _KNOWN_PROPER_SURFACES or lo in _KNOWN_PROPER_BASES
+        is_o_final_inflected = lo.endswith(("onem", "onis", "onei")) and lo[:-3] in _O_FINAL_PROPER_BASES
+        is_known_stem_inflected = (
+            len(lo) >= 4
+            and lo.endswith(("em", "is", "ei", "am"))
+            and (lo[:-2] in _KNOWN_PROPER_BASES or lo[:-2] in _A_FINAL_PROPER_STEMS)
+        )
+
+        # True -o final proper nouns ONLY when base before -nem/-nis/-nei is in _O_FINAL_PROPER_BASES
+        if is_o_final_inflected:
+            base = surface[:-3]
+            suf = lo[-3:]
+            cmap = {"nem": "ACC.SG", "nis": "GEN.SG", "nei": "DAT.SG"}
+            return MorphAnalysis(surface, base, "PROPER", cmap[suf], [base, suf], "T2_PROPER")
+
+        # Capitalized proper nouns (foreign k/w/y, known proper stems/surfaces, or mid-sentence capitalized non-common words)
+        allow_proper = (
+            has_kwy
+            or is_known_proper
+            or is_known_stem_inflected
+            or (not is_sentence_start and not self._is_known_common_word(lo))
+        )
+        if allow_proper:
             stem2 = lo[:-2]
-            if lo.endswith("em") and (any(ch in stem2 for ch in "kwy") or is_known_proper):
+            if len(lo) >= 4 and lo.endswith("em") and (
+                has_kwy or is_known_proper or is_known_stem_inflected or not is_sentence_start
+            ):
                 return MorphAnalysis(surface, surface[:-2], "PROPER", "ACC.SG", [surface[:-2], "em"], "T2_PROPER")
-            if lo.endswith("am") and (any(ch in stem2 for ch in "kwy") or is_known_proper):
+            if len(lo) >= 4 and lo.endswith("am") and (
+                any(ch in stem2 for ch in "kwy") or stem2 in _A_FINAL_PROPER_STEMS or is_known_proper or not is_sentence_start
+            ):
                 return MorphAnalysis(surface, surface[:-2] + "a", "PROPER", "ACC.SG", [surface[:-2], "am"], "T2_PROPER")
-            if lo.endswith("is") and (any(ch in stem2 for ch in "kwy") or is_known_proper):
+            if len(lo) >= 4 and lo.endswith("is") and (
+                has_kwy or is_known_proper or is_known_stem_inflected or not is_sentence_start
+            ):
                 base = surface[:-2] + ("a" if stem2 in _A_FINAL_PROPER_STEMS else "")
                 return MorphAnalysis(surface, base, "PROPER", "GEN.SG", [surface[:-2], "is"], "T2_PROPER")
-            if lo.endswith("ei") and (any(ch in stem2 for ch in "kwy") or is_known_proper):
+            if len(lo) >= 4 and lo.endswith("ei") and (
+                has_kwy or is_known_proper or is_known_stem_inflected or not is_sentence_start
+            ):
                 base = surface[:-2] + ("a" if stem2 in _A_FINAL_PROPER_STEMS else "")
                 return MorphAnalysis(surface, base, "PROPER", "DAT.SG", [surface[:-2], "ei"], "T2_PROPER")
-            if not is_sentence_start or has_kwy or lo in ("sato", "osaka", "shinjuku", "roma"):
+            if not is_sentence_start or has_kwy or is_known_proper or lo in _O_FINAL_PROPER_BASES:
                 return MorphAnalysis(surface, surface, "PROPER", "NOM.SG", [surface], "T2_PROPER")
         return None
 
@@ -977,23 +1276,30 @@ class AureaMorphAnalyzer:
         if _NUM_LITERAL_RE.match(surface):
             return MorphAnalysis(surface, surface, "NUM", "LITERAL", [surface], "T1_CLOSED", punct=punct)
 
-        # Tier 2 (pre-check): DOOM3 hyphenated or non-ASCII-23 proper nouns take precedence
+        # Compound cardinal numerals (decem-un, viginti-tres, Triginta-quinque) BEFORE _analyze_proper
+        if _COMPOUND_NUM_RE.match(surface):
+            return MorphAnalysis(surface, lo, "NUM", "INVAR", lo.split("-"), "T1_CLOSED", punct=punct)
+
+        # Tier 2 (pre-check): DOOM3 hyphenated or non-ASCII-23 / capitalized proper nouns
         prop = self._analyze_proper(surface, is_sentence_start)
         if prop is not None:
             prop.punct = punct
             return prop
 
-        # Tier 1: Closed classes & core irregulars
+        # Tier 1: Closed classes & core irregulars (with secondary alt_analyses attached)
         if lo in self.closed_lex:
             lem, pos, feat, segs = self.closed_lex[lo]
-            return MorphAnalysis(surface, lem, pos, feat, list(segs), "T1_CLOSED", punct=punct)
+            alts = list(self.alt_closed_lex.get(lo, ()))
+            return MorphAnalysis(
+                surface, lem, pos, feat, list(segs), "T1_CLOSED", punct=punct, alt_analyses=alts
+            )
 
         # Tier 3a: Productive -mente adverbs
         if lo.endswith("mente") and len(lo) > 6:
             base = lo[:-5]
             return MorphAnalysis(surface, base, "ADV", "DERIV_MENTE", [base, "mente"], "T3_ADV", punct=punct)
 
-        # Tier 3b: Lazy Verb Factory index (PREMOVE 30-core x 18-prefix, depth 1 & 2)
+        # Tier 3b: Lazy Verb Factory index (30 bare cores + PREMOVE 30-core x 18-prefix, depth 1 & 2)
         vf_hit = self._factory_resolver.lookup_form(lo)
         if vf_hit is not None:
             lem, pos, feat, segs = vf_hit
@@ -1005,15 +1311,27 @@ class AureaMorphAnalyzer:
                 st = lo[: -len(suf)]
                 return MorphAnalysis(surface, st + inf_end, "V", feat, [st, suf], "T3_VERB_RULE", punct=punct)
 
-        # Fixed active perfect participle -tu / -su (e.g. amatu, comparatu, finitu)
+        # Fixed active perfect participle -tu / -su (e.g. duratu->durare, comparatu->comparare, finitu->finire)
         if lo.endswith(_PP_FIXED_SUFFIXES) and len(lo) >= 4:
-            return MorphAnalysis(surface, lo[:-1], "V", "PP.FIXED", [lo[:-1], "u"], "T3_VERB_RULE", punct=punct)
+            if lo.endswith("atu") and len(lo) > 4:
+                pp_lem = lo[:-3] + "are"
+            elif lo.endswith("itu") and len(lo) > 4:
+                pp_lem = lo[:-3] + "ire"
+            else:
+                pp_lem = lo[:-1]
+            return MorphAnalysis(surface, pp_lem, "V", "PP.FIXED", [lo[:-1], "u"], "T3_VERB_RULE", punct=punct)
 
-        # Present 3sg / 3pl / 2sg / 1sg finite verb backoff
+        # Present 3sg / 3pl finite verb backoff (-it defaults to -ere unless known 4th-conj stem; -iunt -> -ire)
         for suf, feat in _PRES_FIN_SUFFIXES:
             if lo.endswith(suf) and len(lo) > len(suf) + 1 and lo not in ("caput",):
                 st = lo[: -len(suf)]
-                return MorphAnalysis(surface, st + ("are" if suf.startswith("a") else ("ire" if suf.startswith("i") else "ere")), "V", feat, [st, suf], "T3_VERB_RULE", punct=punct)
+                if suf.startswith("a"):
+                    inf_end = "are"
+                elif suf == "iunt" or (suf == "it" and st in _KNOWN_4TH_CONJ_STEMS):
+                    inf_end = "ire"
+                else:
+                    inf_end = "ere"
+                return MorphAnalysis(surface, st + inf_end, "V", feat, [st, suf], "T3_VERB_RULE", punct=punct)
 
         # Known 1sg / 2sg present & 2sg imperative verbs (accurate infinitive lemmas; BUG-4 fix)
         if lo in _VERB_1SG_MAP:
@@ -1031,31 +1349,44 @@ class AureaMorphAnalyzer:
                 st = lo[: -len(suf)]
                 if st in self.known_stems:
                     lem, pos, cls_tag = self.known_stems[st]
-                    if cls_tag == "3MF" and suf == "um":
-                        feat = "GEN.PL"
-                    return MorphAnalysis(surface, lem, pos, feat, [st, suf], "T4_PLAN_A", punct=punct)
+                    if _stem_class_compatible(cls_tag, suf, d_hint):
+                        eff_feat = "GEN.PL" if cls_tag in ("3MF", "B") and suf == "um" else feat
+                        alts_t4: List[Tuple[str, str, str]] = []
+                        if st in _DECL2_PERSONAL_FEM_PAIRS and d_hint in ("ALL", "ANY"):
+                            alts_t4.append((st + "a", "N", eff_feat))
+                        return MorphAnalysis(
+                            surface, lem, pos, eff_feat, [st, suf], "T4_PLAN_A",
+                            punct=punct, alt_analyses=alts_t4,
+                        )
+                    if st in _DECL2_PERSONAL_FEM_PAIRS and d_hint in ("1F", "1F/3MF"):
+                        return MorphAnalysis(surface, st + "a", "N", feat, [st, suf], "T4_PLAN_A", punct=punct)
                 # Productive abstract/adjectival suffix recognition
-                if suf == "e" and (lo.endswith(("bile", "ale", "nte", "ice", "ile"))):
+                if suf == "e" and lo.endswith(("bile", "ale", "nte", "ice", "ile")):
                     return MorphAnalysis(surface, lo, "ADJ", "NOM.SG", [st, suf], "T4_PLAN_A", punct=punct)
                 if lo.endswith("io") and suf == "o":
                     return MorphAnalysis(surface, lo, "N", "NOM.SG", [lo[:-2], "io"], "T4_PLAN_A", punct=punct)
+                if st.endswith(("bil", "al", "il")) and d_hint in ("3MF", "1F/3MF", "2M/3MF", "ALL", "ANY"):
+                    return MorphAnalysis(surface, st + "e", "ADJ", feat, [st, suf], "T4_PLAN_A", punct=punct)
                 if d_hint == "1F":
                     lem = st + "a"
                 elif d_hint == "2M":
                     lem = st + "us"
-                elif d_hint == "3MF":
-                    lem = st
+                elif d_hint == "B/3MF":
+                    lem = lo
+                elif st.endswith("ion") and len(st) > 4:
+                    lem = st[:-1]
+                    return MorphAnalysis(surface, lem, "N", feat, [st, suf], "T4_PLAN_A", punct=punct)
+                elif st.endswith(("tor", "sor")) and len(st) > 4:
+                    return MorphAnalysis(surface, st, "N", feat, [st, suf], "T4_PLAN_A", punct=punct)
                 else:
-                    lem = st + ("a" if suf == "ei" and st.endswith(("puell", "silv", "mens", "sistem", "noct")) is False and st.endswith("l") else "")
-                    if not lem or lem == st:
-                        lem = st
+                    lem = st
                 return MorphAnalysis(surface, lem, "N/ADJ", feat, [st, suf], "T4_PLAN_A", punct=punct)
 
         # Consonantal 3rd-declension NOM.SG fallback (e.g. dolor, calor, error, doctor, animal, sal)
         return MorphAnalysis(surface, lo, "N", "NOM.SG", [lo], "T4_PLAN_A", punct=punct)
 
     def analyze_sentence(self, sentence: str) -> List[MorphAnalysis]:
-        """Analyze an entire Aurea Romana v8.0 sentence and run generalized LR(1) 1-token lookahead resolution."""
+        """Analyze an entire Aurea Romana sentence and run generalized LR(1) 1-token lookahead resolution."""
         raw_tokens = [tok for tok in sentence.strip().split() if tok]
         analyses: List[MorphAnalysis] = []
         is_start = True
@@ -1067,69 +1398,146 @@ class AureaMorphAnalyzer:
         # Generalized LR(1) 1-token lookahead syntactic role resolver
         in_spatial_pp = False
         in_acc_pp = False
+        pp_has_head = False
         n = len(analyses)
         for i, a in enumerate(analyses):
             nxt = analyses[i + 1] if i + 1 < n else None
             if a.pos == "PREP":
                 in_spatial_pp = a.features == "SPATIAL_DUAL(DAT/ACC)"
                 in_acc_pp = not in_spatial_pp
+                pp_has_head = False
                 a.resolved_role = "PREP:SPATIAL" if in_spatial_pp else "PREP:ACC"
-                continue
-            if a.pos == "COMO":
+            elif a.pos == "COMO":
                 if nxt and "NOM" in nxt.features:
                     a.resolved_role = "COMO->SUBJ"
                 elif nxt and "ACC" in nxt.features:
                     a.resolved_role = "COMO->OBJ"
                 else:
                     a.resolved_role = "COMO"
-                continue
-            if a.pos in ("V", "AUX", "CONJ", "DISC", "ADV", "NEG", "CLIT"):
+            elif a.pos in ("V", "AUX", "CONJ", "DISC", "ADV", "NEG", "CLIT"):
                 in_spatial_pp = False
                 in_acc_pp = False
+                pp_has_head = False
                 a.resolved_role = f"{a.pos}:{a.features}"
-                continue
-            if a.pos in ("DET", "NUM", "POSS"):
-                a.resolved_role = f"{a.pos}:{a.features}"
-                continue
-
-            # Nominal / Pronominal / Proper / Adjectival LR(1) resolution
-            if in_spatial_pp:
+            elif a.pos in ("DET", "NUM", "POSS"):
+                if in_spatial_pp:
+                    if a.pos == "POSS" and "DAT" in a.features:
+                        a.resolved_role = f"PP_STATIC:{a.features}"
+                    elif a.pos == "POSS" and "ACC" in a.features:
+                        a.resolved_role = f"PP_DIR:{a.features}"
+                    else:
+                        a.resolved_role = f"{a.pos}:{a.features}"
+                    if pp_has_head and not (nxt and nxt.pos in ("ADJ", "N/ADJ")):
+                        in_spatial_pp = False
+                        pp_has_head = False
+                elif in_acc_pp:
+                    if a.pos == "POSS" and "ACC" in a.features:
+                        a.resolved_role = f"PP_COMP:{a.features}"
+                    elif a.pos in ("DET", "NUM"):
+                        a.resolved_role = f"{a.pos}:{a.features}"
+                    else:
+                        in_acc_pp = False
+                        pp_has_head = False
+                        a.resolved_role = f"{a.pos}:{a.features}"
+                    if in_acc_pp and pp_has_head and not (nxt and nxt.pos in ("ADJ", "N/ADJ")):
+                        in_acc_pp = False
+                        pp_has_head = False
+                else:
+                    a.resolved_role = f"{a.pos}:{a.features}"
+            elif in_spatial_pp:
                 if a.features == "GEN.SG":
                     a.resolved_role = "PP:GEN.SG"
                 elif "DAT" in a.features:
                     a.resolved_role = f"PP_STATIC:{a.features}"
-                    if not (nxt and "DAT" in nxt.features):
+                    if a.pos in ("N", "PRON", "PROPER"):
+                        pp_has_head = True
+                    elif a.pos == "N/ADJ" and not (nxt and nxt.pos == "N" and "DAT" in nxt.features):
+                        pp_has_head = True
+                    if not (
+                        nxt and (
+                            "DAT" in nxt.features
+                            or (nxt.pos == "POSS" and "DAT" in nxt.features)
+                        )
+                    ) or (
+                        pp_has_head and nxt is not None and nxt.pos in ("N", "PRON", "PROPER")
+                    ):
                         in_spatial_pp = False
+                        pp_has_head = False
                 elif "ACC" in a.features:
                     a.resolved_role = f"PP_DIR:{a.features}"
-                    if not (nxt and "ACC" in nxt.features):
+                    if a.pos in ("N", "PRON", "PROPER"):
+                        pp_has_head = True
+                    elif a.pos == "N/ADJ" and not (nxt and nxt.pos == "N" and "ACC" in nxt.features):
+                        pp_has_head = True
+                    if not (
+                        nxt and (
+                            "ACC" in nxt.features
+                            or nxt.pos in ("ADJ", "N/ADJ")
+                            or (nxt.pos == "POSS" and "ACC" in nxt.features)
+                        )
+                    ) or (
+                        pp_has_head and nxt is not None and nxt.pos in ("N", "PRON", "PROPER")
+                    ):
                         in_spatial_pp = False
+                        pp_has_head = False
                 else:
-                    a.resolved_role = f"PP:{a.features}"
                     in_spatial_pp = False
-                continue
-
-            if in_acc_pp:
+                    pp_has_head = False
+                    if "NOM" in a.features:
+                        a.resolved_role = f"SUBJ/PRED:{a.features}"
+                    else:
+                        a.resolved_role = f"{a.pos}:{a.features}"
+            elif in_acc_pp:
                 if a.features == "GEN.SG":
                     a.resolved_role = "PP:GEN.SG"
-                else:
+                elif "ACC" in a.features or "INVAR" in a.features or "PROP" in a.features:
                     a.resolved_role = f"PP_COMP:{a.features}"
-                    if not (nxt and ("ACC" in nxt.features or nxt.pos in ("ADJ", "N/ADJ"))):
+                    if a.pos in ("N", "PRON", "PROPER"):
+                        pp_has_head = True
+                    elif a.pos == "N/ADJ" and not (nxt and nxt.pos == "N" and "ACC" in nxt.features):
+                        pp_has_head = True
+                    if not (
+                        nxt and (
+                            "ACC" in nxt.features
+                            or nxt.pos in ("ADJ", "N/ADJ")
+                            or (nxt.pos == "POSS" and "ACC" in nxt.features)
+                        )
+                    ) or (
+                        pp_has_head and nxt is not None and nxt.pos in ("N", "PRON", "PROPER")
+                    ):
                         in_acc_pp = False
-                continue
-
-            if a.pos == "PROPER":
-                a.resolved_role = f"PROPER:{a.features}"
-            elif a.features == "GEN.SG":
-                a.resolved_role = "MOD:GEN.SG"
-            elif "NOM" in a.features:
-                a.resolved_role = f"SUBJ/PRED:{a.features}"
-            elif "ACC" in a.features:
-                a.resolved_role = f"OBJ:{a.features}"
-            elif "DAT" in a.features:
-                a.resolved_role = f"IOBJ:{a.features}"
+                        pp_has_head = False
+                else:
+                    # Non-accusative token terminates ACC prepositional phrase and resolves normally
+                    in_acc_pp = False
+                    pp_has_head = False
+                    if a.pos == "PROPER":
+                        a.resolved_role = f"PROPER:{a.features}"
+                    elif "NOM" in a.features:
+                        a.resolved_role = f"SUBJ/PRED:{a.features}"
+                    elif "DAT" in a.features:
+                        a.resolved_role = f"IOBJ:{a.features}"
+                    else:
+                        a.resolved_role = f"{a.pos}:{a.features}"
             else:
-                a.resolved_role = f"{a.pos}:{a.features}"
+                if a.pos == "PROPER":
+                    a.resolved_role = f"PROPER:{a.features}"
+                elif a.features == "GEN.SG":
+                    a.resolved_role = "MOD:GEN.SG"
+                elif "NOM" in a.features:
+                    a.resolved_role = f"SUBJ/PRED:{a.features}"
+                elif "ACC" in a.features:
+                    a.resolved_role = f"OBJ:{a.features}"
+                elif "DAT" in a.features:
+                    a.resolved_role = f"IOBJ:{a.features}"
+                else:
+                    a.resolved_role = f"{a.pos}:{a.features}"
+
+            # Hard clause / comma boundary guard: prepositional government NEVER leaks across punctuation
+            if a.punct in (",", ";", ":", ".", "!", "?"):
+                in_spatial_pp = False
+                in_acc_pp = False
+                pp_has_head = False
 
         return analyses
 
@@ -1170,7 +1578,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         all_b = ssot["benchmarks_90"] + ssot.get("benchmarks_v8_empirical_20", [])
         tok_total = 0
         for b in all_b:
-            sent = b.get("aurea_v8_ga") or b["aurea_v7_ga"]
+            sent = b.get("aurea_v9_ga") or b.get("aurea_v8_ga") or b["aurea_v7_ga"]
             res = analyzer.analyze_sentence(sent)
             tok_total += len(res)
             for a in res:

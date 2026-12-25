@@ -1464,7 +1464,9 @@ const SSOT_AUREA_DATA = {
     ],
     "ui_diphthong_closed_2": [
       "cui",
-      "huic"
+      "huic",
+      "alicui",
+      "cuilibet"
     ],
     "eu_diphthong_roots_7": [
       "europa",
@@ -1520,7 +1522,21 @@ const SSOT_AUREA_DATA = {
       "maria",
       "paria",
       "varia",
-      "varias"
+      "varias",
+      "filosofia",
+      "filosofiam",
+      "filosofiis",
+      "filosofiei",
+      "teoria",
+      "teoriam",
+      "energia",
+      "energiam",
+      "strategia",
+      "strategiam",
+      "analogia",
+      "analogiam",
+      "metodologia",
+      "metodologiam"
     ],
     "antepenult_lexicon": [
       "dominus",
@@ -1795,9 +1811,19 @@ const SSOT_AUREA_DATA = {
       "fluminis",
       "fluminei",
       "flumini",
-      "flumines"
+      "flumines",
+      "examinei",
+      "nominem",
+      "nominis",
+      "nominei",
+      "filosoficus",
+      "filosofica",
+      "logica",
+      "logicam",
+      "comprendere",
+      "restituere"
     ],
-    "productive_bile_stress_rule": "Productive -bil(e|em|es|is|ei|i|ibus) adjectives stress the antepenult (-'V.bi.le / -'V.bi.lem / -'bi.li.bus)",
+    "productive_bile_stress_rule": "Productive -bil(e|em|es|is|ei|i|ibus) adjectives always stress the vowel immediately preceding -bi- (-'V.bi.le / -'V.bi.lem / -'V.bi.li.bus)",
     "conditional_stress_rule": "Conditional endings -ia/-ias/-iat/-iamos/-iates/-iant always stress i as hiatus [ˈi.a...]",
     "ill_ist_sandhi": {
       "before_vowel": {
@@ -5349,12 +5375,16 @@ function renderTokensWithScript(tokens, script, mode = "AUREA") {
   return parts.join(" ").normalize("NFC");
 }
 
+const AUREA_UI_DIPHTHONG_CLOSED = new Set(SSOT_AUREA_DATA.phonology_v7.ui_diphthong_closed_2 || ["cui", "huic"]);
 const AUREA_EU_ROOTS_7 = SSOT_AUREA_DATA.phonology_v7.eu_diphthong_roots_7;
 const AUREA_HIATUS_EXCEPTIONS = new Set(SSOT_AUREA_DATA.phonology_v7.hybrid_glide_hiatus_exceptions);
 const AUREA_NON_COND_IA = new Set(SSOT_AUREA_DATA.phonology_v7.non_conditional_ia_nouns);
 const AUREA_ANTEPENULT_SET = new Set(SSOT_AUREA_DATA.phonology_v7.antepenult_lexicon);
 const AUREA_COND_RE = /^(?:[a-z]+(?:ar|er|ir)|[a-z]*ferr|hav|ser|fuer|star)(ia|ias|iat|iamos|iates|iant)$/;
+const _STRESSED_IA_NOUN_RE = /^(?:[a-z]+(?:sof|log|graf|nom|metr|tom|pat|fob|terap|crac|iatr)|teor|energ|strateg|armon|harmon|iron|agon|melod|poes|fantas|terap|pizzer|librer|galler|bater|batter|cafeter|gelater)(ia|iam|ias|iae|iei|iis)$/;
+const _RE_EI_HIATUS_RE = /^(?:re(?:in|ir|im|ig|it|id|il)|meis$|deis$)/;
 const AUREA_BILE_RE = /^[a-z]*[aeiou]bil(?:e|em|es|is|ei|i|ibus)$/;
+const _BILE_DAT_PL_RE = /^[a-z]*[aeiou]bilibus$/;
 const AUREA_MUTA_SET = new Set(["p", "b", "t", "d", "k", "ɡ", "f"]);
 const AUREA_LIQ_SET = new Set(["r", "l"]);
 
@@ -5363,9 +5393,12 @@ function _wordToAureaSyllables(word) {
   if (!/^[a-z]+$/.test(w)) return [[word], -1];
 
   const mCond = AUREA_NON_COND_IA.has(w) ? null : AUREA_COND_RE.exec(w);
+  const mIa = _STRESSED_IA_NOUN_RE.exec(w);
   let condIPos = -1;
   if (mCond) {
     condIPos = w.length - mCond[1].length;
+  } else if (mIa) {
+    condIPos = w.length - mIa[1].length;
   }
   const isEuDiph = AUREA_EU_ROOTS_7.some(r => w.startsWith(r));
 
@@ -5420,13 +5453,19 @@ function _wordToAureaSyllables(word) {
         i += 2;
         continue;
       }
-      if (pair === "ui" && !AUREA_HIATUS_EXCEPTIONS.has(w) && (!nxt2 || vowels.indexOf(nxt2) === -1)) {
+      if (pair === "ui" && AUREA_UI_DIPHTHONG_CLOSED.has(w)) {
         segs.push(["V", "ui̯", false]);
         hasPrevVowel = true;
         i += 2;
         continue;
       }
-      if (pair === "ei" && !AUREA_HIATUS_EXCEPTIONS.has(w)) {
+      if (
+        pair === "ei"
+        && !AUREA_HIATUS_EXCEPTIONS.has(w)
+        && w !== "meis"
+        && w !== "deis"
+        && !(i === 1 && _RE_EI_HIATUS_RE.test(w))
+      ) {
         segs.push(["V", "ei̯", false]);
         hasPrevVowel = true;
         i += 2;
@@ -5503,9 +5542,25 @@ function _wordToAureaSyllables(word) {
   const sylStrs = syls.map(s => s.join(""));
   if (numSyl <= 1) return [sylStrs, -1];
   let stressIdx;
-  if (condSylIdx !== -1) stressIdx = condSylIdx;
-  else if (numSyl >= 3 && (AUREA_ANTEPENULT_SET.has(w) || AUREA_BILE_RE.test(w))) stressIdx = numSyl - 3;
-  else stressIdx = numSyl - 2;
+  if (condSylIdx !== -1) {
+    stressIdx = condSylIdx;
+  } else if (numSyl >= 4 && _BILE_DAT_PL_RE.test(w)) {
+    stressIdx = numSyl - 4;
+  } else if (
+    numSyl >= 3
+    && (
+      AUREA_ANTEPENULT_SET.has(w)
+      || AUREA_BILE_RE.test(w)
+      || (
+        sylStrs[numSyl - 2].endsWith("u")
+        && (sylStrs[numSyl - 1] === "i" || sylStrs[numSyl - 1] === "is" || sylStrs[numSyl - 1] === "it")
+      )
+    )
+  ) {
+    stressIdx = numSyl - 3;
+  } else {
+    stressIdx = numSyl - 2;
+  }
   return [sylStrs, stressIdx];
 }
 
