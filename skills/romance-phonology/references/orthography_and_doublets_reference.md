@@ -21,14 +21,20 @@
 - **核心法則**: 開閉無条件の `ĕ→ie, ŏ→ue`（ヨッド前阻止：*noche, ocho*）、語頭 `f-→h-→∅`（`ue/r` 前保存）、`b/v` ベタシズム、長子音 `-ll-/-nn-` 口蓋化（`ll, ñ`）、語頭 `pl/cl/fl→ll-`、`-ct-→ch`、歯茎音後 `-e` 脱落。
 - **16〜17世紀の歯擦音大推移**: 中世3対6音素（`ts/dz, s/z, ʃ/ʒ`）が無声化合流し、北部標準（*distinción*）では `[θ, s, x]` へ最大分散、南部・中南米（*seseo*）では `[s, x]` へ統合。現代では `ll / y` 合流（*yeísmo*）が全域拡大。
 
-### ポルトガル語（乖離度 31% · 西イベリア独自進化）
-- **基盤**: 7口腔母音＋5鼻母音＋鼻二重母音。非二重母音化と母音間 `-l-/-n-` 脱落（引き込み連鎖＋`-ão` 3系統合流）。
-- **欧州標準（EP）vs ブラジル標準（BP）の4大差異**:
-  1. リズムと非強勢母音：EPは強勢拍的で `e→[ɨ/∅]` と激しく弱化 vs BPは音節拍的で強勢前母音を明瞭保持。
-  2. 語末・音節末 `s`：EP `[ʃ/ʒ]` vs BP多数派 `[s/z]`。
-  3. 語末 `l`：EP暗いL `[ɫ]` vs BP母音化 `[w]`（*sol*：EP `[ˈsɔɫ]` / BP `[ˈsɔw]`）。
-  4. `t/d + [i]`：EP `[t, d]` vs BP破擦化 `[tʃ, dʒ]`（*noite*：EP `[ˈnoj.t(ɨ)]` / BP `[ˈnoj.tʃi]`）。
-- **1990年正書法協定（AO1990）**: EPの黙字 `c, p` 削除（*acção→ação, óptimo→ótimo*）とBPのトレマ廃止。
+### ポルトガル語（乖離度 31% · 西イベリア独自進化 · `pt-PT` / EP 厳密標準中心）
+- **基盤**: 7口腔母音＋5鼻母音＋鼻二重母音。非二重母音化と母音間 `-l-/-n-` 脱落（引き込み連鎖＋`-ão` 3系統合流：複数は原形復元 `-ãos / -ães / -ões`）。
+- **欧州ポルトガル語（`pt-PT` / EP 厳密標準）vs ブラジル標準（`pt-BR` / BP）の6大対照表**:
+
+| 対照軸 | 欧州ポルトガル語 (`pt-PT` / EP 厳密標準) | ブラジル標準 (`pt-BR` / BP) |
+| :--- | :--- | :--- |
+| **1. 非強勢母音体系 (Vocalismo átono)** | 強勢拍的リズムにより極度に弱化：**`e → [ɨ / ∅]`**, **`a → [ɐ]`**, **`o → [u]`**（*telefone* `[tɨ.lɨ.ˈfɔ.nɨ]`, *noite* `[ˈnoj.t(ɨ)]`） | 音節拍に近く強勢前母音を明瞭保持（*telefone* `[te.le.ˈfo.ni]`）、語末 `-e → [i]` ＆ **`t/d + [i] → [tʃ, dʒ]`**（*noite* `[ˈnoj.tʃi]`） |
+| **2. 音節末 `-s/-z` ＆ 暗い `L`** | 音節末・語末 `s, z` は口蓋化 **`[ʃ / ʒ]`**（母音前連音 `[z]`）；語末・音節末 `l` は軟口蓋化 **暗いL `[ɫ]`**（*sol* `[ˈsɔɫ]`, *Brasil* `[bɾɐ.ˈziɫ]`） | 多数派で音節末 `s, z` は歯茎音 **`[s / z]`**（リオ等一部除く）；語末・音節末 `l` は **`[w]` へ完全母音化**（*sol* `[ˈsɔw]`, *Brasil* `[bɾa.ˈziw]`） |
+| **3. 進行相 (Aspecto progressivo)** | **`estar a + Inf` が標準**（*Estou a estudar.*, *O sistema está a funcionar.*） | **`estar + -ndo`（動名詞/現在分詞）が標準**（*Estou estudando.*, *O sistema está funcionando.*） |
+| **4. 接語代名詞配置 (Colocação pronominal)** | 無標主節は **Enclisis（後接）が厳格デフォルト**（*Dá-me o livro.*, *Vê-o agora.*, *Fazê-lo*）；未来・条件法は **Mesoclisis（中接）**（*dar-te-ei*, *dir-me-ia*）。Proclisis は否定・疑問・従属節等の牽引時のみ | 無標主節でも **Proclisis（前接）がデフォルト**（*Me dá o livro.*, *Te vejo.*, *Ele se levantou.*）；Mesoclisis は事実上消滅 |
+| **5. 2人称単数 `tu` 活用パラダイム** | 親称 **`tu`＋2単専用動詞語尾** を完全保持（*tu falas, tu vês, tu és, tu fizeste*, 代名詞 `te`, 所有 `teu/tua`）；`você` の裸使用は距離含意 | **`você`＋3単動詞語尾** へ全国的に統一（*você fala, você vê, você é, você fez*）；`tu` 地域でも3単混用が一般的 |
+| **6. AO1990 `ó/é` vs `ô/ê` ＆ 現代技術語彙** | 鼻音前強勢中母音が開音扱い **`ó / é`**（*económico, género, fenómeno, António*）；AO1990 で黙字 `c, p` 削除（*ação, ótimo*；発音残存 *facto* 保持）。日常・技術語彙：**`telemóvel, ecrã, ficheiro, autocarro, comboio, pequeno-almoço, utilizador, frigorífico, rato`** | 鼻音前強勢中母音が閉音扱い **`ô / ê`**（*econômico, gênero, fenômeno, Antônio*）；BP トレマ廃止（*lingüiça → linguiça*）。日常・技術語彙：**`celular, tela, arquivo, ônibus, trem, café da manhã, usuário, geladeira, mouse`** |
+
+- **本プロジェクトでの基準変種**: Pan-Romance 対照および PRMI（汎ロマンス相互理解度）評価では、接語後接（enclisis）・`tu` 活用・`estar a + Inf`・非強勢弱化体系を含む **`pt-PT`（EP 厳密標準）** をポルトガル語代表値として採用する。
 
 ### ルーマニア語（乖離度 23.5% · 東ロマンス孤立進化）
 - **基盤**: 非対称6母音出発（`ŭ→u` 保存）＋中舌母音 `ă [ə]`, `â/î [ɨ]`。バルカン言語連合・スラヴ語接触の刻印。
@@ -89,3 +95,16 @@
 8. **`pensāre`**（量る / 考える）: 伊 *pesare / pensare* · 仏 *peser / penser* · 西 *pesar / pensar* · 葡 *pesar / pensar* · 羅 *păsa / pensa*
 9. **`radium`**（光線・雷 / 半径）: 伊 *raggio / radio* · 仏 *rai / radius* · 西 *rayo / radio* · 葡 *raio / rádio* · 羅 *rază / radius*
 10. **`strictum`**（狭い / 厳格な）: 伊 *stretto / —* · 仏 *étroit / strict* · 西 *estrecho / estricto* · 葡 *estreito / estrito* · 羅 *strâmt / strict*
+
+---
+
+## 5. Extended 4（`sc / ca / oc / gl`）正書法シグナル＆二重語・姉妹語識別ガイド
+
+Core 5 の周辺・媒介をなす Extended 4 の正書法・音韻シグナルを把握しておくと、未見のロマンス語テキストからの語源逆引きと二重語判定が飛躍的に高速化する。
+
+| 言語 | 決定的正書法・音韻シグナル | 二重語（継承語 / 教養語・借用語）実例と判別ポイント |
+| :--- | :--- | :--- |
+| **`sc` サルデーニャ語**<br>*(Logudorese)* | ・`ch/gh + e/i`＝**硬音 `[k, ɡ]`**（*chentu, chelu, ghèneru*）<br>・`-dd-`（そり舌 `[ɖɖ]`：`caddu`）・`su/sa/sos/sas`（`IPSE` 冠詞）<br>・`b/bb`（`qu/gu` 両唇音化：*abba, limba*）・3単 `-t` 保存 | ・**継承 / 教養**: *oju / òculu*（`oculum`）、*abba / acua*（`aquam`）、*chentu / centu*（`centum`）<br>・**判別**: 5母音（`ĭ→i, ŭ→u`：*pische, nughe*）＋硬軟口蓋音＋語末 `-s/-t` 保持が純継承の証 |
+| **`ca` カタルーニャ語**<br>*(東部標準)* | ・**`l·l`**（中点複子音 `[lː]`：`col·legi`）・**`ny [ɲ]`**（*puny*）<br>・**`tx [tʃ]`**／語末 **`-ig [tʃ]`**（*maig, roig*）・**`ix [ʃ]`**（*caixa*）<br>・語頭 `ll- [ʎ]`（*lluna*）・語末 `-n` 脱落（*pa/pans*）・`va + Inf` 過去 | ・**継承 / 教養**: *nit / nocturn*（`noctem`）、*fet / facte*（`factum`）、*ull / ocular*（`oculum`）、*dret / directe*（`directum`）<br>・**判別**: ヨッド前の二重母音縮約（`ŏ+j→u`, `ĕ+j→i`）と語末無声母音脱落が継承語シグナル |
+| **`oc` オック語**<br>*(ラングドック標準)* | ・**`lh [ʎ]` / `nh [ɲ]`**（葡語と同源書記：*filh, ponh, montanha*）<br>・語末 **`-a → [ɔ/o]`**（*vida* `[ˈbido]`）・**`u → [y]`**（*luna* `[ˈlyno]`）<br>・**`au [aw]`** 完全保存（*aur, causa*）・`-ch / -it`（*nuèch / nuòch*） | ・**継承 / 教養**: *drech / dirècte*（`directum`）、*uèlh / ocular*（`oculum`）、*plòia / pluvial*（`pluviam`）<br>・**判別**: 仏語と同じ `u→[y]`, `pl/cl/fl` 保存を持ちながら `au` 保持・母音間閉鎖音維持（*vida*）ならオック語 |
+| **`gl` ガリシア語**<br>*(RAG/ILG 標準)* | ・西語型 **`ñ [ɲ]` / `ll [ʎ/ʝ]`** と葡語型語幹の結合<br>・母音間 **`-l-/-n-` 脱落**（*lúa, ceo, ter*）＋**脱鼻音化 `-án/-ón`**（*man, pan, león*）<br>・語頭 **`ch [tʃ]`**（*chave, cheo*：葡 `[ʃ]` より古音）・`x [ʃ]`（*caixa, xente*） | ・**継承 / 教養**: *chave / clave*（`clavem`）、*dereito / directo*（`directum`）、*ollo / ocular*（`oculum`）、*feito / facto*<br>・**判別**: 葡語と同一の語彙・人称不定詞を持ちながら `nh/lh` ではなく `ñ/ll`・鼻母音なし・`ch=[tʃ]` ならガリシア語 |
