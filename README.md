@@ -107,8 +107,8 @@ python cataclysm\verify_opus_interpretability.py --live
 Windows 環境の Antigravity プラグインローダーはジャンクション（ReparsePoint）をスキップするため、実ディレクトリとして `~/.gemini/config/plugins/romance-phonology` へコピー配置します（編集後の再同期にも同じコマンドを使えます）。
 
 ```powershell
-# PowerShell（実ディレクトリとしてクリーン配置・更新同期：__pycache__ / 無圧縮 .wav を除外）
-robocopy "C:\Users\tkm-m\Projects\romance-phonology" `
+# PowerShell（リポジトリ直下で実行：実ディレクトリとしてクリーン配置・更新同期。__pycache__ / 無圧縮 .wav を除外）
+robocopy "." `
   "$env:USERPROFILE\.gemini\config\plugins\romance-phonology" `
   /MIR /XD __pycache__ .git /XF *.pyc *.wav
 ```
